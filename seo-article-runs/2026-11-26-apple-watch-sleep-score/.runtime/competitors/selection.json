@@ -1,0 +1,32 @@
+{
+  "query": "apple watch sleep score",
+  "locale": "US, English",
+  "provider": "Ahrefs SERP overview via MCP (orchestrator-supplied file .runtime/serp-apple-watch-sleep-score-us.json, retrieved 2026-11-26, Ahrefs update 2026-11-24)",
+  "captured_at": "2026-11-26",
+  "pages": [
+    {
+      "url": "https://support.apple.com/guide/watch/view-your-sleep-score-apded441a669/watchos",
+      "title": "View your sleep score on Apple Watch (Apple Watch User Guide)",
+      "observed_position": 2,
+      "selection_basis": "observed_rank",
+      "reason": "Highest-ranking organic result and the first AI Overview citation. It is the page every other result paraphrases: the 0 to 100 scale, the three components with their points, the five bands and the 13-night note. Official documentation rather than an editorial article, kept in the sample because a strong brand is not dropped for convenience and because its gaps (no models, no requirements, no thresholds, nothing on accuracy) define what the SERP leaves open. It is also the primary source for Apple facts (dual role stated in research.md).",
+      "capture_path": "apple-guide-view-your-sleep-score.md"
+    },
+    {
+      "url": "https://livity-app.com/en/blog/apple-sleep-score-explained",
+      "title": "Apple Sleep Score Explained: What It Means and How to Improve It (Livity)",
+      "observed_position": 7,
+      "selection_basis": "observed_rank",
+      "reason": "Highest-ranking editorial article that could be captured, an AI Overview citation, and the closest format and authority peer: an app vendor's blog (DR 20) with an explainer, a how-to-improve list and an FAQ. Published 2026-02-26, last updated 2026-11-25. It is the page the planned article most directly competes with.",
+      "capture_path": "livity-apple-sleep-score-explained.md"
+    },
+    {
+      "url": "https://lifehacker.com/health/apples-new-sleep-score-comparison",
+      "title": "There's Something Off About Apple's New Sleep Score (Lifehacker)",
+      "observed_position": 11,
+      "selection_basis": "observed_rank",
+      "reason": "The only ranking page read that addresses the sceptical intent on this SERP (the Reddit thread at position 3 titled 'seems inflated' and the People Also Ask question 'Is the Apple Watch sleep score any good?'), and the only one with first-person data. Position 9 (Empirical Health, July 2025) was captured and excluded because it predates Apple's sleep score, says the watch has none and sells its own; positions 8 and 10 are videos; position 6 is a second Apple page kept as evidence. Published 2025-09-19, before the band change reported for iOS 26.2 and watchOS 26.2.",
+      "capture_path": "lifehacker-apples-new-sleep-score-comparison.md"
+    }
+  ]
+}

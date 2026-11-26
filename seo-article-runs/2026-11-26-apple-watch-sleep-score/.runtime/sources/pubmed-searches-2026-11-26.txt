@@ -1,0 +1,13 @@
+PubMed searches run 2026-11-26 through NCBI E-utilities esearch (db=pubmed, sort=date). Counts are as returned on that date.
+
+1. "Apple Watch"[tiab] AND "sleep score"[tiab]
+   count: 1. PMID 34623313 (J Med Internet Res, 2021 Oct 8, "Digital Tracking of Physical Activity, Heart Rate, and Inhalation Behavior in Patients With Pulmonary Arterial Hypertension Treated With Inhaled Iloprost"). Published four years before Apple's sleep score existed; not a study of it.
+2. (Apple[tiab]) AND ("sleep score"[tiab]) AND 2025:2026[dp]
+   count: 0.
+3. "Apple Watch"[tiab] AND polysomnography[tiab] AND (validation[tiab] OR accuracy[tiab] OR performance[tiab]) AND 2022:2026[dp]
+   count: 16. PMIDs 42333378, 42258963, 41336049, 40971274, 40676371, 40303381, 39552521, 39484805, 39460013, 39081512, 38700932, 38083143, 37917155, 37391280, 37195925, 36016077.
+4. Title lookups: World Sleep Society wearables recommendations (PMID 40300398), NSF sleep regularity consensus (37684151), AASM/SRS sleep duration consensus (25979105, 26039963), Windred 2024 (37738616), NSF sleep quality recommendations (28346153), AASM consumer sleep technology position statement (29734997).
+
+Europe PMC REST search: two "sleep score" queries timed out (40 s, 0 bytes); one polysomnography query returned 5 hits, all contained in list 3 or off-topic. Not retried.
+
+Limits: title and abstract search only, one database, English terms. A study that evaluates Apple's sleep score without those words in its title or abstract, a preprint, or a conference paper not indexed in PubMed would not be found.

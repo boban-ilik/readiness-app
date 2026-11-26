@@ -1,0 +1,66 @@
+{
+ "status": "benchmarked",
+ "rationale": "Three ranking pages were captured in full and benchmarked by passage (research.md section 3): Apple's sleep score guide (position 2, the top organic result and the primary source for how the score is calculated), Livity's explainer (position 7, the closest small-publisher peer and an AI Overview source) and Lifehacker's critique (position 11, the ranking page that questions the score). Reddit and the discussions block are unread or returned 403 and were not worked around. Apple's second support page (position 6) is the same publisher as position 2 and is used as evidence. Two results are videos. Empirical Health (position 9) predates the feature. The user approved the angle at Checkpoint A on 2026-11-26 after being shown this set.",
+ "evidence_ref": "research.md#serp-and-competitor-benchmark",
+ "ranking_evidence": {
+  "basis": "observed_serp",
+  "reference": "Ahrefs SERP overview, keyword 'apple watch sleep score', US, retrieved 2026-11-26 by the orchestrator via the Ahrefs MCP serp-overview tool (Ahrefs update 2026-11-24T22:15:57Z), stored at .runtime/serp-apple-watch-sleep-score-us.json",
+  "inspection_complete": true,
+  "inspected_results": [
+   {
+    "url": "https://support.apple.com/guide/watch/view-your-sleep-score-apded441a669/watchos",
+    "observed_position": 2,
+    "disposition": "selected",
+    "reason": "Top organic result and AI Overview source; Apple's own description of the score. Captured in full."
+   },
+   {
+    "url": "https://www.reddit.com/r/AppleWatchFitness/comments/1q83jej/apple_watch_sleep_score_seems_inflated_anyone/",
+    "observed_position": 3,
+    "disposition": "excluded",
+    "reason": "Discussion thread; Reddit blocks automated access here and was not worked around. Unread; title only."
+   },
+   {
+    "url": "https://www.reddit.com/r/AppleWatch/comments/1v5cwhc/how_apple_watchs_sleep_score_actually_works/",
+    "observed_position": 5,
+    "disposition": "excluded",
+    "reason": "Discussions block at position 5 holding this Reddit thread, a Mayo Clinic Connect thread and an AppleInsider forum thread. Forum threads, not articles; unread or 403."
+   },
+   {
+    "url": "https://support.apple.com/en-us/108906",
+    "observed_position": 6,
+    "disposition": "excluded",
+    "reason": "Same publisher as position 2; captured in full and used as primary evidence rather than a second benchmark page."
+   },
+   {
+    "url": "https://livity-app.com/en/blog/apple-sleep-score-explained",
+    "observed_position": 7,
+    "disposition": "selected",
+    "reason": "Closest small-publisher peer (DR 20) and AI Overview source; a full explainer. Captured in full."
+   },
+   {
+    "url": "https://www.youtube.com/shorts/M1iFntSvdXA",
+    "observed_position": 8,
+    "disposition": "excluded",
+    "reason": "Video, not an article."
+   },
+   {
+    "url": "https://www.empirical.health/blog/apple-watch-sleep-score/",
+    "observed_position": 9,
+    "disposition": "excluded",
+    "reason": "Predates Apple's sleep score feature; describes a workaround, not the feature."
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=JpPp3emT5kE",
+    "observed_position": 10,
+    "disposition": "excluded",
+    "reason": "Video, not an article."
+   },
+   {
+    "url": "https://lifehacker.com/health/apples-new-sleep-score-comparison",
+    "observed_position": 11,
+    "disposition": "selected",
+    "reason": "The ranking article that questions the score; tests the 'is it any good' intent. Captured in full."
+   }
+  ]
+ }
+}

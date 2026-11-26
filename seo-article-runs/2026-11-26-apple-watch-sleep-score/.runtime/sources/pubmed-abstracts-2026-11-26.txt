@@ -1,0 +1,872 @@
+PubMed abstract records fetched 2026-11-26 via NCBI E-utilities efetch (db=pubmed, rettype=abstract, retmode=text) for PMIDs 42258963, 40303381, 39484805, 39460013, 37917155, 40300398, 40499261, 37684151, 25979105, 26039963, 37738616, 28346153, 29734997. Verbatim API output, no model summarisation.
+
+1. Sleep Med. 2026 Oct;146:109059. doi: 10.1016/j.sleep.2026.109059. Epub 2026
+Jun  4.
+
+Performance of three consumer sleep-tracking devices compared with Actigraphy 
+and Polysomnography.
+
+Alhejaili F(1), Alshumrani R(2), Alamoudi W(3), Wali S(4), Bamagoos A(5), Wazira 
+L(6), Ahmad H(7), Azab E(8), Banjer H(9), Alzahrani A(10), Baghdadi E(11), Gozal 
+D(12).
+
+Author information:
+(1)Respiratory Section, Department of Medicine, Faculty of Medicine, King 
+Abdulaziz University, Jeddah, Saudi Arabia; Sleep Medicine and Research Center, 
+Sleep Medicine Research Group, King Abdulaziz University Hospital, Jeddah, Saudi 
+Arabia. Electronic address: Falhejaili@kau.edu.sa.
+(2)Sleep Medicine and Research Center, Sleep Medicine Research Group, King 
+Abdulaziz University Hospital, Jeddah, Saudi Arabia; Respiratory Section, 
+Pediatrics Department, Faculty of Medicine, King Abdulaziz University, Jeddah, 
+Saudi Arabia.
+(3)Sleep Medicine and Research Center, Sleep Medicine Research Group, King 
+Abdulaziz University Hospital, Jeddah, Saudi Arabia.
+(4)Respiratory Section, Department of Medicine, Faculty of Medicine, King 
+Abdulaziz University, Jeddah, Saudi Arabia; Sleep Medicine and Research Center, 
+Sleep Medicine Research Group, King Abdulaziz University Hospital, Jeddah, Saudi 
+Arabia.
+(5)Sleep Medicine and Research Center, Sleep Medicine Research Group, King 
+Abdulaziz University Hospital, Jeddah, Saudi Arabia; Physiology Department, 
+Faculty of Medicine in Rabigh, King Abdulaziz University, Rabigh, Saudi Arabia.
+(6)Internal Medicine Resident, Dr. Soliman Fakeeh Hospital, Jeddah, SA, Saudi 
+Arabia.
+(7)Obstetrics and Gynecology Resident, Dr. Soliman Fakeeh Hospital, Jeddah, SA, 
+Saudi Arabia.
+(8)Medical Intern, Faculty of Medicine, King Abdulaziz University, Jeddah, SA, 
+Saudi Arabia.
+(9)ENT Resident, Ministry of Health, Jeddah, SA, Saudi Arabia.
+(10)Diagnostic Radiology Resident, Ministry of National Guard Health Affairs, 
+Jeddah, SA, Saudi Arabia.
+(11)General Practitioner, Faculty of Medicine, King Abdulaziz University, 
+Jeddah, Saudi Arabia.
+(12)Departments of Pediatrics, Dentistry and Oral and Maxillofacial Surgery, and 
+Biomedical Sciences, and Office of the Dean, Joan C. Edwards School of Medicine, 
+Marshall University, Huntington, WV, USA.
+
+PURPOSE: To compare the performance of three consumer wearables (Apple Watch 
+Series 7, Fitbit Charge 5, Polar Vantage M2) against home polysomnography (PSG) 
+and actigraphy using complementary metrics of accuracy, agreement, and 
+reliability.
+METHODS: This prospective observational study was conducted at King Abdulaziz 
+University Hospital on healthy adults aged 18-45 years. Participants were 
+allocated to one wearable (Fitbit n = 20; Apple Watch n = 19; Polar n = 15). PSG 
+performed during a home visit and a research-grade actigraph was worn 
+concurrently (7 days) for ambulatory reference. Primary outcomes were 
+wearable-PSG differences for time in bed (TIB), total sleep time (TST), and 
+stage durations (Rapid Eye Movement (REM), light, deep). Agreement was assessed 
+using intraclass correlation coefficients (ICCs) and Bland-Altman analyses.
+RESULTS: Across devices, agreement with PSG was generally weak with wide LOA. 
+Compared with PSG, Fitbit overestimated light sleep (+57.7 ± 80.5 min, 
+P = .009). Apple Watch underestimated light sleep (-73.8 ± 61.6 min, P < .001) 
+and overestimated REM (+30.3 ± 36.3 min, P = .003). Polar showed a positive REM 
+bias (+32.3 ± 43.6 min, P = .026) without significant differences for other 
+parameters. Overall ranking favored Apple Watch, followed by Fitbit and Polar.
+CONCLUSIONS: Apple Watch Series 7, Fitbit Charge 5, and Polar Vantage M2 
+demonstrated parameter-specific bias and limited agreement with PSG and 
+actigraphy. These devices may be appropriate for longitudinal self-monitoring 
+rather than clinical-grade assessment of sleep architecture.
+
+Copyright © 2026. Published by Elsevier B.V.
+
+DOI: 10.1016/j.sleep.2026.109059
+PMID: 42258963 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of competing interest The authors 
+declare that they have no known competing financial interests or personal 
+relationships that could have appeared to influence the work reported in this 
+paper. D.G. is supported by National Institutes of Health grants.
+
+
+2. Sleep Adv. 2025 Mar 22;6(2):zpaf021. doi: 10.1093/sleepadvances/zpaf021. 
+eCollection 2025 Apr.
+
+A performance validation of six commercial wrist-worn wearable sleep-tracking 
+devices for sleep stage scoring compared to polysomnography.
+
+Schyvens AM(1)(2), Peters B(3), Van Oost NC(4), Aerts JM(4), Masci F(4), Neven 
+A(3), Dirix H(3), Wets G(3), Ross V(3)(5), Verbraecken J(1)(2).
+
+Author information:
+(1)Laboratory of Experimental Medicine and Pediatrics, University of Antwerp, 
+Wilrijk, Belgium.
+(2)Multidisciplinary Sleep Disorders Centre, Antwerp University Hospital, 
+Edegem, Belgium.
+(3)UHasselt - Hasselt University, Transportation Research Institute (IMOB), 
+Hasselt, Belgium.
+(4)Department of Biosystems, KU Leuven, Leuven, Belgium.
+(5)Faresa, Evidence-Based Psychological Centre, Hasselt, Belgium.
+
+STUDY OBJECTIVES: The aim of this study is to assess the performance of six 
+different consumer wearable sleep-tracking devices, namely the Fitbit Charge 5, 
+Fitbit Sense, Withings Scanwatch, Garmin Vivosmart 4, Whoop 4.0, and the Apple 
+Watch Series 8, for detecting sleep parameters compared to the gold standard, 
+polysomnography (PSG).
+METHODS: Sixty-two adults (52 males and 10 females, mean age ± SD = 46.0 ± 12.6 
+years) spent a single night in the sleep laboratory with PSG while 
+simultaneously using two to four wearable devices.
+RESULTS: The results indicate that most wearables displayed significant 
+differences with PSG for total sleep time, sleep efficiency, wake after sleep 
+onset, and light sleep (LS). Nevertheless, all wearables demonstrated a higher 
+percentage of correctly identified epochs for deep sleep and rapid eye movement 
+sleep compared to wake (W) and LS. All devices detected >90% of sleep epochs 
+(ie, sensitivity), but showed lower specificity (29.39%-52.15%). The Cohen's 
+kappa coefficients of the wearable devices ranged from 0.21 to 0.53, indicating 
+fair to moderate agreement with PSG.
+CONCLUSIONS: Our results indicate that all devices can benefit from further 
+improvement for multistate categorization. However, the devices with higher 
+Cohen's kappa coefficients, such as the Fitbit Sense (κ = 0.42), Fitbit Charge 5 
+(κ = 0.41), and Apple Watch Series 8 (κ = 0.53), could be effectively used to 
+track prolonged and significant changes in sleep architecture.
+
+© The Author(s) 2025. Published by Oxford University Press on behalf of Sleep 
+Research Society.
+
+DOI: 10.1093/sleepadvances/zpaf021
+PMCID: PMC12038347
+PMID: 40303381
+
+
+3. J Clin Sleep Med. 2025 Mar 1;21(3):573-582. doi: 10.5664/jcsm.11460.
+
+Performance of consumer wrist-worn sleep tracking devices compared to 
+polysomnography: a meta-analysis.
+
+Lee YJ(1), Lee JY(1), Cho JH(2), Kang YJ(3), Choi JH(1).
+
+Author information:
+(1)Department of Otorhinolaryngology-Head and Neck Surgery, Bucheon Hospital, 
+Soonchunhyang University College of Medicine, Bucheon, Republic of Korea.
+(2)Department of Otorhinolaryngology-Head and Neck Surgery, Konkuk University 
+School of Medicine, Seoul, Republic of Korea.
+(3)Department of Otorhinolaryngology-Head and Neck Surgery, Soonchunhyang 
+University College of Medicine, Cheonan, Republic of Korea.
+
+STUDY OBJECTIVES: The use of sleep tracking devices is increasing as people 
+become more aware of the importance of sleep and interested in monitoring their 
+patterns. With many devices on the market, we conducted a meta-analysis 
+comparing sleep scoring data from consumer wrist-worn sleep tracking devices 
+with polysomnography to validate the accuracy of these devices.
+METHODS: We retrieved studies from the databases of SCOPUS, EMBASE, Cochrane 
+Library, PubMed, Web of Science, and KoreaMed and OVID Medline up to March 2024. 
+We compared personal data about participants and information on objective sleep 
+parameters.
+RESULTS: From 24 studies, data of 798 patient using Fitbit, Jawbone, myCadian 
+watch, WHOOP strap, Garmin, Basis B1, Zulu Watch, Huami Arc, E4 wristband, 
+Fatigue Science Readiband, Apple Watch, or Xiaomi Mi Band 5 were analyzed. There 
+were significant differences in total sleep time (mean difference, -16.854; 95% 
+confidence interval, [-26.332; -7.375]), sleep efficiency (mean difference, 
+-4.691; 95% confidence interval, [-7.079; -2.302]), sleep latency (mean 
+difference, 2.574; 95% confidence interval, [0.606; 4.542]), and wake after 
+sleep onset (mean difference, 13.255; 95% confidence interval, [4.522; 21.988]) 
+between all consumer sleep tracking devices and polysomnography. In subgroup 
+analysis, there was no significant difference in wake after sleep onset between 
+Fitbit and polysomnography. There was also no significant difference in sleep 
+latency between other devices and polysomnography. Fitbit measured sleep latency 
+longer than other devices, and other devices measured wake after sleep onset 
+longer. Based on Begg and Egger's test, there was no publication bias in total 
+sleep time and sleep efficiency.
+CONCLUSIONS: Wrist-worn sleep tracking devices, although popular, are not as 
+reliable as polysomnography in measuring key sleep parameters such as total 
+sleep time, sleep efficiency, and sleep latency. Physicians and consumers should 
+be aware of their limitations and interpret results carefully, though they can 
+still be useful for tracking general sleep patterns. Further improvements and 
+clinical studies are needed to enhance their accuracy.
+CITATION: Lee YJ, Lee JY, Cho JH, Kang YJ, Choi JH. Performance of consumer 
+wrist-worn sleep tracking devices compared to polysomnography: a meta-analysis. 
+J Clin Sleep Med. 2025;21(3):573-582.
+
+© 2025 American Academy of Sleep Medicine.
+
+DOI: 10.5664/jcsm.11460
+PMCID: PMC11874098
+PMID: 39484805 [Indexed for MEDLINE]
+
+Conflict of interest statement: All authors have seen and approved the 
+manuscript. Work for this study was performed at the Soonchunhyang University 
+College of Medicine. This study was supported by the Soonchunhyang University 
+Research Fund. The authors report no conflicts of interest.
+
+
+4. Sensors (Basel). 2024 Oct 10;24(20):6532. doi: 10.3390/s24206532.
+
+Accuracy of Three Commercial Wearable Devices for Sleep Tracking in Healthy 
+Adults.
+
+Robbins R(1)(2), Weaver MD(1)(2), Sullivan JP(1), Quan SF(1)(2), Gilmore K(1), 
+Shaw S(1), Benz A(1), Qadri S(1), Barger LK(1)(2), Czeisler CA(1)(2), Duffy 
+JF(1)(2).
+
+Author information:
+(1)Division of Sleep and Circadian Disorders, Brigham and Women's Hospital, 
+Boston, MA 02115, USA.
+(2)Division of Sleep Medicine, Harvard Medical School, Boston, MA 02115, USA.
+
+Sleep tracking by consumers is becoming increasingly prevalent; yet, few studies 
+have evaluated the accuracy of such devices. We sought to evaluate the accuracy 
+of three devices (Oura Ring Gen3, Fitbit Sense 2, and Apple Watch Series 8) 
+compared to the gold standard sleep assessment (polysomnography (PSG)). 
+Thirty-five participants (aged 20-50 years) without a sleep disorder were 
+enrolled in a single-night inpatient study, during which they wore the Oura 
+Ring, Fitbit, and Apple Watch, and were monitored with PSG. For detecting sleep 
+vs. wake, the sensitivity was ≥95% for all devices. For discriminating between 
+sleep stages, the sensitivity ranged from 50 to 86%, as follows: Oura ring 
+sensitivity 76.0-79.5% and precision 77.0-79.5%; Fitbit sensitivity 61.7-78.0% 
+and precision 72.8-73.2%; and Apple sensitivity 50.5-86.1% and precision 
+72.7-87.8%. The Oura ring was not different from PSG in terms of wake, light 
+sleep, deep sleep, or REM sleep estimation. The Fitbit overestimated light (18 
+min; p < 0.001) sleep and underestimated deep (15 min; p < 0.001) sleep. The 
+Apple underestimated the duration of wake (7 min; p < 0.01) and deep (43 min; p 
+< 0.001) sleep and overestimated light (45 min; p < 0.001) sleep. In adults with 
+healthy sleep, all the devices were similar to PSG in the estimation of sleep 
+duration, with the devices also showing moderate to substantial agreement with 
+PSG-derived sleep stages.
+
+DOI: 10.3390/s24206532
+PMCID: PMC11511193
+PMID: 39460013 [Indexed for MEDLINE]
+
+Conflict of interest statement: Robbins is a member of the Oura Ring Medical 
+Advisory Board and reports consulting fees from Oura Ring Inc., Savoir Beds, 
+Hilton Hotels and Resorts, Castle Hot Springs, byNacht GmbH, and Sonesta Hotels 
+International. Weaver reports consulting fees from Fred Hutchinson Cancer Center 
+and the University of Pittsburgh to support research projects on sleep and 
+circadian rhythms. Czeisler reports grants and contracts to Brigham and Women’s 
+Hospital from Axsome Therapeutics, CDC Foundation, City of San Francisco, Dayzz 
+Live Well, Delta Airlines, Jazz Pharmaceuticals PLC Inc., Puget Sound Pilots, 
+Regeneron Pharmaceuticals/Sanofi during the conduct of the study; reports 
+personal fees from Axsome Therapeutics, Associated Professional Sleep Societies, 
+Bryte Foundation, Clement Law Firm, Institute of Digital Media and Child 
+Development, Klarman Family Foundation, Law Offices of James L Mitchell, Law 
+Office of Yolanda Huang, Massachusetts Medical Society, National Council for 
+Mental Wellbeing, National Sleep Foundation, Puget Sound Pilots, Rabb and Rabb 
+LLC, Stephans Law firm, Reyes Law Firm, Cloward Trial Lawyers, Haglund Kelley 
+LLP., Adam Dvid Law Firm, Law offices of James Mitchell, Paul Byrd Law firm 
+PLLC, Smith Lacine LLP, Covington and Burling LLP, Perdue & kidd, Segal Law 
+Firm, Shaked Law Firm, P.A., Simpson & Simpson, Tencent Holdings Ltd., Teva 
+Pharma Australia, The Armstrong Firm, PLLC, Vanda Pharmaceuticals Inc., With 
+Deep, Inc. and Zehl Law Firm, during the conduct of the study; reports 
+research/education support to Brigham and Women’s Hospital from Abbaszadeh 
+Foundation, Alexandra Drane, Apnimed, Inc., Avadel Pharmaceuticals, Bryte 
+Foundation, Zoll, Illumination Technology, Casey Feldman Foundation, Cephalon, 
+DR Capital, Eisai Co., Ltd., f.lux Software, LLC, Idorsia Pharmaceuticals Ltd., 
+Mary Ann & Stanley Snider via Combined Jewish Philanthropies, Harmony 
+Biosciences LLC, Jazz Pharmaceuticals PLC, Inc., Johnson & Johnson, NeuroCare, 
+Inc., Optum, Peter Brown and Margaret Hamburg, Philips Respironics Inc., 
+Regional Home Care, ResMed Foundation, San Francisco Bar Pilots, Sleep Number 
+Corp., Stuart F. and Diana L. Quan Charitable Fund, Summus, Inc., Axsome 
+Theraputics, Takeda Pharmaceutical Co., Ltd., Teva Pharmaceuticals Industries 
+Ltd., ResMed, Sanofi, Philips, Vanda Pharmaceuticals and Whoop, Inc., during the 
+conduct of the study; and is the incumbent of an endowed professorship provided 
+to Harvard University by Cephalon Inc. during the conduct of the study; report 
+serving as an expert witness in legal cases, including those involving Advanced 
+Power Technologies, Aegis Chemical Solutions LLC, Amtrak, Bombardier, Inc., Lone 
+Star Well Service LLC, Casper Sleep Inc., C&J Energy Services, Delta 
+Airlines/Comair, Enterprise Rent- A-Car, FedEx, Greyhound Lines Puget Sound 
+Pilots, Steel Warehouse, FedEx, Greyhound Lines, Product & Logistics Services 
+LLC, San Francisco Sheriff’s Department, Schlumberger Technology Corp., Union 
+Pacific Railroad, UPS, and Vanda Pharmaceuticals during the conduct of the 
+study; reports having an equity interest in Vanda Pharmaceuticals, With Deep, 
+Inc., and Signos, Inc. during the conduct of the study; and reports receiving 
+royalties from McGraw Hill, Massachusetts Medical Society, and Philips 
+Respironics for the Actiwatch-2 and Actiwatch Spectrum devices during the 
+conduct of the study. Czeisler’ s interests were reviewed and are managed by the 
+Brigham and Women’s Hospital and Mass General Brigham in accordance with their 
+conflict-of-interest policies. Quan has served as a consultant for Teledoc, 
+Bryte Foundation, Jazz Pharmaceuticals, Summus, Apnimed, and Whispersom.
+
+
+5. JMIR Mhealth Uhealth. 2023 Nov 2;11:e50983. doi: 10.2196/50983.
+
+Accuracy of 11 Wearable, Nearable, and Airable Consumer Sleep Trackers: 
+Prospective Multicenter Validation Study.
+
+Lee T(#)(1), Cho Y(#)(1)(2), Cha KS(1), Jung J(1), Cho J(1), Kim H(1), Kim D(1), 
+Hong J(1), Lee D(1), Keum M(2), Kushida CA(3), Yoon IY(4), Kim JW(5).
+
+Author information:
+(1)Asleep Co., Ltd., Seoul, Republic of Korea.
+(2)Clionic Lifecare Clinic, Seoul, Republic of Korea.
+(3)Department of Psychiatry and Behavioral Sciences, Stanford University Medical 
+Center, Redwood City, CA, United States.
+(4)Department of Psychiatry, Seoul National University Bundang Hospital, 
+Seongnam-si, Republic of Korea.
+(5)Department of Otorhinolaryngology-Head and Neck Surgery, Seoul National 
+University Bundang Hospital, Seongnam-si, Republic of Korea.
+(#)Contributed equally
+
+BACKGROUND: Consumer sleep trackers (CSTs) have gained significant popularity 
+because they enable individuals to conveniently monitor and analyze their sleep. 
+However, limited studies have comprehensively validated the performance of 
+widely used CSTs. Our study therefore investigated popular CSTs based on various 
+biosignals and algorithms by assessing the agreement with polysomnography.
+OBJECTIVE: This study aimed to validate the accuracy of various types of CSTs 
+through a comparison with in-lab polysomnography. Additionally, by including 
+widely used CSTs and conducting a multicenter study with a large sample size, 
+this study seeks to provide comprehensive insights into the performance and 
+applicability of these CSTs for sleep monitoring in a hospital environment.
+METHODS: The study analyzed 11 commercially available CSTs, including 5 
+wearables (Google Pixel Watch, Galaxy Watch 5, Fitbit Sense 2, Apple Watch 8, 
+and Oura Ring 3), 3 nearables (Withings Sleep Tracking Mat, Google Nest Hub 2, 
+and Amazon Halo Rise), and 3 airables (SleepRoutine, SleepScore, and Pillow). 
+The 11 CSTs were divided into 2 groups, ensuring maximum inclusion while 
+avoiding interference between the CSTs within each group. Each group (comprising 
+8 CSTs) was also compared via polysomnography.
+RESULTS: The study enrolled 75 participants from a tertiary hospital and a 
+primary sleep-specialized clinic in Korea. Across the 2 centers, we collected a 
+total of 3890 hours of sleep sessions based on 11 CSTs, along with 543 hours of 
+polysomnography recordings. Each CST sleep recording covered an average of 353 
+hours. We analyzed a total of 349,114 epochs from the 11 CSTs compared with 
+polysomnography, where epoch-by-epoch agreement in sleep stage classification 
+showed substantial performance variation. More specifically, the highest macro 
+F1 score was 0.69, while the lowest macro F1 score was 0.26. Various sleep 
+trackers exhibited diverse performances across sleep stages, with SleepRoutine 
+excelling in the wake and rapid eye movement stages, and wearables like Google 
+Pixel Watch and Fitbit Sense 2 showing superiority in the deep stage. There was 
+a distinct trend in sleep measure estimation according to the type of device. 
+Wearables showed high proportional bias in sleep efficiency, while nearables 
+exhibited high proportional bias in sleep latency. Subgroup analyses of sleep 
+trackers revealed variations in macro F1 scores based on factors, such as BMI, 
+sleep efficiency, and apnea-hypopnea index, while the differences between male 
+and female subgroups were minimal.
+CONCLUSIONS: Our study showed that among the 11 CSTs examined, specific CSTs 
+showed substantial agreement with polysomnography, indicating their potential 
+application in sleep monitoring, while other CSTs were partially consistent with 
+polysomnography. This study offers insights into the strengths of CSTs within 
+the 3 different classes for individuals interested in wellness who wish to 
+understand and proactively manage their own sleep.
+
+©Taeyoung Lee, Younghoon Cho, Kwang Su Cha, Jinhwan Jung, Jungim Cho, Hyunggug 
+Kim, Daewoo Kim, Joonki Hong, Dongheon Lee, Moonsik Keum, Clete A Kushida, 
+In-Young Yoon, Jeong-Whun Kim. Originally published in JMIR mHealth and uHealth 
+(https://mhealth.jmir.org), 02.11.2023.
+
+DOI: 10.2196/50983
+PMCID: PMC10654909
+PMID: 37917155 [Indexed for MEDLINE]
+
+Conflict of interest statement: Conflicts of Interest: YC is the director of 
+Clionic Lifecare Clinic. Authors affiliated with Asleep and CAK hold stocks or 
+stock options in Asleep.
+
+
+6. Sleep Med. 2025 Jul;131:106506. doi: 10.1016/j.sleep.2025.106506. Epub 2025
+Apr  5.
+
+World Sleep Society recommendations for the use of wearable consumer health 
+trackers that monitor sleep.
+
+Chee MW(1), Baumert M(2), Scott H(3), Cellini N(4), Goldstein C(5), Baron K(6), 
+Imtiaz SA(7), Penzel T(8), Kushida CA(9); World Sleep Society Sleep Tracker Task 
+Force.
+
+Author information:
+(1)Centre for Sleep and Cognition, Yong Loo Lin School of Medicine, National 
+University of Singapore, Singapore. Electronic address: Michael.chee@nus.edu.sg.
+(2)Discipline of Biomedical Engineering, School of Electrical and Mechanical 
+Engineering, The University of Adelaide, Adelaide, Australia.
+(3)Flinders Health and Medical Research Institute: Sleep Health, College of 
+Medicine & Public Health, Flinders University, Adelaide, Australia.
+(4)Department of General Psychology, University of Padua, Padua, Italy; Human 
+Inspired Technologies Research Center, University of Padua, Padua, Italy.
+(5)University of Michigan Sleep Disorders Center, University of Michigan Health, 
+Ann Arbor, MI, United States.
+(6)Department of Family and Preventive Medicine, University of Utah, Salt Lake 
+City, UT, United States.
+(7)Wearable Technologies Lab, Department of Electrical and Electronic 
+Engineering, Imperial College London, United Kingdom.
+(8)Interdisciplinary Sleep Medicine Center, Charite Universitätsmedizin Berlin, 
+Berlin, Germany.
+(9)Division of Sleep Medicine, Department of Psychiatry and Behavioral Sciences, 
+Stanford University, Palo Alto, CA, United States.
+
+Wearable consumer health trackers (CHTs) are increasingly used for sleep 
+monitoring, yet their utility remains debated within the sleep community. To 
+navigate these perspectives, we propose pragmatic, actionable recommendations 
+for users, clinicians, researchers, and manufacturers to support CHT usage and 
+development. We provide an overview of the evolution of multi-sensor CHTs, 
+detailing common sensors and sleep-relevant metrics. We advocate for 
+standardized 'fundamental sleep measures' across manufacturers, distinguishing 
+these from proprietary exploratory metrics with future potential. We outline 
+best practices for using CHT-derived sleep data in healthy individuals while 
+addressing current device limitations. Additionally, we explore their role in 
+evaluating and managing individuals at risk for or diagnosed with insomnia, 
+sleep apnea, or circadian rhythm sleep-wake disorders. Guidance is provided on 
+device selection to align with their intended use and on conducting and 
+interpreting performance evaluation studies. Collaboration with manufacturers is 
+needed to balance feature comprehensiveness with clinical utility and usability. 
+Finally, we examine challenges in integrating heterogeneous sleep data into 
+clinical health records and discuss medical device certification for specific 
+wearable CHT features. By addressing these issues, our recommendations aim to 
+inform the usage of CHTs in the global community and to begin bridging the gap 
+between consumer technology and clinical application, maximizing the potential 
+of CHTs to enhance both personal and community sleep health.
+
+Copyright © 2025 Elsevier B.V. All rights reserved.
+
+DOI: 10.1016/j.sleep.2025.106506
+PMID: 40300398 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of competing interest MCWL is on the 
+medical advisory boards of Oura and Quantactions. MB has received research 
+funding from ZOLLRespicardia and the ResMed Foundation. HS has a patent 
+regarding sleep onset detection sponsored by Re-Time Pty Ltd and has received 
+research support from Re-Time Pty Ltd, Compumedics Ltd, Withings Ltd, and the 
+American Academy of Sleep Medicine Foundation. CG is on the medical advisory 
+boards of Huxley Medical and Apnimed. KB is a consultant for the National Sleep 
+Foundation and has received research funding from Google and Aether Mindtech. 
+SAI is a co-founder and CTO of Acurable. TP is on the medical advisory board of 
+Bayer Healthcare and a consultant to Cerebra, Sleepimage, and has received 
+speaker fees from AGB-Pharma, Bioprojet, Idorsia, Somnico, Philips, and 
+Löwenstein Medical. CAK is a consultant to Cerebra, Avadel Pharmaceuticals, 
+Lilly, Morgan Stanley, Oxama Medical, Restful Robotics, Samsung, SoundHealth 
+Inc., Vivos Therapeutics, Genentech, and Alkermes.
+
+
+7. Sleep Med. 2025 Sep;133:106619. doi: 10.1016/j.sleep.2025.106619. Epub 2025
+May  30.
+
+Navigating the human element in an age of wearable sleep technologies: 
+Reflections on the World Sleep Society recommendations.
+
+Romigi A(1).
+
+Author information:
+(1)International Medical University Saint Camillus UNICAMILLUS, Rome, Italy; 
+IRCCS Neuromed Istituto Neurologico Mediterraneo, Pozzilli, IS, Italy; IRCCS 
+Neuromed Istituto Neurologico Mediterraneo, Sleep Medicine Center, Via Atinense 
+18, Pozzilli, IS, Italy. Electronic address: andrea.romigi@unicamillus.org.
+
+DOI: 10.1016/j.sleep.2025.106619
+PMID: 40499261
+
+Conflict of interest statement: Declaration of competing interest The authors 
+declare that they have no known competing financial interests or personal 
+relationships that could have appeared to influence the work reported in this 
+paper.
+
+
+8. Sleep Health. 2023 Dec;9(6):801-820. doi: 10.1016/j.sleh.2023.07.016. Epub
+2023  Sep 7.
+
+The importance of sleep regularity: a consensus statement of the National Sleep 
+Foundation sleep timing and variability panel.
+
+Sletten TL(1), Weaver MD(2), Foster RG(3), Gozal D(4), Klerman EB(5), Rajaratnam 
+SMW(6), Roenneberg T(7), Takahashi JS(8), Turek FW(9), Vitiello MV(10), Young 
+MW(11), Czeisler CA(12).
+
+Author information:
+(1)Turner Institute for Brain and Mental Health, School of Psychological 
+Sciences, Monash University, Clayton, Victoria, Australia.
+(2)Division of Sleep and Circadian Disorders, Departments of Medicine and 
+Neurology, Brigham and Women's Hospital, Boston, Massachusetts, USA; Division of 
+Sleep Medicine, Harvard Medical School, Boston, Massachusetts, USA.
+(3)Sleep & Circadian Neuroscience Institute, Nuffield Department of Clinical 
+Neurosciences, University of Oxford, Oxford, UK.
+(4)Joan C. Edwards School of Medicine, Marshall University, Huntington, West 
+Virginia, USA.
+(5)Division of Sleep and Circadian Disorders, Departments of Medicine and 
+Neurology, Brigham and Women's Hospital, Boston, Massachusetts, USA; Division of 
+Sleep Medicine, Harvard Medical School, Boston, Massachusetts, USA; Department 
+of Neurology, Massachusetts General Hospital, Boston, Massachusetts, USA.
+(6)Turner Institute for Brain and Mental Health, School of Psychological 
+Sciences, Monash University, Clayton, Victoria, Australia; Division of Sleep and 
+Circadian Disorders, Departments of Medicine and Neurology, Brigham and Women's 
+Hospital, Boston, Massachusetts, USA; Division of Sleep Medicine, Harvard 
+Medical School, Boston, Massachusetts, USA.
+(7)Institutes for Occupational, Social, and Environmental Medicine and Medical 
+Psychology, LMU Munich, Munich, Germany.
+(8)Department of Neuroscience, The University of Texas Southwestern Medical 
+Center, Dallas, Texas, USA; Howard Hughes Medical Institute, The University of 
+Texas Southwestern Medical Center, Dallas, Texas, USA.
+(9)Center for Sleep and Circadian Biology, Department of Neurobiology, 
+Northwestern University, Evanston, Illinois, USA.
+(10)Department of Psychiatry and Behavioral Sciences, University of Washington, 
+Seattle, Washington, USA.
+(11)Laboratory of Genetics, The Rockefeller University, New York City, New York, 
+USA.
+(12)Division of Sleep and Circadian Disorders, Departments of Medicine and 
+Neurology, Brigham and Women's Hospital, Boston, Massachusetts, USA; Division of 
+Sleep Medicine, Harvard Medical School, Boston, Massachusetts, USA. Electronic 
+address: charles_czeisler@hms.harvard.edu.
+
+OBJECTIVE: To develop and present consensus findings of the National Sleep 
+Foundation sleep timing and variability panel regarding the impact of sleep 
+timing variability on health and performance.
+METHODS: The National Sleep Foundation assembled a panel of sleep and circadian 
+experts to evaluate the scientific evidence and conduct a formal consensus and 
+voting procedure. A systematic literature review was conducted using the NIH 
+National Library of Medicine PubMed database, and panelists voted on the 
+appropriateness of 3 questions using a modified Delphi RAND/UCLA Appropriateness 
+Method with 2 rounds of voting.
+RESULTS: The literature search and panel review identified 63 full text 
+publications to inform consensus voting. Panelists achieved consensus on each 
+question: (1) is daily regularity in sleep timing important for (a) health or 
+(b) performance? and (2) when sleep is of insufficient duration during the week 
+(or work days), is catch-up sleep on weekends (or non-work days) important for 
+health? Based on the evidence currently available, panelists agreed to an 
+affirmative response to all 3 questions.
+CONCLUSIONS: Consistency of sleep onset and offset timing is important for 
+health, safety, and performance. Nonetheless, when insufficient sleep is 
+obtained during the week/work days, weekend/non-work day catch-up sleep may be 
+beneficial.
+
+Copyright © 2023. Published by Elsevier Inc.
+
+DOI: 10.1016/j.sleh.2023.07.016
+PMID: 37684151 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of conflict of Interest Dr. Weaver 
+reports consulting with the Fred Hutchinson Cancer Center, the National Sleep 
+Foundation (NSF), and the University of Pittsburgh, and grant support from the 
+Centers for Disease Control and the National Institutes of Health. Dr. Sletten 
+and Dr. Weaver report personal fees from the NSF during the conduct of the 
+study. Dr. Klerman reports grants from the National Institutes of Health, other 
+from Federal Aviation Administration; grants from Havard University; grants from 
+the Massachusetts Insitute of Technology, during consulting for the American 
+Academy of Sleep Medicine Foundation, Circadian Therapeutics, NSF, Sleep 
+Research Society Foundation, Yale University Press and travel support from 
+European Biological Rhythms Society. Dr Klerman’s partner owns Chronsulting. Dr. 
+Takahashi is an Investigator in the Howard Hughes Medical Institute, and a 
+co-founder and an SAB member of Synchronicity Pharma. Dr. Rajaratnam has unpaid 
+appointments at the Cooperative Research Centre for Alertness, Safety and 
+Productivity, Australia, and the Sleep Health Foundation. Dr. Rajaratnam is also 
+supported by grants from Vanda Pharmaceuticals, Philips Respironics, Cephalon, 
+Rio Tinto, BHP Billiton, and Shell. Dr. Rajaratnam has received other support 
+from Optalert, Compumedics, Teva Pharmaceuticals, and Circadian Therapeutics, 
+through his institution. He is a member of the NSF Sleep Timing Variability 
+Consensus Panel, for which he was paid an honorarium through his institution. 
+Dr. Czeisler serves as the incumbent of an endowed professorship provided to the 
+Harvard Medical School by Cephalon, Inc. and reports institutional support for a 
+Quality Improvement Initiative from Delta Airlines and Puget Sound Pilots; 
+education support to the Harvard Medical School Division of Sleep Medicine and 
+support to Brigham and Women’s Hospital from Jazz Pharmaceuticals PLC, Inc., 
+Philips Respironics, Inc., Optum, and ResMed, Inc.; research support to Brigham 
+and Women’s Hospital from Axome Therapeutics, Inc., Dayzz Ltd., Peter Brown and 
+Margaret Hamburg, Regeneron Pharmaceuticals, Sanofi SA, Casey Feldman 
+Foundation, Summus, Inc., Takeda Pharmaceutical Co., Ltd., the Abbaszadeh 
+Foundation, and the CDC Foundation; educational funding to the Sleep and Health 
+Education Program of the Harvard Medical School Division of Sleep Medicine from 
+ResMed, Inc., Teva Pharmaceuticals Industries, Ltd., and Vanda Pharmaceuticals; 
+personal royalty payments on sales of the Actiwatch-2 and Actiwatch-Spectrum 
+devices from Philips Respironics, Inc; personal consulting fees from Axsome, 
+Inc., the Bryte Foundation, Deep, Inc., and Vanda Pharmaceuticals; honoraria 
+from the Associated Professional Sleep Societies, LLC, for the Thomas Roth 
+Lecture of Excellence at SLEEP 2022 from the Massachusetts Medical Society for a 
+New England Journal of Medicine Perspective article, the National Council for 
+Mental Wellbeing, and the NSF for serving as the Chair of the Sleep Timing and 
+Variability Consensus Panel, lecture fees from Teva Pharma Australia PTY Ltd., 
+Merck, Sharpe and Dohme, Oregon Health Sciences University, and Emory University 
+and for serving as an Advisory Board Member for the Institute of Digital Media 
+and Child Development, the Klarman Family Foundation, and the UK Biotechnology 
+and Biological Sciences Research Council. Dr. Czeisler has received personal 
+fees for serving as an expert witness on a number of civil matters, criminal 
+matters, and arbitration cases, including those involving the following 
+commercial and government entities: Amtrak; Bombardier, Inc.; C&J Energy 
+Services; Dallas Police Association; Delta Airlines/Comair; Enterprise 
+Rent-A-Car; FedEx; Greyhound Lines, Inc./Motor Coach Industries/FirstGroup 
+America; PAR Electrical Contractors, Inc.; Puget Sound Pilots; the San Francisco 
+Sheriff’s Department; Schlumberger Technology Corp.; Union Pacific Railroad; 
+United Parcel Service; and Vanda Pharmaceuticals. Dr. Czeisler has received 
+travel support from Merck, Sharpe and Dohme; equity interest in Vanda 
+Pharmaceuticals, Whoop, Inc., and Signos, Inc.; and institutional educational 
+gifts to the Brigham and Women’s Hospital from Johnson & Johnson, Mary Ann, and 
+Stanley Snider via Combined Jewish Philanthropies, Alexandra Drane, DR Capital, 
+Harmony Biosciences, LLC, San Francisco Bar Pilots, Whoop, Inc., Harmony 
+Biosciences LLC, Eisai Co., Ltd., Idorsia Pharmaceuticals Ltd., Sleep Number 
+Corp., Apnimed, Inc., Avadel Pharmaceuticals, Bryte Foundation, f.lux Software, 
+LLC, and the Stuart F. and Diana L. Quan Charitable Fund. Dr. Czeisler's 
+interests were reviewed and are managed by the Brigham and Women's Hospital and 
+Mass General Brigham in accordance with their conflict-of-interest policies.
+
+
+9. J Clin Sleep Med. 2015 Jun 15;11(6):591-2. doi: 10.5664/jcsm.4758.
+
+Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of 
+the American Academy of Sleep Medicine and Sleep Research Society.
+
+Consensus Conference Panel; Watson NF(1), Badr MS(2), Belenky G(3), Bliwise 
+DL(4), Buxton OM(5), Buysse D(6), Dinges DF(7), Gangwisch J(8), Grandner MA(7), 
+Kushida C(9), Malhotra RK(10), Martin JL(11), Patel SR(12), Quan SF(12), Tasali 
+E(13); Non-Participating Observers; Twery M, Croft JB, Maher E; American Academy 
+of Sleep Medicine Staff; Barrett JA, Thomas SM, Heald JL.
+
+Author information:
+(1)University of Washington, Seattle, WA.
+(2)Wayne State University, Detroit, MI.
+(3)Washington State University, Spokane, WA.
+(4)Emory University, Atlanta, GA.
+(5)Pennsylvania State University, University Park, PA.
+(6)University of Pittsburgh, Pittsburgh, PA.
+(7)University of Pennsylvania, Philadelphia, PA.
+(8)Columbia University, New York, NY.
+(9)Stanford University, Stanford, CA.
+(10)Saint Louis University, St. Louis, MO.
+(11)University of California, Los Angeles, Los Angeles, CA.
+(12)Harvard Medical School, Boston, MA.
+(13)The University of Chicago, Chicago, IL.
+
+Sleep is essential for optimal health. The American Academy of Sleep Medicine 
+(AASM) and Sleep Research Society (SRS) developed a consensus recommendation for 
+the amount of sleep needed to promote optimal health in adults, using a modified 
+RAND Appropriateness Method process. The recommendation is summarized here. A 
+manuscript detailing the conference proceedings and evidence supporting the 
+final recommendation statement will be published in SLEEP and the Journal of 
+Clinical Sleep Medicine.
+
+© 2015 American Academy of Sleep Medicine.
+
+DOI: 10.5664/jcsm.4758
+PMCID: PMC4442216
+PMID: 25979105 [Indexed for MEDLINE]
+
+
+10. Sleep. 2015 Jun 1;38(6):843-4. doi: 10.5665/sleep.4716.
+
+Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of 
+the American Academy of Sleep Medicine and Sleep Research Society.
+
+Watson NF(1), Badr MS(2), Belenky G(3), Bliwise DL(4), Buxton OM(5), Buysse 
+D(6), Dinges DF(7), Gangwisch J(8), Grandner MA(7), Kushida C(9), Malhotra 
+RK(10), Martin JL(11), Patel SR(12), Quan SF(12), Tasali E(13).
+
+Author information:
+(1)University of Washington, Seattle, WA.
+(2)Wayne State University, Detroit, MI.
+(3)Washington State University, Spokane, WA.
+(4)Emory University, Atlanta, GA.
+(5)Pennsylvania State University, University Park, PA.
+(6)University of Pittsburgh, Pittsburgh, PA.
+(7)University of Pennsylvania, Philadelphia, PA.
+(8)Columbia University, New York, NY.
+(9)Stanford University, Stanford, CA.
+(10)Saint Louis University, St. Louis, MO.
+(11)University of California, Los Angeles, Los Angeles, CA.
+(12)Harvard Medical School, Boston, MA.
+(13)The University of Chicago, Chicago, IL.
+
+Sleep is essential for optimal health. The American Academy of Sleep Medicine 
+(AASM) and Sleep Research Society (SRS) developed a consensus recommendation for 
+the amount of sleep needed to promote optimal health in adults, using a modified 
+RAND Appropriateness Method process. The recommendation is summarized here. A 
+manuscript detailing the conference proceedings and evidence supporting the 
+final recommendation statement will be published in SLEEP and the Journal of 
+Clinical Sleep Medicine.
+
+© 2015 Associated Professional Sleep Societies, LLC.
+
+DOI: 10.5665/sleep.4716
+PMCID: PMC4434546
+PMID: 26039963 [Indexed for MEDLINE]
+
+
+11. Sleep. 2024 Jan 11;47(1):zsad253. doi: 10.1093/sleep/zsad253.
+
+Sleep regularity is a stronger predictor of mortality risk than sleep duration: 
+A prospective cohort study.
+
+Windred DP(1), Burns AC(1)(2)(3)(4), Lane JM(2)(3)(4)(5), Saxena R(2)(3)(4)(5), 
+Rutter MK(6)(7), Cain SW(1), Phillips AJK(1).
+
+Author information:
+(1)Turner Institute for Brain and Mental Health, School of Psychological 
+Sciences, Faculty of Medicine, Nursing and Health Sciences, Monash University, 
+Melbourne, VIC, Australia.
+(2)Division of Sleep and Circadian Disorders, Brigham and Women's Hospital, 
+Boston, MA, USA.
+(3)Program in Medical and Population Genetics, Broad Institute, Cambridge, MA, 
+USA.
+(4)Center for Genomic Medicine, Massachusetts General Hospital, Boston, MA, USA.
+(5)Department of Anesthesia, Critical Care and Pain Medicine, Massachusetts 
+General Hospital and Harvard Medical School, Boston, MA, USA.
+(6)Centre for Biological Timing, Division of Endocrinology, Diabetes and 
+Gastroenterology, School of Medical Sciences, Faculty of Biology, Medicine and 
+Health, Manchester Academic Health Science Centre, University of Manchester, 
+Manchester, UK.
+(7)Diabetes, Endocrinology and Metabolism Centre, NIHR Manchester Biomedical 
+Research Centre, Manchester University NHS Foundation Trust, Manchester, UK.
+
+Comment in
+    Sleep. 2024 Jan 11;47(1):zsad285. doi: 10.1093/sleep/zsad285.
+
+Abnormally short and long sleep are associated with premature mortality, and 
+achieving optimal sleep duration has been the focus of sleep health guidelines. 
+Emerging research demonstrates that sleep regularity, the day-to-day consistency 
+of sleep-wake timing, can be a stronger predictor for some health outcomes than 
+sleep duration. The role of sleep regularity in mortality, however, has not been 
+investigated in a large cohort with objective data. We therefore aimed to 
+compare how sleep regularity and duration predicted risk for all-cause and 
+cause-specific mortality. We calculated Sleep Regularity Index (SRI) scores 
+from > 10 million hours of accelerometer data in 60 977 UK Biobank participants 
+(62.8 ± 7.8 years, 55.0% female, median[IQR] SRI: 81.0[73.8-86.3]). Mortality 
+was reported up to 7.8 years after accelerometer recording in 1859 participants 
+(4.84 deaths per 1000 person-years, mean (±SD) follow-up of 6.30 ± 0.83 years). 
+Higher sleep regularity was associated with a 20%-48% lower risk of all-cause 
+mortality (p < .001 to p = 0.004), a 16%-39% lower risk of cancer mortality 
+(p < 0.001 to p = 0.017), and a 22%-57% lower risk of cardiometabolic mortality 
+(p < 0.001 to p = 0.048), across the top four SRI quintiles compared to the 
+least regular quintile. Results were adjusted for age, sex, ethnicity, and 
+sociodemographic, lifestyle, and health factors. Sleep regularity was a stronger 
+predictor of all-cause mortality than sleep duration, by comparing equivalent 
+mortality models, and by comparing nested SRI-mortality models with and without 
+sleep duration (p = 0.14-0.20). These findings indicate that sleep regularity is 
+an important predictor of mortality risk and is a stronger predictor than sleep 
+duration. Sleep regularity may be a simple, effective target for improving 
+general health and survival.
+
+© The Author(s) 2023. Published by Oxford University Press on behalf of Sleep 
+Research Society.
+
+DOI: 10.1093/sleep/zsad253
+PMCID: PMC10782501
+PMID: 37738616 [Indexed for MEDLINE]
+
+
+12. Sleep Health. 2017 Feb;3(1):6-19. doi: 10.1016/j.sleh.2016.11.006. Epub 2016
+Dec  23.
+
+National Sleep Foundation's sleep quality recommendations: first report.
+
+Ohayon M(1), Wickwire EM(2), Hirshkowitz M(3), Albert SM(4), Avidan A(5), Daly 
+FJ(6), Dauvilliers Y(7), Ferri R(8), Fung C(9), Gozal D(10), Hazen N(11), 
+Krystal A(12), Lichstein K(13), Mallampalli M(14), Plazzi G(15), Rawding R(16), 
+Scheer FA(17), Somers V(18), Vitiello MV(19).
+
+Author information:
+(1)Stanford Sleep Epidemiology Research Center, Division of Public Mental Health 
+and Population Sciences, Stanford University School of Medicine, Palo Alto, CA, 
+USA. Electronic address: research@sleepfoundation.org.
+(2)Department of Psychiatry, University of Maryland School of Medicine, 
+Baltimore, MD, USA; Sleep Disorders Center, Division of Pulmonary and Critical 
+Care Medicine, University of Maryland School of Medicine, Baltimore, MD, USA.
+(3)Division of Public Mental Health and Population Sciences, School of Medicine, 
+Stanford University, Stanford, CA, USA; Department of Medicine, Baylor College 
+of Medicine, Houston, TX, USA.
+(4)Department of Behavioral and Community Health Sciences, University of 
+Pittsburgh Graduate School of Public Health, Pittsburgh, PA.
+(5)UCLA Sleep Disorders Center, UCLA Neurology Clinic, Department of Neurology, 
+UCLA, Los Angeles, CA, USA.
+(6)Department of Biomedical Sciences, College of Osteopathic Medicine, 
+University of New England, Biddeford, ME, USA.
+(7)Sleep Disorders Center, Department of Neurology, Gui-de-Chauliac Hospital, 
+CHU Montpellier, Montpellier, France.
+(8)Department of Neurology I.C., Oasi Institute for Research on Mental 
+Retardation and Brain Aging (IRCCS), Troina, Italy.
+(9)David Geffen School of Medicine at UCLA, VA Greater Los Angeles Healthcare 
+System, Los Angeles, CA, USA.
+(10)Department of Pediatrics, The University of Chicago Medicine Comer 
+Children's Hospital, University of Chicago, Chicago, IL, USA.
+(11)Human Development and Family Sciences, University of Texas at Austin, 
+Austin, TX, USA.
+(12)Neurosciences Medicine, Duke Clinical Research Institute, Durham, NC, USA.
+(13)Sleep Research Project, Department of Psychology, The University of Alabama, 
+Tuscaloosa, AL, USA.
+(14)Scientific Affairs, Society for Women's Health Research, Washington, DC, 
+USA.
+(15)Department of Biomedical and Neuromotor Sciences, University of Bologna, 
+Bologna, Italy; IRCCS Istituto delle Scienze Neurologiche di Bologna, Bologna, 
+Italy.
+(16)Department of Biology, Gannon University, Erie, PA, USA.
+(17)Medical Chronobiology Program, Division of Sleep and Circadian Disorders, 
+Brigham & Women's Hospital, Boston, MA, USA.
+(18)Department of Internal Medicine, Mayo Clinic, Rochester, MN, USA.
+(19)Department of Psychiatry and Behavioral Sciences, University of Washington, 
+Seattle, WA, USA.
+
+Comment in
+    Sleep Health. 2017 Feb;3(1):20-21. doi: 10.1016/j.sleh.2016.11.008.
+    Sleep Health. 2021 Aug;7(4):415-416. doi: 10.1016/j.sleh.2021.05.002.
+
+OBJECTIVES: To provide evidence-based recommendations and guidance to the public 
+regarding indicators of good sleep quality across the life-span.
+METHODS: The National Sleep Foundation assembled a panel of experts from the 
+sleep community and representatives appointed by stakeholder organizations 
+(Sleep Quality Consensus Panel). A systematic literature review identified 277 
+studies meeting inclusion criteria. Abstracts and full-text articles were 
+provided to the panelists for review and discussion. A modified Delphi RAND/UCLA 
+Appropriateness Method with 3 rounds of voting was used to determine agreement.
+RESULTS: For most of the sleep continuity variables (sleep latency, number of 
+awakenings >5minutes, wake after sleep onset, and sleep efficiency), the panel 
+members agreed that these measures were appropriate indicators of good sleep 
+quality across the life-span. However, overall, there was less or no consensus 
+regarding sleep architecture or nap-related variables as elements of good sleep 
+quality.
+CONCLUSIONS: There is consensus among experts regarding some indicators of sleep 
+quality among otherwise healthy individuals. Education and public health 
+initiatives regarding good sleep quality will require sustained and 
+collaborative efforts from multiple stakeholders. Future research should explore 
+how sleep architecture and naps relate to sleep quality. Implications and 
+limitations of the consensus recommendations are discussed.
+
+Copyright © 2016 National Sleep Foundation. Published by Elsevier Inc. All 
+rights reserved.
+
+DOI: 10.1016/j.sleh.2016.11.006
+PMID: 28346153 [Indexed for MEDLINE]
+
+
+13. J Clin Sleep Med. 2018 May 15;14(5):877-880. doi: 10.5664/jcsm.7128.
+
+Consumer Sleep Technology: An American Academy of Sleep Medicine Position 
+Statement.
+
+Khosla S(1), Deak MC(2), Gault D(3), Goldstein CA(4), Hwang D(5), Kwon Y(6), 
+O'Hearn D(7), Schutte-Rodin S(8), Yurcheshen M(9), Rosen IM(8), Kirsch DB(10), 
+Chervin RD(4), Carden KA(11), Ramar K(12), Aurora RN(13), Kristo DA(14), 
+Malhotra RK(15), Martin JL(16)(17), Olson EJ(12), Rosen CL(18), Rowley JA(19); 
+American Academy of Sleep Medicine Board of Directors.
+
+Author information:
+(1)North Dakota Center for Sleep, Fargo, North Dakota.
+(2)eviCore Healthcare, Bluffton, South Carolina.
+(3)Greenville Health System, University of South Carolina, Greenville, South 
+Carolina.
+(4)University of Michigan Sleep Disorders Center, Ann Arbor, Michigan.
+(5)Southern California Permanente Medical Group, Kaiser Permanente Fontana Sleep 
+Disorders Center, Fontana, California.
+(6)Cardiovascular Division, Department of Medicine, University of Virginia, 
+Charlottesville, Virginia.
+(7)Department of Medicine, University of Washington, Seattle, Washington.
+(8)Division of Sleep Medicine, Department of Medicine, Perelman School of 
+Medicine at the University of Pennsylvania, Philadelphia, Pennsylvania.
+(9)UR Medicine Sleep Center, Department of Neurology, University of Rochester 
+School of Medicine and Dentistry, Rochester, New York.
+(10)Carolinas Healthcare Medical Group Sleep Services, Charlotte, North 
+Carolina.
+(11)Saint Thomas Medical Partners - Sleep Specialists, Nashville, Tennessee.
+(12)Division of Pulmonary and Critical Care Medicine, Center for Sleep Medicine, 
+Mayo Clinic, Rochester, Minnesota.
+(13)Johns Hopkins University, School of Medicine, Baltimore, Maryland.
+(14)University of Pittsburgh, Pittsburgh, Pennsylvania.
+(15)Washington University Sleep Center, Washington University, St. Louis, 
+Missouri.
+(16)Veteran Affairs Greater Los Angeles Health System, North Hills, California.
+(17)David Geffen School of Medicine, UCLA, Los Angeles, California.
+(18)Department of Pediatrics, Case Western Reserve University, University 
+Hospitals - Cleveland Medical Center, Cleveland, Ohio.
+(19)Wayne State University, Detroit, Michigan.
+
+Comment in
+    J Clin Sleep Med. 2019 Jan 15;15(1):159-161. doi: 10.5664/jcsm.7596.
+    J Clin Sleep Med. 2019 Jan 15;15(1):163-165. doi: 10.5664/jcsm.7598.
+
+Consumer sleep technologies (CSTs) are widespread applications and devices that 
+purport to measure and even improve sleep. Sleep clinicians may frequently 
+encounter CST in practice and, despite lack of validation against gold standard 
+polysomnography, familiarity with these devices has become a patient 
+expectation. This American Academy of Sleep Medicine position statement details 
+the disadvantages and potential benefits of CSTs and provides guidance when 
+approaching patient-generated health data from CSTs in a clinical setting. Given 
+the lack of validation and United States Food and Drug Administration (FDA) 
+clearance, CSTs cannot be utilized for the diagnosis and/or treatment of sleep 
+disorders at this time. However, CSTs may be utilized to enhance the 
+patient-clinician interaction when presented in the context of an appropriate 
+clinical evaluation. The ubiquitous nature of CSTs may further sleep research 
+and practice. However, future validation, access to raw data and algorithms, and 
+FDA oversight are needed.
+
+© 2018 American Academy of Sleep Medicine.
+
+DOI: 10.5664/jcsm.7128
+PMCID: PMC5940440
+PMID: 29734997 [Indexed for MEDLINE]
