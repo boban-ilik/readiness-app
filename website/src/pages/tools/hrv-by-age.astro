@@ -27,21 +27,31 @@ const schema = [
   ]),
 ];
 
-// Chart geometry, computed at build time so the chart is plain SVG with no script.
-const W = 720;
-const H = 380;
-const PAD = { left: 52, right: 16, top: 16, bottom: 48 };
-const Y_MIN = 3;
-const Y_MAX = 260;
-const plotW = W - PAD.left - PAD.right;
-const plotH = H - PAD.top - PAD.bottom;
+// Chart geometry, computed at build time: the chart is complete as plain SVG.
+// The script further down only adds the highlight switch, the hover readout and
+// the marker for a number the visitor types in.
+const GEO = { W: 760, H: 440, left: 54, right: 30, top: 26, bottom: 54, yMin: 3, yMax: 260 };
+const plotW = GEO.W - GEO.left - GEO.right;
+const plotH = GEO.H - GEO.top - GEO.bottom;
 const y = (v: number) =>
-  PAD.top + plotH * (1 - (Math.log(v) - Math.log(Y_MIN)) / (Math.log(Y_MAX) - Math.log(Y_MIN)));
+  GEO.top +
+  plotH * (1 - (Math.log(v) - Math.log(GEO.yMin)) / (Math.log(GEO.yMax) - Math.log(GEO.yMin)));
 const step = plotW / HRV_BY_AGE.length;
-const cx = (i: number) => PAD.left + step * (i + 0.5);
+const cx = (i: number) => GEO.left + step * (i + 0.5);
 const TICKS = [5, 10, 20, 50, 100, 200];
-const BAR = 9;
 const fmt = (v: number) => (Number.isInteger(v) ? v.toFixed(1) : String(v));
+const r1 = (n: number) => n.toFixed(1);
+
+type Sex = 'women' | 'men';
+const series = (sex: Sex) => {
+  const pts = HRV_BY_AGE.map((g, i) => ({ x: cx(i), g: g[sex] }));
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${r1(p.x)} ${r1(y(p.g.median))}`).join(' ');
+  const upper = pts.map((p, i) => `${i ? 'L' : 'M'}${r1(p.x)} ${r1(y(p.g.p98))}`).join(' ');
+  const lower = [...pts].reverse().map((p) => `L${r1(p.x)} ${r1(y(p.g.p2))}`).join(' ');
+  return { sex, pts, line, band: `${upper} ${lower} Z` };
+};
+const SERIES = [series('women'), series('men')];
+const last = HRV_BY_AGE.length - 1;
 const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
 ---
 
@@ -105,41 +115,91 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
 
         <h2>HRV by age chart</h2>
         <p>
-          Each bar runs from the 2nd to the 98th percentile of RMSSD for one age group, and the
-          mark across it is the median. The scale is logarithmic, because the top of the range
-          sits ten to thirty times above the bottom.
+          The line is the median RMSSD for each age group. The shaded band runs from the 2nd to
+          the 98th percentile, so 96% of the sample sits inside it. The scale is logarithmic,
+          because the top of the range is ten to thirty times the bottom.
         </p>
 
-        <figure class="hrv-chart">
-          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hrv-chart-title hrv-chart-desc">
-            <title id="hrv-chart-title">Median RMSSD and 2nd to 98th percentile range by age group, women and men</title>
-            <desc id="hrv-chart-desc">
-              Median RMSSD falls from about 52 ms for women and 48 ms for men at 20 to 24, to about
-              16 ms and 15 ms at 75 and over. The range in every age group spans roughly a factor
-              of ten or more. The full values are in the table below the chart.
-            </desc>
-            {TICKS.map((t) => (
-              <g>
-                <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} class="grid" />
-                <text x={PAD.left - 8} y={y(t) + 4} text-anchor="end" class="axis">{t}</text>
+        <figure class="hrv-chart" id="hrv-chart" data-sex="women">
+          <div class="hrv-chart-head">
+            <div class="hrv-toggle" role="group" aria-label="Group to highlight">
+              <button type="button" data-sex="women" aria-pressed="true">Women</button>
+              <button type="button" data-sex="men" aria-pressed="false">Men</button>
+            </div>
+            <p class="hrv-legend">
+              <span class="hrv-key hrv-key-w"></span>Women
+              <span class="hrv-key hrv-key-m"></span>Men
+              <span class="hrv-key-note">Line: median. Band: 2nd to 98th percentile.</span>
+            </p>
+          </div>
+
+          <div class="hrv-plot">
+            <svg viewBox={`0 0 ${GEO.W} ${GEO.H}`} role="img" aria-labelledby="hrv-chart-title hrv-chart-desc">
+              <title id="hrv-chart-title">Median RMSSD and 2nd to 98th percentile range by age group, women and men</title>
+              <desc id="hrv-chart-desc">
+                Median RMSSD falls from about 52 ms for women and 48 ms for men at 20 to 24, to
+                about 16 ms and 15 ms at 75 and over. The range in every age group spans roughly
+                a factor of ten or more. The full values are in the table below the chart.
+              </desc>
+
+              {TICKS.map((t) => (
+                <g>
+                  <line x1={GEO.left} x2={GEO.W - GEO.right} y1={y(t)} y2={y(t)} class="hrv-grid" />
+                  <text x={GEO.left - 10} y={y(t) + 4} text-anchor="end" class="hrv-axis">{t}</text>
+                </g>
+              ))}
+              {HRV_BY_AGE.map((g, i) => (
+                <text x={cx(i)} y={GEO.H - GEO.bottom + 22} text-anchor="middle" class="hrv-axis">
+                  {g.lo === 75 ? '75+' : g.lo}
+                </text>
+              ))}
+              <text x={GEO.left + plotW / 2} y={GEO.H - 10} text-anchor="middle" class="hrv-axis-title">Age group, by starting age</text>
+              <text x="14" y={GEO.top + plotH / 2} text-anchor="middle" class="hrv-axis-title" transform={`rotate(-90 14 ${GEO.top + plotH / 2})`}>RMSSD, ms (log scale)</text>
+
+              <rect id="hrv-col" class="hrv-col" x="0" y={GEO.top} width={step} height={plotH} rx="6" visibility="hidden" />
+
+              {SERIES.map((s) => (
+                <g class={`hrv-series hrv-s-${s.sex}`}>
+                  <path d={s.band} class="hrv-band" />
+                  <path d={s.line} class="hrv-line" />
+                  {s.pts.map((p) => (
+                    <circle cx={r1(p.x)} cy={r1(y(p.g.median))} r="4" class="hrv-dot" />
+                  ))}
+                  <text x={r1(s.pts[0].x)} y={r1(y(s.pts[0].g.median) - 12)} text-anchor="middle" class="hrv-direct">
+                    {fmt(s.pts[0].g.median)} ms
+                  </text>
+                  <text x={r1(s.pts[last].x)} y={r1(y(s.pts[last].g.median) - 12)} text-anchor="middle" class="hrv-direct">
+                    {fmt(s.pts[last].g.median)} ms
+                  </text>
+                </g>
+              ))}
+
+              <line id="hrv-cross" class="hrv-cross" x1="0" x2="0" y1={GEO.top} y2={GEO.top + plotH} visibility="hidden" />
+
+              <g id="hrv-you" visibility="hidden">
+                <circle id="hrv-you-dot" r="6.5" class="hrv-you-dot" />
+                <text id="hrv-you-label" class="hrv-you-label" text-anchor="start"></text>
               </g>
-            ))}
-            {HRV_BY_AGE.map((g, i) => (
-              <g>
-                <rect x={cx(i) - BAR - 2} y={y(g.women.p98)} width={BAR} height={y(g.women.p2) - y(g.women.p98)} rx="3" class="bar-w" />
-                <line x1={cx(i) - BAR - 5} x2={cx(i) + 1} y1={y(g.women.median)} y2={y(g.women.median)} class="med-w" />
-                <rect x={cx(i) + 2} y={y(g.men.p98)} width={BAR} height={y(g.men.p2) - y(g.men.p98)} rx="3" class="bar-m" />
-                <line x1={cx(i) - 1} x2={cx(i) + BAR + 5} y1={y(g.men.median)} y2={y(g.men.median)} class="med-m" />
-                <text x={cx(i)} y={H - PAD.bottom + 18} text-anchor="middle" class="axis">{g.lo === 75 ? '75+' : g.lo}</text>
-              </g>
-            ))}
-            <text x={PAD.left + plotW / 2} y={H - 8} text-anchor="middle" class="axis-title">Age group, by starting age</text>
-            <text x="14" y={PAD.top + plotH / 2} text-anchor="middle" class="axis-title" transform={`rotate(-90 14 ${PAD.top + plotH / 2})`}>RMSSD, ms</text>
-          </svg>
+
+              {HRV_BY_AGE.map((g, i) => (
+                <rect
+                  class="hrv-hit"
+                  data-i={i}
+                  x={GEO.left + step * i}
+                  y={GEO.top}
+                  width={step}
+                  height={plotH}
+                  tabindex="0"
+                  role="button"
+                  aria-label={`Age ${g.label}. Women: median ${fmt(g.women.median)} ms, range ${fmt(g.women.p2)} to ${fmt(g.women.p98)}. Men: median ${fmt(g.men.median)} ms, range ${fmt(g.men.p2)} to ${fmt(g.men.p98)}.`}
+                />
+              ))}
+            </svg>
+            <div class="hrv-tip" id="hrv-tip" hidden></div>
+          </div>
           <figcaption>
-            <span class="key key-w"></span> Women
-            <span class="key key-m"></span> Men
-            <span class="key-note">Bar: 2nd to 98th percentile. Line: median.</span>
+            Hover or tap an age group for its values. Source: Lifelines Cohort Study, 10-second
+            daytime ECGs.
           </figcaption>
         </figure>
 
@@ -224,17 +284,148 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
     </div>
   </article>
 
-  <script is:inline define:vars={{ rows: HRV_BY_AGE }}>
+  <script is:inline define:vars={{ rows: HRV_BY_AGE, GEO }}>
     (function () {
       var form = document.getElementById('hrv-form');
       var out = document.getElementById('hrv-result');
-      if (!form || !out) return;
+      var fig = document.getElementById('hrv-chart');
+      if (!form || !out || !fig) return;
 
+      var svg = fig.querySelector('svg');
+      var tip = document.getElementById('hrv-tip');
+      var cross = document.getElementById('hrv-cross');
+      var col = document.getElementById('hrv-col');
+      var you = document.getElementById('hrv-you');
+      var youDot = document.getElementById('hrv-you-dot');
+      var youLabel = document.getElementById('hrv-you-label');
+
+      var plotW = GEO.W - GEO.left - GEO.right;
+      var plotH = GEO.H - GEO.top - GEO.bottom;
+      var step = plotW / rows.length;
+      function cx(i) { return GEO.left + step * (i + 0.5); }
+      function yOf(v) {
+        return GEO.top + plotH * (1 - (Math.log(v) - Math.log(GEO.yMin)) / (Math.log(GEO.yMax) - Math.log(GEO.yMin)));
+      }
+      function show(v) { return Number.isInteger(v) ? v.toFixed(1) : String(v); }
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      // Which group is highlighted.
+      function setSex(sex) {
+        fig.setAttribute('data-sex', sex);
+        fig.querySelectorAll('.hrv-toggle button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-sex') === sex));
+        });
+      }
+      fig.querySelectorAll('.hrv-toggle button').forEach(function (b) {
+        b.addEventListener('click', function () { setSex(b.getAttribute('data-sex')); });
+      });
+
+      // Hover and focus readout: one tooltip, both groups, values first.
+      function tipRow(cls, name, cell) {
+        var row = el('div', 'hrv-tip-row');
+        row.appendChild(el('span', 'hrv-tip-key ' + cls));
+        var txt = el('div', 'hrv-tip-txt');
+        txt.appendChild(el('strong', null, show(cell.median) + ' ms'));
+        txt.appendChild(el('span', null, name + ' · ' + show(cell.p2) + ' to ' + show(cell.p98)));
+        row.appendChild(txt);
+        return row;
+      }
+      function showTip(i) {
+        var g = rows[i];
+        tip.textContent = '';
+        tip.appendChild(el('div', 'hrv-tip-title', 'Age ' + g.label));
+        tip.appendChild(tipRow('hrv-key-w', 'Women', g.women));
+        tip.appendChild(tipRow('hrv-key-m', 'Men', g.men));
+        tip.hidden = false;
+        cross.setAttribute('x1', cx(i)); cross.setAttribute('x2', cx(i));
+        cross.setAttribute('visibility', 'visible');
+        var width = svg.getBoundingClientRect().width;
+        var scale = width / GEO.W;
+        var x = cx(i) * scale;
+        var w = tip.offsetWidth;
+        var left = x + 14;
+        if (left + w > width) left = x - w - 14;
+        tip.style.left = Math.max(0, left) + 'px';
+        tip.style.top = (GEO.top * scale + 6) + 'px';
+        fig.querySelectorAll('.hrv-hit').forEach(function (h) { h.classList.toggle('is-on', h.getAttribute('data-i') === String(i)); });
+      }
+      function hideTip() {
+        tip.hidden = true;
+        cross.setAttribute('visibility', 'hidden');
+        fig.querySelectorAll('.hrv-hit').forEach(function (h) { h.classList.remove('is-on'); });
+      }
+      fig.querySelectorAll('.hrv-hit').forEach(function (h) {
+        var i = parseInt(h.getAttribute('data-i'), 10);
+        h.addEventListener('pointerenter', function () { showTip(i); });
+        h.addEventListener('pointerdown', function () { showTip(i); });
+        h.addEventListener('focus', function () { showTip(i); });
+        h.addEventListener('blur', hideTip);
+      });
+      svg.addEventListener('pointerleave', hideTip);
+
+      // The checker.
       var RMSSD_DEVICES = { garmin: 'Garmin', oura: 'Oura', whoop: 'Whoop', fitbit: 'Fitbit', polar: 'Polar' };
 
-      function show(v) { return Number.isInteger(v) ? v.toFixed(1) : String(v); }
-      function para(text) { var p = document.createElement('p'); p.textContent = text; return p; }
-      function heading(text) { var h = document.createElement('h3'); h.textContent = text; return h; }
+      function para(text) { return el('p', null, text); }
+
+      // A strip for one age group: the range, the median, and the typed number.
+      function strip(cell, value, sex) {
+        var lo = Math.min(cell.p2, value) / 1.3;
+        var hi = Math.max(cell.p98, value) * 1.3;
+        function pos(v) { return ((Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * 100; }
+        var wrap = el('div', 'hrv-strip hrv-strip-' + sex);
+        wrap.setAttribute('role', 'img');
+        wrap.setAttribute('aria-label',
+          'Your ' + show(value) + ' ms against a range of ' + show(cell.p2) + ' to ' + show(cell.p98) +
+          ' ms with a median of ' + show(cell.median) + ' ms, on a logarithmic scale.');
+        var youTag = el('div', 'hrv-strip-you', 'You · ' + show(value) + ' ms');
+        youTag.style.left = Math.min(Math.max(pos(value), 12), 88) + '%';
+        wrap.appendChild(youTag);
+        var track = el('div', 'hrv-strip-track');
+        var range = el('div', 'hrv-strip-range');
+        range.style.left = pos(cell.p2) + '%';
+        range.style.width = (pos(cell.p98) - pos(cell.p2)) + '%';
+        track.appendChild(range);
+        var med = el('div', 'hrv-strip-median');
+        med.style.left = pos(cell.median) + '%';
+        track.appendChild(med);
+        var dot = el('div', 'hrv-strip-dot');
+        dot.style.left = pos(value) + '%';
+        track.appendChild(dot);
+        wrap.appendChild(track);
+        var labels = el('div', 'hrv-strip-labels');
+        [[cell.p2, '2nd percentile'], [cell.median, 'Median'], [cell.p98, '98th percentile']].forEach(function (pair, idx) {
+          var l = el('div', 'hrv-strip-label hrv-strip-label-' + idx);
+          l.style.left = pos(pair[0]) + '%';
+          l.appendChild(el('strong', null, show(pair[0])));
+          l.appendChild(el('span', null, pair[1]));
+          labels.appendChild(l);
+        });
+        wrap.appendChild(labels);
+        return wrap;
+      }
+
+      function mark(index, sex, value, plotIt) {
+        setSex(sex);
+        col.setAttribute('x', GEO.left + step * index);
+        col.setAttribute('visibility', 'visible');
+        if (!plotIt) { you.setAttribute('visibility', 'hidden'); return; }
+        var clamped = Math.min(Math.max(value, GEO.yMin * 1.08), GEO.yMax * 0.93);
+        var x = cx(index);
+        var yy = yOf(clamped);
+        youDot.setAttribute('cx', x); youDot.setAttribute('cy', yy);
+        var rightSide = index < rows.length - 2;
+        youLabel.setAttribute('text-anchor', rightSide ? 'start' : 'end');
+        youLabel.setAttribute('x', x + (rightSide ? 12 : -12));
+        youLabel.setAttribute('y', yy + 4);
+        youLabel.textContent = 'You · ' + show(value) + ' ms';
+        you.setAttribute('visibility', 'visible');
+      }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -255,12 +446,14 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
         }
 
         var whole = Math.floor(age);
-        var group = rows.filter(function (g) { return whole >= g.lo && whole <= g.hi; })[0];
-        if (!group) return;
+        var index = -1;
+        rows.forEach(function (g, i) { if (whole >= g.lo && whole <= g.hi) index = i; });
+        if (index < 0) return;
+        var group = rows[index];
         var cell = group[sex];
         var who = (sex === 'women' ? 'women' : 'men') + ' aged ' + group.label;
 
-        out.appendChild(heading('The published range for ' + who));
+        out.appendChild(el('h3', null, 'The published range for ' + who));
         out.appendChild(para(
           'Median RMSSD: ' + show(cell.median) + ' ms. 96% of the sample fell between ' +
           show(cell.p2) + ' and ' + show(cell.p98) + ' ms. This row rests on ' +
@@ -268,14 +461,17 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
         ));
 
         var isRmssd = Object.prototype.hasOwnProperty.call(RMSSD_DEVICES, device);
+        mark(index, sex, value, isRmssd);
+
         if (isRmssd) {
+          out.appendChild(strip(cell, value, sex));
           var where;
           if (value < cell.p2) where = 'below the bottom of that range';
           else if (value > cell.p98) where = 'above the top of that range';
           else if (value < cell.median) where = 'inside that range, below the median';
           else if (value > cell.median) where = 'inside that range, above the median';
           else where = 'inside that range, at the median';
-          out.appendChild(para('Your ' + show(value) + ' ms sits ' + where + '.'));
+          out.appendChild(para('Your ' + show(value) + ' ms sits ' + where + '. It is also marked on the chart below.'));
           out.appendChild(para(
             RMSSD_DEVICES[device] + ' reports RMSSD, the same metric as the table, but measured overnight ' +
             'with an optical sensor. The table comes from 10-second daytime ECGs, so read this as ' +
@@ -288,17 +484,19 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
           out.appendChild(para(
             'This table does not apply to your number. An Apple Watch reports SDNN in the Health app, ' +
             'and the table is RMSSD. They are different calculations, so placing your ' + show(value) +
-            ' ms against this row would mislead you.'
+            ' ms against this row would mislead you. The chart below highlights your age group without marking your number.'
           ));
         } else if (device === 'apple-recovery') {
           out.appendChild(para(
             'This table may not apply to your number. Apple does not state in its support pages which ' +
-            'metric Recovery HRV uses, so your ' + show(value) + ' ms cannot be placed against an RMSSD table with confidence.'
+            'metric Recovery HRV uses, so your ' + show(value) + ' ms cannot be placed against an RMSSD table with confidence. ' +
+            'The chart below highlights your age group without marking your number.'
           ));
         } else {
           out.appendChild(para(
             'Check which metric your device reports. If it is RMSSD, the range above is a rough orientation ' +
-            'point for your ' + show(value) + ' ms. If it is SDNN, the table does not apply.'
+            'point for your ' + show(value) + ' ms. If it is SDNN, the table does not apply. ' +
+            'The chart below highlights your age group without marking your number.'
           ));
         }
 
@@ -310,7 +508,14 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
   </script>
 </Base>
 
-<style>
+<style is:global>
+  /* Every class here starts with hrv- so nothing leaks to other pages. Global,
+     not scoped, because the result and the tooltip are built by the script. */
+
+  /* Chart colours: stepped for the dark surface and checked with the palette
+     validator (lightness band, chroma, colour-blind separation, contrast). */
+  .hrv-chart, .hrv-result { --hrv-w: #c98500; --hrv-m: #3987e5; }
+
   .hrv-form {
     margin: 28px 0 8px;
     padding: 24px;
@@ -335,13 +540,28 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
   .hrv-fields input,
   .hrv-fields select {
     width: 100%;
-    padding: 11px 12px;
+    height: 48px;
+    padding: 0 12px;
     font: inherit;
     font-size: 1rem;
+    line-height: 1.2;
     color: var(--text-primary);
-    background: var(--bg-primary);
+    background-color: var(--bg-primary);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
+  }
+  /* The browser's own arrow sits at the edge and at a different height per
+     browser, so the select draws one: same box as the inputs, arrow centred
+     and inset. */
+  .hrv-fields select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%239BA3B8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
   }
   .hrv-fields input:focus-visible,
   .hrv-fields select:focus-visible {
@@ -349,11 +569,13 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
     outline-offset: 2px;
   }
   .hrv-form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
-  .hrv-private {
-    margin: 16px 0 0 !important;
+  .post-body .hrv-private {
+    margin: 16px 0 0;
     font-size: 0.85rem;
     color: var(--text-secondary);
   }
+
+  /* Result */
   .hrv-result {
     margin: 20px 0 8px;
     padding: 22px 24px 6px;
@@ -361,37 +583,167 @@ const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
     background: var(--bg-tertiary);
     border-radius: 0 14px 14px 0;
   }
-  .hrv-result :global(h3) { margin: 0 0 10px; font-size: 1.1rem; }
-  .hrv-result :global(p) { margin: 0 0 14px; }
+  .post-body .hrv-result h3 { margin: 0 0 10px; font-size: 1.1rem; }
+  .post-body .hrv-result p { margin: 0 0 14px; }
 
-  .hrv-chart { margin: 8px 0 28px; overflow-x: auto; }
-  .hrv-chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
-  .hrv-chart .grid { stroke: var(--border-subtle); stroke-width: 1; }
-  .hrv-chart .axis { fill: var(--text-secondary); font-size: 14px; }
-  .hrv-chart .axis-title { fill: var(--text-secondary); font-size: 14px; }
-  .hrv-chart .bar-w { fill: var(--amber); opacity: 0.38; }
-  .hrv-chart .med-w { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; }
-  .hrv-chart .bar-m { fill: #6FA8DC; opacity: 0.38; }
-  .hrv-chart .med-m { stroke: #6FA8DC; stroke-width: 3; stroke-linecap: round; }
-  .hrv-chart figcaption {
-    margin-top: 10px;
-    font-size: 0.85rem;
+  .hrv-strip { position: relative; margin: 26px 6px 20px; padding-top: 34px; }
+  .hrv-strip-women { --hrv-c: var(--hrv-w); }
+  .hrv-strip-men { --hrv-c: var(--hrv-m); }
+  .hrv-strip-track {
+    position: relative;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--bg-primary);
+  }
+  .hrv-strip-range {
+    position: absolute; top: 0; bottom: 0;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--hrv-c) 38%, transparent);
+  }
+  .hrv-strip-median {
+    position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--hrv-c);
+  }
+  .hrv-strip-dot {
+    position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    box-shadow: 0 0 0 3px var(--bg-tertiary);
+  }
+  .hrv-strip-you {
+    position: absolute; top: 0;
+    transform: translateX(-50%);
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+  }
+  .hrv-strip-labels { position: relative; height: 40px; margin-top: 10px; }
+  .hrv-strip-label {
+    position: absolute; top: 0;
+    transform: translateX(-50%);
+    text-align: center; white-space: nowrap;
+    font-size: 0.75rem; line-height: 1.3;
     color: var(--text-secondary);
   }
-  .hrv-chart .key {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin: 0 6px 0 0;
-    border-radius: 2px;
+  .hrv-strip-label strong { display: block; font-size: 0.9rem; color: var(--text-primary); }
+  .hrv-strip-label-0 { transform: none; text-align: left; }
+  .hrv-strip-label-2 { transform: translateX(-100%); text-align: right; }
+
+  /* Chart */
+  .hrv-chart {
+    margin: 8px 0 28px;
+    padding: 18px 18px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
   }
-  .hrv-chart .key-w { background: var(--amber); }
-  .hrv-chart .key-m { background: #6FA8DC; margin-left: 14px; }
-  .hrv-chart .key-note { margin-left: 14px; }
+  .hrv-chart-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 18px;
+    margin-bottom: 8px;
+  }
+  .hrv-toggle {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+  .hrv-toggle button {
+    padding: 7px 16px;
+    font: inherit; font-size: 0.88rem; font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0; border-radius: 8px;
+    cursor: pointer;
+  }
+  .hrv-toggle button[aria-pressed='true'] { color: var(--text-primary); background: var(--bg-elevated); }
+  .hrv-toggle button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .post-body .hrv-legend {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .hrv-key {
+    display: inline-block; width: 14px; height: 3px; margin: 0 6px 3px 0;
+    border-radius: 2px; vertical-align: middle;
+  }
+  .hrv-key-w { background: var(--hrv-w); }
+  .hrv-key-m { background: var(--hrv-m); }
+  .hrv-legend .hrv-key-m { margin-left: 14px; }
+  .hrv-key-note { margin-left: 14px; }
+
+  .hrv-plot { position: relative; overflow-x: auto; }
+  .hrv-plot svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  .hrv-grid { stroke: var(--border-subtle); stroke-width: 1; }
+  .hrv-axis { fill: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .hrv-axis-title { fill: var(--text-tertiary); font-size: 12.5px; }
+
+  .hrv-s-women { --hrv-c: var(--hrv-w); }
+  .hrv-s-men { --hrv-c: var(--hrv-m); }
+  .hrv-band { fill: var(--hrv-c); opacity: 0; transition: opacity 0.25s ease; }
+  .hrv-line {
+    fill: none; stroke: var(--hrv-c); stroke-width: 1.5; opacity: 0.5;
+    stroke-linejoin: round; stroke-linecap: round;
+    transition: opacity 0.25s ease, stroke-width 0.25s ease;
+  }
+  .hrv-dot { fill: var(--hrv-c); stroke: var(--bg-secondary); stroke-width: 2; opacity: 0; transition: opacity 0.25s ease; }
+  .hrv-direct { fill: var(--text-primary); font-size: 13px; font-weight: 600; opacity: 0; transition: opacity 0.25s ease; }
+
+  /* The highlighted group gets the band, the dots and the labels; the other
+     keeps its own colour as a thinner, dimmer line, so the legend holds either way. */
+  .hrv-chart[data-sex='women'] .hrv-s-women .hrv-band,
+  .hrv-chart[data-sex='men'] .hrv-s-men .hrv-band { opacity: 0.13; }
+  .hrv-chart[data-sex='women'] .hrv-s-women .hrv-line,
+  .hrv-chart[data-sex='men'] .hrv-s-men .hrv-line { stroke-width: 2.5; opacity: 1; }
+  .hrv-chart[data-sex='women'] .hrv-s-women .hrv-dot,
+  .hrv-chart[data-sex='men'] .hrv-s-men .hrv-dot,
+  .hrv-chart[data-sex='women'] .hrv-s-women .hrv-direct,
+  .hrv-chart[data-sex='men'] .hrv-s-men .hrv-direct { opacity: 1; }
+
+  .hrv-col { fill: var(--text-primary); opacity: 0.06; }
+  .hrv-cross { stroke: var(--text-tertiary); stroke-width: 1; }
+  .hrv-hit { fill: transparent; cursor: crosshair; outline: none; }
+  .hrv-hit.is-on { fill: rgba(240, 242, 248, 0.04); }
+  .hrv-hit:focus-visible { stroke: var(--amber); stroke-width: 2; }
+  .hrv-you-dot { fill: var(--text-primary); stroke: var(--bg-secondary); stroke-width: 3; }
+  .hrv-you-label {
+    fill: var(--text-primary); font-size: 13px; font-weight: 700;
+    paint-order: stroke; stroke: var(--bg-secondary); stroke-width: 5px; stroke-linejoin: round;
+  }
+
+  .hrv-tip {
+    position: absolute; z-index: 2;
+    min-width: 190px;
+    padding: 10px 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    font-size: 0.8rem; line-height: 1.35;
+  }
+  .hrv-tip-title { margin-bottom: 8px; color: var(--text-secondary); }
+  .hrv-tip-row { display: flex; align-items: flex-start; gap: 8px; }
+  .hrv-tip-row + .hrv-tip-row { margin-top: 8px; }
+  .hrv-tip-key { flex: none; width: 14px; height: 3px; margin-top: 8px; border-radius: 2px; }
+  .hrv-tip-txt strong { display: block; font-size: 0.95rem; color: var(--text-primary); }
+  .hrv-tip-txt span { color: var(--text-secondary); }
+
+  .hrv-chart figcaption {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+  }
 
   @media (max-width: 560px) {
     .hrv-fields { grid-template-columns: 1fr 1fr; }
     .hrv-form { padding: 18px; }
-    .hrv-chart .key-note { display: block; margin: 6px 0 0; }
+    .hrv-chart { padding: 14px 12px 12px; }
+    .hrv-key-note { display: block; margin: 4px 0 0; }
+    .hrv-strip-label span { display: none; }
   }
 </style>
