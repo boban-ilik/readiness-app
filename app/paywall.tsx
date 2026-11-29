@@ -9,8 +9,10 @@
  *
  * ── RevenueCat entitlement: "pro" ───────────────────────────────────────────
  * Expected packages in the "default" Offering:
- *   $rc_monthly → monthly   ($9.99/mo)
- *   $rc_annual  → yearly    ($69.99/yr, 14-day free trial)
+ *   $rc_monthly → monthly
+ *   $rc_annual  → yearly    (14-day free trial)
+ *   Prices come from the App Store at run time; none are fixed in this file
+ *   except the dev-only fallback below.
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -120,16 +122,15 @@ function isFounderPackage(pkg: RcPackageLike): boolean {
 const MOCK_PACKAGES: Record<BillingCycle, DisplayPackage> = {
   annual: {
     cycle:      'annual',
-    priceLabel: '$69.99 / year',
-    perMonth:   '$5.83',
+    priceLabel: '$29.99 / year',
+    perMonth:   '$2.50',
     total:      'billed annually',
-    badge:      '-42%',
     rcPackage:  null,
   },
   monthly: {
     cycle:      'monthly',
-    priceLabel: '$9.99 / month',
-    perMonth:   '$9.99',
+    priceLabel: '$4.99 / month',
+    perMonth:   '$4.99',
     rcPackage:  null,
   },
 };
@@ -315,7 +316,6 @@ export default function PaywallScreen() {
               priceLabel: `${price} / year`,
               perMonth:   monthly,
               total:      'billed annually',
-              badge:      '-42%',
               rcPackage:  pkg,
             };
           } else if (isMonthly) {
