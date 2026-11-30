@@ -1,0 +1,397 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, APP_STORE_URL, breadcrumbs, websiteRef, publisherRef } from '../../schema';
+import { HRV_BY_AGE } from '../../data/hrvByAge';
+
+const title = 'HRV by age calculator: the published range for your age and sex | Readiness';
+const description =
+  'Enter your age, sex and HRV to see the median and the 2nd to 98th percentile range from the Lifelines study, with a chart and the full table. It shows the range and does not grade you.';
+const pageUrl = `${SITE}/tools/hrv-by-age/`;
+const SOURCE_URL = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7734556/';
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: websiteRef,
+    publisher: publisherRef,
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbs(pageUrl, [
+    { name: 'Home', url: `${SITE}/` },
+    { name: 'HRV by age calculator', url: pageUrl },
+  ]),
+];
+
+// Chart geometry, computed at build time so the chart is plain SVG with no script.
+const W = 720;
+const H = 380;
+const PAD = { left: 52, right: 16, top: 16, bottom: 48 };
+const Y_MIN = 3;
+const Y_MAX = 260;
+const plotW = W - PAD.left - PAD.right;
+const plotH = H - PAD.top - PAD.bottom;
+const y = (v: number) =>
+  PAD.top + plotH * (1 - (Math.log(v) - Math.log(Y_MIN)) / (Math.log(Y_MAX) - Math.log(Y_MIN)));
+const step = plotW / HRV_BY_AGE.length;
+const cx = (i: number) => PAD.left + step * (i + 0.5);
+const TICKS = [5, 10, 20, 50, 100, 200];
+const BAR = 9;
+const fmt = (v: number) => (Number.isInteger(v) ? v.toFixed(1) : String(v));
+const totalPeople = HRV_BY_AGE.reduce((sum, g) => sum + g.women.n + g.men.n, 0);
+---
+
+<Base title={title} description={description} schema={schema}>
+  <article class="blog-post">
+    <div class="wrap wrap-narrow">
+      <a class="back-link" href="/blog/what-is-a-good-hrv/">← What is a good HRV?</a>
+      <h1>HRV by age: check your number against the published range</h1>
+
+      <div class="post-body">
+        <p>
+          Enter your age, sex and HRV. You get the median for your age group and the range that
+          96% of a large healthy sample fell inside, from the Lifelines Cohort Study. You also
+          get told whether that table applies to the number your watch reports, because for some
+          watches it does not.
+        </p>
+        <p>
+          This checker shows where a published range sits. It does not grade your HRV, and the
+          reason is in the section on what the table can and cannot tell you.
+        </p>
+
+        <form class="hrv-form" id="hrv-form" novalidate>
+          <div class="hrv-fields">
+            <label>
+              <span>Age</span>
+              <input type="number" id="hrv-age" inputmode="numeric" min="20" max="110" placeholder="42" required />
+            </label>
+            <label>
+              <span>Sex</span>
+              <select id="hrv-sex">
+                <option value="women">Woman</option>
+                <option value="men">Man</option>
+              </select>
+            </label>
+            <label>
+              <span>Your HRV (ms)</span>
+              <input type="number" id="hrv-value" inputmode="decimal" min="1" max="400" step="0.1" placeholder="38" required />
+            </label>
+            <label class="hrv-wide">
+              <span>Where the number comes from</span>
+              <select id="hrv-device">
+                <option value="garmin">Garmin</option>
+                <option value="oura">Oura</option>
+                <option value="whoop">Whoop</option>
+                <option value="fitbit">Fitbit</option>
+                <option value="polar">Polar</option>
+                <option value="apple">Apple Watch, HRV in the Health app</option>
+                <option value="apple-recovery">Apple Watch Series 12 or Ultra 4, Recovery HRV</option>
+                <option value="other">Something else, or not sure</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn" type="submit">Show the range</button>
+          <p class="hrv-private">
+            Nothing you type leaves this page. The checker runs in your browser. It sends nothing,
+            stores nothing and puts nothing in the address bar.
+          </p>
+        </form>
+
+        <div class="hrv-result" id="hrv-result" role="status" aria-live="polite" hidden></div>
+
+        <h2>HRV by age chart</h2>
+        <p>
+          Each bar runs from the 2nd to the 98th percentile of RMSSD for one age group, and the
+          mark across it is the median. The scale is logarithmic, because the top of the range
+          sits ten to thirty times above the bottom.
+        </p>
+
+        <figure class="hrv-chart">
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hrv-chart-title hrv-chart-desc">
+            <title id="hrv-chart-title">Median RMSSD and 2nd to 98th percentile range by age group, women and men</title>
+            <desc id="hrv-chart-desc">
+              Median RMSSD falls from about 52 ms for women and 48 ms for men at 20 to 24, to about
+              16 ms and 15 ms at 75 and over. The range in every age group spans roughly a factor
+              of ten or more. The full values are in the table below the chart.
+            </desc>
+            {TICKS.map((t) => (
+              <g>
+                <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} class="grid" />
+                <text x={PAD.left - 8} y={y(t) + 4} text-anchor="end" class="axis">{t}</text>
+              </g>
+            ))}
+            {HRV_BY_AGE.map((g, i) => (
+              <g>
+                <rect x={cx(i) - BAR - 2} y={y(g.women.p98)} width={BAR} height={y(g.women.p2) - y(g.women.p98)} rx="3" class="bar-w" />
+                <line x1={cx(i) - BAR - 5} x2={cx(i) + 1} y1={y(g.women.median)} y2={y(g.women.median)} class="med-w" />
+                <rect x={cx(i) + 2} y={y(g.men.p98)} width={BAR} height={y(g.men.p2) - y(g.men.p98)} rx="3" class="bar-m" />
+                <line x1={cx(i) - 1} x2={cx(i) + BAR + 5} y1={y(g.men.median)} y2={y(g.men.median)} class="med-m" />
+                <text x={cx(i)} y={H - PAD.bottom + 18} text-anchor="middle" class="axis">{g.lo === 75 ? '75+' : g.lo}</text>
+              </g>
+            ))}
+            <text x={PAD.left + plotW / 2} y={H - 8} text-anchor="middle" class="axis-title">Age group, by starting age</text>
+            <text x="14" y={PAD.top + plotH / 2} text-anchor="middle" class="axis-title" transform={`rotate(-90 14 ${PAD.top + plotH / 2})`}>RMSSD, ms</text>
+          </svg>
+          <figcaption>
+            <span class="key key-w"></span> Women
+            <span class="key key-m"></span> Men
+            <span class="key-note">Bar: 2nd to 98th percentile. Line: median.</span>
+          </figcaption>
+        </figure>
+
+        <h2>HRV by age table</h2>
+        <p>
+          Median RMSSD in milliseconds, with the 2nd to 98th percentile in brackets, and the
+          number of people in each group.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Age</th>
+              <th>Women</th>
+              <th>Men</th>
+              <th>People measured</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HRV_BY_AGE.map((g) => (
+              <tr>
+                <td>{g.label}</td>
+                <td>{fmt(g.women.median)} ({fmt(g.women.p2)} to {fmt(g.women.p98)})</td>
+                <td>{fmt(g.men.median)} ({fmt(g.men.p2)} to {fmt(g.men.p98)})</td>
+                <td>{g.women.n.toLocaleString('en-US')} women, {g.men.n.toLocaleString('en-US')} men</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Source: Tegegne and colleagues,
+          <a href={SOURCE_URL}>Reference values of heart rate variability from 10-second resting electrocardiograms: the Lifelines Cohort Study</a>,
+          European Journal of Preventive Cardiology, 2020, Table 1. The rows above cover
+          {totalPeople.toLocaleString('en-US')} adults aged 20 and over. Every value is as printed
+          in the paper. Nothing is interpolated.
+        </p>
+
+        <h2>What this table can and cannot tell you</h2>
+        <p>
+          The values come from 10-second electrocardiograms taken at rest during the day, in a
+          Dutch population study. Before measuring, the authors left out people with
+          cardiovascular disease, high blood pressure, type 2 diabetes or obesity, and people
+          taking beta-blockers or antidepressants. So this is a screened healthy sample, measured
+          briefly, awake.
+        </p>
+        <p>
+          A watch or ring measures you asleep, for hours, with an optical sensor and its own
+          algorithm. That is not the same measurement. The table is useful for orientation:
+          roughly where healthy people your age sit on a short daytime ECG. It is not a target
+          for the number on your wrist.
+        </p>
+        <p>
+          The metric matters too. This table is RMSSD. Garmin, Oura, Whoop, Fitbit and Polar
+          report RMSSD. An Apple Watch reports SDNN in the Health app, which is a different
+          calculation and ages differently, so this table does not apply to it. The
+          <a href="/blog/what-is-a-good-hrv/">guide to what counts as a good HRV</a> covers each
+          device, the evidence on age and sex, and how to build a baseline.
+        </p>
+        <p>
+          The older groups are small. The 75 and over row rests on 172 women and 140 men, so its
+          range is less certain than the rows above it.
+        </p>
+
+        <h2>What decides whether your HRV is good</h2>
+        <p>
+          Your own baseline. A reading is good when it sits at or above your usual level and holds
+          steady or rises over weeks, measured on the same device in the same window. Seven
+          nights is the minimum for a baseline, and a single morning is never graded on its own.
+          If your number has dropped, <a href="/blog/why-is-my-hrv-so-low/">the common causes of a low HRV</a>
+          are a better place to look than an age table.
+        </p>
+      </div>
+
+      <aside class="post-cta">
+        <h3>A baseline of your own</h3>
+        <p>
+          Readiness Coach, the app behind this site, keeps a rolling 30-day baseline of your own
+          overnight HRV and scores each morning against it. It is a general wellness app, not a
+          medical device.
+        </p>
+        <a class="btn" href={APP_STORE_URL}>Download on the App Store</a>
+      </aside>
+    </div>
+  </article>
+
+  <script is:inline define:vars={{ rows: HRV_BY_AGE }}>
+    (function () {
+      var form = document.getElementById('hrv-form');
+      var out = document.getElementById('hrv-result');
+      if (!form || !out) return;
+
+      var RMSSD_DEVICES = { garmin: 'Garmin', oura: 'Oura', whoop: 'Whoop', fitbit: 'Fitbit', polar: 'Polar' };
+
+      function show(v) { return Number.isInteger(v) ? v.toFixed(1) : String(v); }
+      function para(text) { var p = document.createElement('p'); p.textContent = text; return p; }
+      function heading(text) { var h = document.createElement('h3'); h.textContent = text; return h; }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var age = parseFloat(document.getElementById('hrv-age').value);
+        var value = parseFloat(document.getElementById('hrv-value').value);
+        var sex = document.getElementById('hrv-sex').value;
+        var device = document.getElementById('hrv-device').value;
+        out.hidden = false;
+        out.textContent = '';
+
+        if (!isFinite(age) || age < 20 || age > 110) {
+          out.appendChild(para('Enter an age between 20 and 110. The table on this page starts at 20.'));
+          return;
+        }
+        if (!isFinite(value) || value <= 0 || value > 400) {
+          out.appendChild(para('Enter your HRV in milliseconds, as your watch or ring shows it.'));
+          return;
+        }
+
+        var whole = Math.floor(age);
+        var group = rows.filter(function (g) { return whole >= g.lo && whole <= g.hi; })[0];
+        if (!group) return;
+        var cell = group[sex];
+        var who = (sex === 'women' ? 'women' : 'men') + ' aged ' + group.label;
+
+        out.appendChild(heading('The published range for ' + who));
+        out.appendChild(para(
+          'Median RMSSD: ' + show(cell.median) + ' ms. 96% of the sample fell between ' +
+          show(cell.p2) + ' and ' + show(cell.p98) + ' ms. This row rests on ' +
+          cell.n.toLocaleString('en-US') + ' people.'
+        ));
+
+        var isRmssd = Object.prototype.hasOwnProperty.call(RMSSD_DEVICES, device);
+        if (isRmssd) {
+          var where;
+          if (value < cell.p2) where = 'below the bottom of that range';
+          else if (value > cell.p98) where = 'above the top of that range';
+          else if (value < cell.median) where = 'inside that range, below the median';
+          else if (value > cell.median) where = 'inside that range, above the median';
+          else where = 'inside that range, at the median';
+          out.appendChild(para('Your ' + show(value) + ' ms sits ' + where + '.'));
+          out.appendChild(para(
+            RMSSD_DEVICES[device] + ' reports RMSSD, the same metric as the table, but measured overnight ' +
+            'with an optical sensor. The table comes from 10-second daytime ECGs, so read this as ' +
+            'orientation and not as a result.' +
+            (value < cell.p2 || value > cell.p98
+              ? ' A number outside the range is a reason to look at your own trend over a few weeks. On its own it settles nothing.'
+              : '')
+          ));
+        } else if (device === 'apple') {
+          out.appendChild(para(
+            'This table does not apply to your number. An Apple Watch reports SDNN in the Health app, ' +
+            'and the table is RMSSD. They are different calculations, so placing your ' + show(value) +
+            ' ms against this row would mislead you.'
+          ));
+        } else if (device === 'apple-recovery') {
+          out.appendChild(para(
+            'This table may not apply to your number. Apple does not state in its support pages which ' +
+            'metric Recovery HRV uses, so your ' + show(value) + ' ms cannot be placed against an RMSSD table with confidence.'
+          ));
+        } else {
+          out.appendChild(para(
+            'Check which metric your device reports. If it is RMSSD, the range above is a rough orientation ' +
+            'point for your ' + show(value) + ' ms. If it is SDNN, the table does not apply.'
+          ));
+        }
+
+        out.appendChild(para(
+          'What decides whether a reading is good for you is your own baseline: seven or more nights on the same device.'
+        ));
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .hrv-form {
+    margin: 28px 0 8px;
+    padding: 24px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+  }
+  .hrv-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .hrv-fields label { display: block; }
+  .hrv-fields .hrv-wide { grid-column: 1 / -1; }
+  .hrv-fields span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .hrv-fields input,
+  .hrv-fields select {
+    width: 100%;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+  .hrv-fields input:focus-visible,
+  .hrv-fields select:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+  .hrv-form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .hrv-private {
+    margin: 16px 0 0 !important;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .hrv-result {
+    margin: 20px 0 8px;
+    padding: 22px 24px 6px;
+    border-left: 3px solid var(--amber);
+    background: var(--bg-tertiary);
+    border-radius: 0 14px 14px 0;
+  }
+  .hrv-result :global(h3) { margin: 0 0 10px; font-size: 1.1rem; }
+  .hrv-result :global(p) { margin: 0 0 14px; }
+
+  .hrv-chart { margin: 8px 0 28px; overflow-x: auto; }
+  .hrv-chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  .hrv-chart .grid { stroke: var(--border-subtle); stroke-width: 1; }
+  .hrv-chart .axis { fill: var(--text-secondary); font-size: 14px; }
+  .hrv-chart .axis-title { fill: var(--text-secondary); font-size: 14px; }
+  .hrv-chart .bar-w { fill: var(--amber); opacity: 0.38; }
+  .hrv-chart .med-w { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; }
+  .hrv-chart .bar-m { fill: #6FA8DC; opacity: 0.38; }
+  .hrv-chart .med-m { stroke: #6FA8DC; stroke-width: 3; stroke-linecap: round; }
+  .hrv-chart figcaption {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .hrv-chart .key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 6px 0 0;
+    border-radius: 2px;
+  }
+  .hrv-chart .key-w { background: var(--amber); }
+  .hrv-chart .key-m { background: #6FA8DC; margin-left: 14px; }
+  .hrv-chart .key-note { margin-left: 14px; }
+
+  @media (max-width: 560px) {
+    .hrv-fields { grid-template-columns: 1fr 1fr; }
+    .hrv-form { padding: 18px; }
+    .hrv-chart .key-note { display: block; margin: 6px 0 0; }
+  }
+</style>

@@ -41,7 +41,7 @@ This is the median RMSSD by age for adults in the Lifelines Cohort Study, the da
 | 70 to 74 | 18.3 | 16.0 |
 | 75 and over | 16.1 | 14.9 |
 
-Source: Tegegne et al., [Reference values of heart rate variability from 10-second resting electrocardiograms: the Lifelines Cohort Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7734556/), European Journal of Preventive Cardiology, 2020, Table 1.
+Source: Tegegne et al., [Reference values of heart rate variability from 10-second resting electrocardiograms: the Lifelines Cohort Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7734556/), European Journal of Preventive Cardiology, 2020, Table 1. The [HRV by age checker](https://thereadiness.app/tools/hrv-by-age/) shows the full range for every age group, on a chart.
 
 The medians hide the spread, and the spread is the point. At 20 to 24, the 2nd to 98th percentile runs from 11.3 to 205.5 ms for women and 9.6 to 174.0 ms for men. At 40 to 44 it is 9.7 to 123.7 and 8.1 to 105.5. At 60 to 64 it is 5.5 to 79.3 and 4.8 to 86.6. Two healthy people of the same age and sex can differ by a factor of ten and both sit inside that range. Means run higher than medians in every row because a minority with very high values pulls the average up, so when a site quotes an "average HRV for your age", ask which one it means.
 

@@ -141,7 +141,9 @@ export function ProGate({ feature, description, children, style }: ProGateProps)
         <Text style={styles.ctaText}>Upgrade to Pro</Text>
       </TouchableOpacity>
 
-      <Text style={styles.priceText}>Readiness Pro · $9.99 / month</Text>
+      {/* No price here: the paywall shows the App Store's live price, so a
+          literal one can only drift from it. */}
+      <Text style={styles.priceText}>Readiness Pro · monthly or yearly</Text>
 
       {/* The introductory offer exists on the annual subscription only, so
           this used to advertise a free trial directly above a monthly price

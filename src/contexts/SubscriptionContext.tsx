@@ -9,8 +9,8 @@
  *
  * ── Products expected in RevenueCat "default" Offering ──────────────────────
  *   Package ID   │ Product ID   │ Type
- *   $rc_monthly  │ monthly      │ Auto-renewable subscription ($9.99/mo)
- *   $rc_annual   │ yearly       │ Auto-renewable subscription ($69.99/yr, 14-day trial)
+ *   $rc_monthly  │ monthly      │ Auto-renewable subscription
+ *   $rc_annual   │ yearly       │ Auto-renewable subscription (14-day trial)
  *
  * ── Entitlement ─────────────────────────────────────────────────────────────
  *   Identifier: "pro"  — attach all three products to this entitlement.
