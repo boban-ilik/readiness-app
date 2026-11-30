@@ -220,7 +220,7 @@ The app is fully functional from Apple Health alone, so Garmin can be skipped
 entirely.
 
 SUBSCRIPTIONS
-Readiness Pro is offered monthly ($9.99) and annually ($69.99). The annual
+Readiness Pro is offered monthly ($4.99) and annually ($29.99). The annual
 plan includes a 14-day free trial; the monthly plan does not, which is why
 the trial is only advertised on the annual option.
 

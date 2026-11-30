@@ -113,14 +113,14 @@ Readiness Coach, one of the four apps below, is made by this site's publisher, a
 
 | | [Athlytic](https://apps.apple.com/us/app/athlytic-fitness-recovery/id1543571755) | [Bevel](https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249) | [Readiness Coach](https://apps.apple.com/app/id6760478506) | [Training Today](https://apps.apple.com/us/app/training-today/id1507992127) |
 |---|---|---|---|---|
-| Paid plan | $4.99 monthly, $29.99 yearly | $14.99 monthly, $99.99 annual. Separate credit packs, $4.99 to $49.99 | $9.99 monthly, $69.99 yearly | $2.95 monthly, $29.99 yearly, $59.99 lifetime |
+| Paid plan | $4.99 monthly, $29.99 yearly | $14.99 monthly, $99.99 annual. Separate credit packs, $4.99 to $49.99 | $4.99 monthly, $29.99 yearly | $2.95 monthly, $29.99 yearly, $59.99 lifetime |
 | Free tier | Free to download. Free scope Unknown | Free to download. Free scope Unknown | Daily score with its components, widget, 7-day history | Readiness score, recent readiness chart, current sleep and resting heart rate |
 | Trial | Listing says subscribers receive 1 week free | Unknown | Full Pro for the first 7 days, no card. 14-day trial on the annual plan | Unknown |
 | Platform | iOS 17.0 or later. iPhone, iPad and Apple Watch listed | iOS 18.0 or later. iPhone and Apple Watch listed | iOS 16.4 or later. iPhone, no watch app | iOS 16.0 or later. iPhone and Apple Watch listed |
 | Strain or exertion score | Exertion, 0 to 10, with a daily target | Strain Score | None | Unknown |
 | HRV it uses on Series 12 and Ultra 4 | Listing states Apple's Recovery HRV | Release notes state support for Apple's Recovery HRV | The SDNN type, not Apple's newer HRV type | Unknown |
 
-On annual price Readiness Coach sits above Athlytic and Training Today and below Bevel, so it is not the low-cost pick. Its counterweight is that the daily score, with its components, is free. It is iPhone only with no watch app, the score is calculated when you open the app, it has no strain score, it reads SDNN rather than Apple's newer HRV type, and it has no clinical validation. Its method is set out in [what a readiness score is](https://thereadiness.app/blog/what-is-a-readiness-score/).
+From 1 December 2026 in the US, Readiness Coach's annual price ($29.99) equals Athlytic's and Training Today's and is below Bevel's ($99.99), and its monthly price ($4.99) is above Training Today's ($2.95). Its counterweight is that the daily score, with its components, is free. It is iPhone only with no watch app, the score is calculated when you open the app, it has no strain score, it reads SDNN rather than Apple's newer HRV type, and it has no clinical validation. Its method is set out in [what a readiness score is](https://thereadiness.app/blog/what-is-a-readiness-score/).
 
 What any of these apps adds is a daily score from data the watch already writes to Apple Health. None changes the watch's battery, screen or wearing position, brings an Apple Watch to Android, or is Whoop's Strain, though two list an exertion score of their own. Nor is Readiness Coach suggested here for Whoop wearers: Whoop [does not export HRV to Apple Health](https://support.whoop.com/s/article/Apple-Health-Integration?language=en_US), so someone wearing a Whoop and nothing else would have to type HRV in by hand.
 
