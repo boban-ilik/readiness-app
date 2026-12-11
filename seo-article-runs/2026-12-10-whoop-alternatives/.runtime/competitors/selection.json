@@ -1,0 +1,32 @@
+{
+  "query": "whoop alternative",
+  "locale": "US, English",
+  "provider": "Ahrefs SERP overview via MCP (orchestrator-supplied file .runtime/serp-whoop-alternative-us.json, retrieved 2026-12-10, Ahrefs update 2026-11-28)",
+  "captured_at": "2026-12-10",
+  "pages": [
+    {
+      "url": "https://livity-app.com/en/blog/best-whoop-alternatives",
+      "title": "Best WHOOP Alternatives in 2026: Free and Subscription-Free Options (Livity)",
+      "observed_position": 4,
+      "selection_basis": "observed_rank",
+      "reason": "Highest-ranking article that could be read (position 2 is Reddit, unread; position 3 is a news carousel). An alternatives page from an iPhone app vendor (DR 22, the highest estimated traffic of the organic results at 507), published 2026-03-07 and updated 2026-11-25. It is the closest peer to the planned article in publisher type and in angle: it argues that an Apple Watch owner needs an app, not new hardware, and it places its own app inside the list.",
+      "capture_path": "livity-best-whoop-alternatives.md"
+    },
+    {
+      "url": "https://jcvital.com/blogs/wearable-guides-comparisons/best-whoop-alternatives-with-ecg-features-2026-tested-compared",
+      "title": "Best WHOOP Alternatives in 2026: 5 Options Compared (JCVital)",
+      "observed_position": 6,
+      "selection_basis": "observed_rank",
+      "reason": "Second-highest readable article and the same format (alternatives list with a comparison table, a choose-by-priority table and an FAQ). A wearable maker's shop blog (DR 21), updated 2026-11-12, with a written commercial disclosure and a stated comparison method. It shows how a hardware seller places its own band first and which older devices still appear on page one.",
+      "capture_path": "jcvital-best-whoop-alternatives.md"
+    },
+    {
+      "url": "https://sychedelic.com/blogs/whoop-alternatives",
+      "title": "WHOOP Alternatives in 2026: The Best Wearables for Recovery, Sleep and Fitness Tracking (Sychedelic)",
+      "observed_position": 7,
+      "selection_basis": "observed_rank",
+      "reason": "Third-highest readable article, an AI Overview citation, and the most complete of the three: ten alternatives, a three-year cost table, an accuracy section that cites primary studies, a what-you-give-up section and switching steps. DR 15, dated 2026-11-05. It sets the depth bar among the selected pages and shows that a very small site ranks with a long, sourced alternatives page. The article body is loaded by the page's own script from a Markdown file; both URLs are named in the capture header.",
+      "capture_path": "sychedelic-whoop-alternatives.md"
+    }
+  ]
+}

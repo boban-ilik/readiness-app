@@ -1,0 +1,893 @@
+<!-- capture: PubMed search log and abstract records | route: NCBI E-utilities (esearch, esummary, efetch; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/) | retrieved: 2026-12-10 | text: API responses, unchanged apart from this header and the section labels | publisher: US National Library of Medicine (PubMed); abstracts are the publishers' -->
+
+## SEARCH LOG (esearch, db=pubmed)
+
+Note: an unfielded quoted phrase that PubMed cannot find is silently split into separate words, so the first block of unfielded queries overcounts. The [Title/Abstract] phrase queries below them are the ones that test whether a device name appears.
+
+QUERY: "Garmin Cirqa" | count: 796 | pmids: 43159761,43155172,43152572,43108548,43092614,43089204,43087994,43084253,43083909,43081371,43078876,43072415,43056713,43031681,43024383,43000413,42999865,42955059,42944412,42938956,42837523,42822520,42816091,42811042,42785603 | translation: "garmin"[All Fields]
+QUERY: "Cirqa"[Title/Abstract] | count: 0 | pmids:  | translation: "Cirqa"[Title/Abstract]
+QUERY: "Fitbit Air" | count: 27 | pmids: 43092714,42721376,42552225,42232293,42102276,41438611,41224246,41200074,40547052,39990345,39749249,39160894,38427410,38377450,37129416,34155505,33955840,33620120,33297585,31518318,31046630,31008446,30688433,29101092,27753558 | translation: ("fitbit"[All Fields] OR "fitbits"[All Fields]) AND ("air"[MeSH Terms] OR "air"[All Fields])
+QUERY: "Helio Strap" | count: 0 | pmids:  | translation: "helio"[All Fields] AND ("strap"[All Fields] OR "strapped"[All Fields] OR "strapping"[All Fields] OR "straps"[All Fields])
+QUERY: "Polar Loop" | count: 36 | pmids: 40980976,37949840,35822058,34651554,34261997,34207765,33839766,33130098,30978125,30596781,29317201,29018355,28319983,28052867,27465631,27122452,26154336,24297166,18412327,17766379,16844075,15010464,11524011,10358051,9712846 | translation: "Polar Loop"[All Fields]
+QUERY: "Oura Ring 5" | count: 83 | pmids: 43097445,43083096,42904819,42854191,42814730,42807631,42766673,42623258,42614268,42475673,42330816,42203333,42190641,41999078,41911176,41863151,41840158,41768372,41756602,41747284,41744001,41729926,41724810,41701929,41601871 | translation: "oura"[All Fields] AND "ring"[All Fields] AND "5"[All Fields]
+QUERY: "WHOOP 5.0" | count: 39 | pmids: 42448840,42317980,41979562,41875047,41026535,40821080,39637303,39244781,39111714,38625486,38174829,37943221,36791626,34965196,34465476,33866001,33682273,32049667,31375953,28884450,28823620,28822432,26967813,26278132,25523526 | translation: ("whoop"[All Fields] OR "whooping"[All Fields] OR "whoops"[All Fields]) AND "5 0"[All Fields]
+QUERY: "WHOOP MG" | count: 11660 | pmids: 43161093,43160724,43154524,43153342,43152576,43147844,43123863,43122987,43107953,43105718,43100181,43093054,43085583,43080692,43080182,43079255,43078749,43055634,43058853,43043313,43040268,43039651,43035142,43018496,42997806 | translation: "whoop"[All Fields] OR "whooping"[All Fields] OR "whoops"[All Fields]
+QUERY: "Apple Watch Series 12" | count: 49 | pmids: 43097445,43085049,42350250,42094313,41464162,40676371,40554793,40345017,40303381,40199339,40197719,40079962,39083800,38794854,38727449,38713497,37985539,37707503,37581915,37400746,37391280,37193599,36942773,36917171,36862131 | translation: ("apple s"[All Fields] OR "malus"[MeSH Terms] OR "malus"[All Fields] OR "apple"[All Fields] OR "apples"[All Fields]) AND ("watch"[All Fields] OR "watched"[All Fields] OR "watches"[All Fields] OR "watc
+QUERY: "Polar 360" | count: 1005 | pmids: 43155333,43128639,43110560,43097889,43093843,43092752,43073360,43007294,43007231,42962114,42924009,42894479,42861019,42852292,42839520,42825006,42816772,42808875,42783892,42739452,42725721,42714461,42680727,42660920,42637711 | translation: ("polar"[All Fields] OR "polarisabilities"[All Fields] OR "polarisability"[All Fields] OR "polarisable"[All Fields] OR "polarisation"[All Fields] OR "polarisations"[All Fields] OR "polarise"[All Field
+QUERY: WHOOP[Title/Abstract] AND (validation OR validity OR accuracy OR agreement) AND ("heart rate variability" OR sleep) | count: 23 | pmids: 42949008,41761769,41491141,41157371,40834291,40587790,40303381,39484805,38625486,38557808,38216641,38174994,37265329,36016077,35813851,35767600,35459085,34632903,34201016,34065516,33301493,32713257,32043961 | translation: "WHOOP"[Title/Abstract] AND ("valid"[All Fields] OR "validate"[All Fields] OR "validated"[All Fields] OR "validates"[All Fields] OR "validating"[All Fields] OR "validation"[All Fields] OR "validationa
+QUERY: (Oura[Title/Abstract]) AND (WHOOP[Title/Abstract]) AND (Garmin[Title/Abstract]) | count: 4 | pmids: 42560414,41805638,40834291,36016077 | translation: "Oura"[Title/Abstract] AND "WHOOP"[Title/Abstract] AND "Garmin"[Title/Abstract]
+QUERY: Dial[Author] AND (Oura OR WHOOP) AND nocturnal AND "heart rate variability" | count: 1 | pmids: 40834291 | translation: Dial[Author] AND ("Oura"[All Fields] OR ("whoop"[All Fields] OR "whooping"[All Fields] OR "whoops"[All Fields])) AND ("nocturnal"[All Fields] OR "nocturnality"[All Fields] OR "nocturnally"[All Fields]
+QUERY: Schyvens[Author] AND polysomnography AND wearable | count: 2 | pmids: 40303381,38557808 | translation: Schyvens[Author] AND ("polysomnography"[MeSH Terms] OR "polysomnography"[All Fields] OR "polysomnographies"[All Fields]) AND ("wearability"[All Fields] OR "wearable"[All Fields] OR "wearables"[All Fie
+QUERY: "Garmin Cirqa"[Title/Abstract] | count: 0 | pmids:  | translation: "Garmin Cirqa"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Garmin Cirqa\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."
+QUERY: "Fitbit Air"[Title/Abstract] | count: 0 | pmids:  | translation: "Fitbit Air"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Fitbit Air\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]}
+QUERY: "Helio Strap"[Title/Abstract] | count: 0 | pmids:  | translation: "Helio Strap"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Helio Strap\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]
+QUERY: "Polar Loop"[Title/Abstract] | count: 34 | pmids: 35822058,34651554,34261997,34207765,33839766,33130098,30978125,30596781,29317201,29018355,28319983,28052867,27465631,27122452,26154336,24297166,18412327,17766379,16844075,15010464,11524011,10358051,9712846,9235988,9182524 | translation: "Polar Loop"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": [], "outputmessages": ["Unknown sort schema 'date' ignored"]}
+QUERY: "Oura Ring 5"[Title/Abstract] | count: 0 | pmids:  | translation: "Oura Ring 5"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Oura Ring 5\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]
+QUERY: "WHOOP 5.0"[Title/Abstract] | count: 0 | pmids:  | translation: "WHOOP 5.0"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"WHOOP 5.0\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]}
+QUERY: "WHOOP MG"[Title/Abstract] | count: 0 | pmids:  | translation: "WHOOP MG"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"WHOOP MG\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]}
+QUERY: "Apple Watch Series 12"[Title/Abstract] | count: 0 | pmids:  | translation: "Apple Watch Series 12"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Apple Watch Series 12\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No item
+QUERY: "Polar 360"[Title/Abstract] | count: 0 | pmids:  | translation: "Polar 360"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Polar 360\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]}
+QUERY: "Oura Ring 4"[Title/Abstract] OR "Oura Ring Gen 4"[Title/Abstract] OR "Oura Gen 4"[Title/Abstract] | count: 0 | pmids:  | translation: "Oura Ring 4"[Title/Abstract] OR "Oura Ring Gen 4"[Title/Abstract] OR "Oura Gen 4"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Oura Ring 4\"[Title/Abstract]", "\"Oura Ring Gen 4\"[Title/Abstract]", "\"Oura Gen 4\"[Title/Abstract]"], "o
+QUERY: Athlytic[Title/Abstract] | count: 0 | pmids:  | translation: Athlytic[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": [], "outputmessages": ["Unknown sort schema 'date' ignored", "No items found."]}
+QUERY: "Apple Watch Series 11"[Title/Abstract] | count: 0 | pmids:  | translation: "Apple Watch Series 11"[Title/Abstract] | warnings: {"phrasesignored": [], "quotedphrasesnotfound": ["\"Apple Watch Series 11\"[Title/Abstract]"], "outputmessages": ["Unknown sort schema 'date' ignored", "No item
+
+## NEWEST THREE RECORDS FOR "Polar Loop"[Title/Abstract] (esummary)
+
+35822058 | 2021 | Front Aging | The Effect of Commercial Activity Tracker Based Physical Activity Intervention on Body Composition and Cardiometabolic Health Among Recent Retirees.
+34651554 | 2022 Jan-Mar | Home Health Care Serv Q | Effects of activity tracker-based counselling and live-web exercise on breast cancer survivors' sleep and waking time during Italy's COVID-19 lockdown.
+34261997 | 2021 Aug 1 | Med Sci Sports Exerc | The Effect of Consumer-based Activity Tracker Intervention on Physical Activity among Recent Retirees-An RCT Study.
+
+## ABSTRACT RECORDS (efetch, rettype=abstract): PMID 40834291, 40303381, 36016077, 39484805
+
+1. Physiol Rep. 2025 Aug;13(16):e70527. doi: 10.14814/phy2.70527.
+
+Validation of nocturnal resting heart rate and heart rate variability in 
+consumer wearables.
+
+Dial MB(1)(2), Hollander ME(1)(2), Vatne EA(1), Emerson AM(1), Edwards NA(1), 
+Hagen JA(1)(2).
+
+Author information:
+(1)Human Performance Collaborative, Office of Research, The Ohio State 
+University, Columbus, Ohio, USA.
+(2)STRONG Lab, 711th Human Performance Wing, Air Force Research Laboratory, 
+Wright-Patterson Air Force Base, Dayton, Ohio, USA.
+
+Modern wearable devices report several heart rate-based nocturnal health 
+metrics, including resting heart rate (RHR) and heart rate variability (HRV). 
+The purpose of this study was to assess the validity of nocturnal RHR and HRV 
+from five wearable devices (Garmin Fenix 6, Oura Generation 3, Oura Generation 
+4, Polar Grit X Pro, & Whoop 4.0) against an electrocardiogram (ECG) reference. 
+Thirteen healthy adults (6 females) wore an ECG reference and multiple wearables 
+simultaneously during sleep, totaling 536 nights. Interdevice accuracy varied 
+significantly (p < 0.05). For RHR, Oura Gen 3 (Lin's Concordance [CCC] = 0.97, 
+mean absolute percentage error [MAPE] = 1.67 ± 1.54%) and Gen 4 (CCC = 0.98, 
+MAPE = 1.94 ± 2.51%) demonstrated the highest accuracy, outperforming Polar's 
+poor (CCC = 0.86, MAPE = 2.71 ± 2.75%) and WHOOP's moderate agreement 
+(CCC = 0.91, MAPE = 3.00 ± 2.15%). Garmin was excluded from RHR analyses due to 
+methodological inconsistencies. For HRV, Oura devices provided the highest 
+accuracy; Oura Gen 4 (CCC = 0.99, MAPE = 5.96 ± 5.12%), Oura Gen 3 (CCC = 0.97, 
+MAPE = 7.15 ± 5.48%). WHOOP showed moderate accuracy (CCC = 0.94, 
+MAPE = 8.17 ± 10.49%), followed by poor agreement from both Garmin (CCC = 0.87, 
+MAPE = 10.52 ± 8.63%) and Polar (CCC = 0.82, MAPE = 16.32 ± 24.39%). Oura 
+devices showed the highest agreement for RHR and HRV, and WHOOP showed 
+acceptable agreement, whereas Garmin Fenix and Polar demonstrated lower 
+concordance, highlighting the importance of continuous validation and providing 
+valuable benchmarks for clinicians, researchers, and consumers.
+
+© 2025 The Author(s). Physiological Reports published by Wiley Periodicals LLC 
+on behalf of The Physiological Society and the American Physiological Society.
+
+DOI: 10.14814/phy2.70527
+PMCID: PMC12367097
+PMID: 40834291 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare that they have no competing 
+interests.
+
+
+2. Sleep Adv. 2025 Mar 22;6(2):zpaf021. doi: 10.1093/sleepadvances/zpaf021. 
+eCollection 2025 Apr.
+
+A performance validation of six commercial wrist-worn wearable sleep-tracking 
+devices for sleep stage scoring compared to polysomnography.
+
+Schyvens AM(1)(2), Peters B(3), Van Oost NC(4), Aerts JM(4), Masci F(4), Neven 
+A(3), Dirix H(3), Wets G(3), Ross V(3)(5), Verbraecken J(1)(2).
+
+Author information:
+(1)Laboratory of Experimental Medicine and Pediatrics, University of Antwerp, 
+Wilrijk, Belgium.
+(2)Multidisciplinary Sleep Disorders Centre, Antwerp University Hospital, 
+Edegem, Belgium.
+(3)UHasselt - Hasselt University, Transportation Research Institute (IMOB), 
+Hasselt, Belgium.
+(4)Department of Biosystems, KU Leuven, Leuven, Belgium.
+(5)Faresa, Evidence-Based Psychological Centre, Hasselt, Belgium.
+
+STUDY OBJECTIVES: The aim of this study is to assess the performance of six 
+different consumer wearable sleep-tracking devices, namely the Fitbit Charge 5, 
+Fitbit Sense, Withings Scanwatch, Garmin Vivosmart 4, Whoop 4.0, and the Apple 
+Watch Series 8, for detecting sleep parameters compared to the gold standard, 
+polysomnography (PSG).
+METHODS: Sixty-two adults (52 males and 10 females, mean age ± SD = 46.0 ± 12.6 
+years) spent a single night in the sleep laboratory with PSG while 
+simultaneously using two to four wearable devices.
+RESULTS: The results indicate that most wearables displayed significant 
+differences with PSG for total sleep time, sleep efficiency, wake after sleep 
+onset, and light sleep (LS). Nevertheless, all wearables demonstrated a higher 
+percentage of correctly identified epochs for deep sleep and rapid eye movement 
+sleep compared to wake (W) and LS. All devices detected >90% of sleep epochs 
+(ie, sensitivity), but showed lower specificity (29.39%-52.15%). The Cohen's 
+kappa coefficients of the wearable devices ranged from 0.21 to 0.53, indicating 
+fair to moderate agreement with PSG.
+CONCLUSIONS: Our results indicate that all devices can benefit from further 
+improvement for multistate categorization. However, the devices with higher 
+Cohen's kappa coefficients, such as the Fitbit Sense (κ = 0.42), Fitbit Charge 5 
+(κ = 0.41), and Apple Watch Series 8 (κ = 0.53), could be effectively used to 
+track prolonged and significant changes in sleep architecture.
+
+© The Author(s) 2025. Published by Oxford University Press on behalf of Sleep 
+Research Society.
+
+DOI: 10.1093/sleepadvances/zpaf021
+PMCID: PMC12038347
+PMID: 40303381
+
+
+3. Sensors (Basel). 2022 Aug 22;22(16):6317. doi: 10.3390/s22166317.
+
+A Validation of Six Wearable Devices for Estimating Sleep, Heart Rate and Heart 
+Rate Variability in Healthy Adults.
+
+Miller DJ(1), Sargent C(1), Roach GD(1).
+
+Author information:
+(1)The Appleton Institute for Behavioural Science, Central Queensland 
+University, Wayville, SA 5034, Australia.
+
+The primary aim of this study was to examine the validity of six commonly used 
+wearable devices, i.e., Apple Watch S6, Garmin Forerunner 245 Music, Polar 
+Vantage V, Oura Ring Generation 2, WHOOP 3.0 and Somfit, for assessing sleep. 
+The secondary aim was to examine the validity of the six devices for assessing 
+heart rate and heart rate variability during, or just prior to, night-time 
+sleep. Fifty-three adults (26 F, 27 M, aged 25.4 ± 5.9 years) spent a single 
+night in a sleep laboratory with 9 h in bed (23:00-08:00 h). Participants were 
+fitted with all six wearable devices-and with polysomnography and 
+electrocardiography for gold-standard assessment of sleep and heart rate, 
+respectively. Compared with polysomnography, agreement (and Cohen's kappa) for 
+two-state categorisation of sleep periods (as sleep or wake) was 88% (κ = 0.30) 
+for Apple Watch; 89% (κ = 0.35) for Garmin; 87% (κ = 0.44) for Polar; 89% (κ = 
+0.51) for Oura; 86% (κ = 0.44) for WHOOP and 87% (κ = 0.48) for Somfit. Compared 
+with polysomnography, agreement (and Cohen's kappa) for multi-state 
+categorisation of sleep periods (as a specific sleep stage or wake) was 53% (κ = 
+0.20) for Apple Watch; 50% (κ = 0.25) for Garmin; 51% (κ = 0.28) for Polar; 61% 
+(κ = 0.43) for Oura; 60% (κ = 0.44) for WHOOP and 65% (κ = 0.52) for Somfit. 
+Analyses regarding the two-state categorisation of sleep indicate that all six 
+devices are valid for the field-based assessment of the timing and duration of 
+sleep. However, analyses regarding the multi-state categorisation of sleep 
+indicate that all six devices require improvement for the assessment of specific 
+sleep stages. As the use of wearable devices that are valid for the assessment 
+of sleep increases in the general community, so too does the potential to answer 
+research questions that were previously impractical or impossible to address-in 
+some way, we could consider that the whole world is becoming a sleep laboratory.
+
+DOI: 10.3390/s22166317
+PMCID: PMC9412437
+PMID: 36016077 [Indexed for MEDLINE]
+
+Conflict of interest statement: G.D.R., C.S., and D.J.M. are members of a 
+research group at Central Queensland University (i.e., The Sleep Lab) that 
+receives support for research (i.e., funding, equipment) from WHOOP Inc. 
+However, WHOOP was not involved in the design, conduct or reporting of this 
+study.
+
+
+4. J Clin Sleep Med. 2025 Mar 1;21(3):573-582. doi: 10.5664/jcsm.11460.
+
+Performance of consumer wrist-worn sleep tracking devices compared to 
+polysomnography: a meta-analysis.
+
+Lee YJ(1), Lee JY(1), Cho JH(2), Kang YJ(3), Choi JH(1).
+
+Author information:
+(1)Department of Otorhinolaryngology-Head and Neck Surgery, Bucheon Hospital, 
+Soonchunhyang University College of Medicine, Bucheon, Republic of Korea.
+(2)Department of Otorhinolaryngology-Head and Neck Surgery, Konkuk University 
+School of Medicine, Seoul, Republic of Korea.
+(3)Department of Otorhinolaryngology-Head and Neck Surgery, Soonchunhyang 
+University College of Medicine, Cheonan, Republic of Korea.
+
+STUDY OBJECTIVES: The use of sleep tracking devices is increasing as people 
+become more aware of the importance of sleep and interested in monitoring their 
+patterns. With many devices on the market, we conducted a meta-analysis 
+comparing sleep scoring data from consumer wrist-worn sleep tracking devices 
+with polysomnography to validate the accuracy of these devices.
+METHODS: We retrieved studies from the databases of SCOPUS, EMBASE, Cochrane 
+Library, PubMed, Web of Science, and KoreaMed and OVID Medline up to March 2024. 
+We compared personal data about participants and information on objective sleep 
+parameters.
+RESULTS: From 24 studies, data of 798 patient using Fitbit, Jawbone, myCadian 
+watch, WHOOP strap, Garmin, Basis B1, Zulu Watch, Huami Arc, E4 wristband, 
+Fatigue Science Readiband, Apple Watch, or Xiaomi Mi Band 5 were analyzed. There 
+were significant differences in total sleep time (mean difference, -16.854; 95% 
+confidence interval, [-26.332; -7.375]), sleep efficiency (mean difference, 
+-4.691; 95% confidence interval, [-7.079; -2.302]), sleep latency (mean 
+difference, 2.574; 95% confidence interval, [0.606; 4.542]), and wake after 
+sleep onset (mean difference, 13.255; 95% confidence interval, [4.522; 21.988]) 
+between all consumer sleep tracking devices and polysomnography. In subgroup 
+analysis, there was no significant difference in wake after sleep onset between 
+Fitbit and polysomnography. There was also no significant difference in sleep 
+latency between other devices and polysomnography. Fitbit measured sleep latency 
+longer than other devices, and other devices measured wake after sleep onset 
+longer. Based on Begg and Egger's test, there was no publication bias in total 
+sleep time and sleep efficiency.
+CONCLUSIONS: Wrist-worn sleep tracking devices, although popular, are not as 
+reliable as polysomnography in measuring key sleep parameters such as total 
+sleep time, sleep efficiency, and sleep latency. Physicians and consumers should 
+be aware of their limitations and interpret results carefully, though they can 
+still be useful for tracking general sleep patterns. Further improvements and 
+clinical studies are needed to enhance their accuracy.
+CITATION: Lee YJ, Lee JY, Cho JH, Kang YJ, Choi JH. Performance of consumer 
+wrist-worn sleep tracking devices compared to polysomnography: a meta-analysis. 
+J Clin Sleep Med. 2025;21(3):573-582.
+
+© 2025 American Academy of Sleep Medicine.
+
+DOI: 10.5664/jcsm.11460
+PMCID: PMC11874098
+PMID: 39484805 [Indexed for MEDLINE]
+
+Conflict of interest statement: All authors have seen and approved the 
+manuscript. Work for this study was performed at the Soonchunhyang University 
+College of Medicine. This study was supported by the Soonchunhyang University 
+Research Fund. The authors report no conflicts of interest.
+
+## DOI LOOKUP (esearch then efetch): Oura product-page footnote, doi 10.3390/s21134302
+
+Note: a second DOI named in a competitor page script, 10.3390/physiologia5040044, returned no PubMed record. PMID 39734667, also named there, is a paper on transcranial direct current stimulation and is not about wearables; it is not reproduced here.
+
+QUERY: 10.3390/s21134302[DOI] OR 10.3390/physiologia5040044[DOI] | pmids: 34201861
+
+EFETCH ids: 34201861,39734667
+
+1. Sensors (Basel). 2021 Jun 23;21(13):4302. doi: 10.3390/s21134302.
+
+The Promise of Sleep: A Multi-Sensor Approach for Accurate Sleep Stage Detection 
+Using the Oura Ring.
+
+Altini M(1)(2), Kinnunen H(1).
+
+Author information:
+(1)Oura Health, Elektroniikkatie 10, 90590 Oulu, Finland.
+(2)Department of Human Movement Sciences, Vrije Universiteit Amsterdam, De 
+Boelelaan 1105, 1081 HV Amsterdam, The Netherlands.
+
+Consumer-grade sleep trackers represent a promising tool for large scale studies 
+and health management. However, the potential and limitations of these devices 
+remain less well quantified. Addressing this issue, we aim at providing a 
+comprehensive analysis of the impact of accelerometer, autonomic nervous system 
+(ANS)-mediated peripheral signals, and circadian features for sleep stage 
+detection on a large dataset. Four hundred and forty nights from 106 
+individuals, for a total of 3444 h of combined polysomnography (PSG) and 
+physiological data from a wearable ring, were acquired. Features were extracted 
+to investigate the relative impact of different data streams on 2-stage (sleep 
+and wake) and 4-stage classification accuracy (light NREM sleep, deep NREM 
+sleep, REM sleep, and wake). Machine learning models were evaluated using a 
+5-fold cross-validation and a standardized framework for sleep stage 
+classification assessment. Accuracy for 2-stage detection (sleep, wake) was 94% 
+for a simple accelerometer-based model and 96% for a full model that included 
+ANS-derived and circadian features. Accuracy for 4-stage detection was 57% for 
+the accelerometer-based model and 79% when including ANS-derived and circadian 
+features. Combining the compact form factor of a finger ring, multidimensional 
+biometric sensory streams, and machine learning, high accuracy wake-sleep 
+detection and sleep staging can be accomplished.
+
+DOI: 10.3390/s21134302
+PMCID: PMC8271886
+PMID: 34201861 [Indexed for MEDLINE]
+
+Conflict of interest statement: H.K. is employed by Oura Health, M.A. is an 
+advisor at Oura Health.
+
+
+## SEARCH ROUND 2 (esearch, db=pubmed, 2026-12-10): token queries that do not depend on PubMed's phrase index, with three positive controls
+
+Why: every zero in the first round came back with a quotedphrasesnotfound warning, and one of those phrases ("Oura Gen 4") does occur in the abstract of PMID 40834291, so a zero from an exact-phrase query does not show the words are absent. The queries below AND single tokens or indexed phrases. The three CONTROL queries had to return known records and did.
+
+CONTROL A (must return 40834291) | QUERY: Oura[tiab] AND "Generation 4"[tiab] | count: 1 | pmids: 40834291 | phrases not found: [] | translation: "Oura"[Title/Abstract] AND "Generation 4"[Title/Abstract]
+CONTROL B (must return 40834291 and 40303381) | QUERY: Whoop[tiab] AND 4.0[tiab] | count: 16 | pmids: 42897977,42331531,41516615,41195109,41157371,41065723,40834291,40408823,40303381,40198824,38625486,38557808,38174994,37336667,37278287,36146073 | phrases not found: [] | translation: "Whoop"[Title/Abstract] AND "4.0"[Title/Abstract]
+CONTROL C (must return 40303381) | QUERY: "Apple Watch"[tiab] AND "Series 8"[tiab] AND polysomnography[tiab] | count: 4 | pmids: 42420961,40303381,39460013,38083143 | phrases not found: [] | translation: "Apple Watch"[Title/Abstract] AND "Series 8"[Title/Abstract] AND "polysomnography"[Title/Abstract]
+Whoop 5.0 | QUERY: Whoop[tiab] AND 5.0[tiab] | count: 3 | pmids: 40821080,38625486,7970950 | phrases not found: [] | translation: "Whoop"[Title/Abstract] AND "5.0"[Title/Abstract]
+Whoop MG | QUERY: Whoop[tiab] AND MG[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: Whoop[tiab] AND MG[tiab]
+Whoop, any, 2026 | QUERY: Whoop[tiab] AND 2026[dp] | count: 29 | pmids: 43080692,43080182,43040268,42953753,42949008,42926218,42897977,42824440,42783663,42702539,42682262,42642803,42560414,42500007,42422815,42358399,42331531,42044360,30085550,41963827,41880838,41805638,41761769,41702125,41563721,41491141,41272436,41065723,40455521 | phrases not found: [] | translation: "Whoop"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication]
+Garmin Cirqa | QUERY: Cirqa[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: Cirqa[tiab]
+Garmin Cirqa (all fields) | QUERY: Cirqa | count: 0 | pmids:  | phrases not found: ['"Cirqa"'] | translation: Cirqa
+Fitbit Air | QUERY: Fitbit[tiab] AND Air[tiab] AND (2025[dp] OR 2026[dp]) | count: 8 | pmids: 43092714,42721376,42102276,41438611,41224246,41200074,40547052,39990345 | phrases not found: [] | translation: "Fitbit"[Title/Abstract] AND "Air"[Title/Abstract] AND (2025/01/01:2025/12/31[Date - Publication] OR 2026/01/01:2026/12/31[Date - Publication])
+Amazfit Helio | QUERY: Amazfit[tiab] AND Helio[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: "Amazfit"[Title/Abstract] AND "Helio"[Title/Abstract]
+Helio Strap | QUERY: Helio[tiab] AND strap[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: "Helio"[Title/Abstract] AND "strap"[Title/Abstract]
+Amazfit, any, validation | QUERY: Amazfit[tiab] AND (validation[tiab] OR validity[tiab] OR accuracy[tiab]) | count: 4 | pmids: 37973701,34249976,33410757,32354449 | phrases not found: [] | translation: "Amazfit"[Title/Abstract] AND ("validation"[Title/Abstract] OR "validity"[Title/Abstract] OR "accuracy"[Title/Abstract])
+Polar Loop 2025-2026 | QUERY: Polar[tiab] AND Loop[tiab] AND (2025[dp] OR 2026[dp]) | count: 123 | pmids: 43113267,43093264,43042814,43018302,42988769,42978775,42912846,42910883,42805525,42765668,42739996,42727571,42725729,42686741,42606298,42600374,42599570,42534837,42507930,42468634,42400569,42398602,42384819,42372952,42357552,42343695,42337347,42332885,42316593,42313925,42274040,42143850,42138598,42094760,42068198,42042603,41986328,41985886,41946080,41876266 | phrases not found: [] | translation: "Polar"[Title/Abstract] AND "Loop"[Title/Abstract] AND (2025/01/01:2025/12/31[Date - Publication] OR 2026/01/01:2026/12/31[Date - Publication])
+Polar 360 | QUERY: Polar[tiab] AND 360[tiab] AND (wearable[tiab] OR band[tiab] OR "heart rate"[tiab]) | count: 17 | pmids: 43092752,42006803,40009766,39635112,38869539,38654657,36197850,34798512,34104466,33989973,31275964,29958058,26706441,22730137,22517168,20370035,19573172 | phrases not found: [] | translation: "Polar"[Title/Abstract] AND "360"[Title/Abstract] AND ("wearable"[Title/Abstract] OR "band"[Title/Abstract] OR "heart rate"[Title/Abstract])
+Oura Ring 5 | QUERY: Oura[tiab] AND ("Ring 5"[tiab] OR "Generation 5"[tiab] OR "Gen 5"[tiab]) | count: 0 | pmids:  | phrases not found: [] | translation: "Oura"[Title/Abstract] AND ("Ring 5"[Title/Abstract] OR "Generation 5"[Title/Abstract] OR "Gen 5"[Title/Abstract])
+Oura, any, 2026 | QUERY: Oura[tiab] AND 2026[dp] AND (validation[tiab] OR validity[tiab] OR accuracy[tiab] OR agreement[tiab]) | count: 14 | pmids: 43122697,43097445,43031775,42982700,42855352,42854191,42239761,42175611,41768372,41729926,41701929,41591133,41491141,41361965 | phrases not found: [] | translation: "Oura"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication] AND ("validation"[Title/Abstract] OR "validity"[Title/Abstract] OR "accuracy"[Title/Abstract] OR "agreement"[Title/Abstract])
+Apple Watch Series 12 | QUERY: "Apple Watch"[tiab] AND "Series 12"[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: "Apple Watch"[Title/Abstract] AND "Series 12"[Title/Abstract]
+Apple Watch Series 11 | QUERY: "Apple Watch"[tiab] AND "Series 11"[tiab] | count: 0 | pmids:  | phrases not found: [] | translation: "Apple Watch"[Title/Abstract] AND "Series 11"[Title/Abstract]
+Apple Watch Ultra 4 | QUERY: "Apple Watch"[tiab] AND Ultra[tiab] AND 2026[dp] | count: 2 | pmids: 42009787,42006597 | phrases not found: [] | translation: "Apple Watch"[Title/Abstract] AND "Ultra"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication]
+Athlytic | QUERY: Athlytic | count: 0 | pmids:  | phrases not found: ['"Athlytic"'] | translation: Athlytic
+Bevel app | QUERY: Bevel[tiab] AND (app[tiab] OR wearable[tiab]) AND (recovery[tiab] OR "heart rate variability"[tiab]) | count: 0 | pmids:  | phrases not found: [] | translation: "Bevel"[Title/Abstract] AND ("app"[Title/Abstract] OR "wearable"[Title/Abstract]) AND ("recovery"[Title/Abstract] OR "heart rate variability"[Title/Abstract])
+
+### TITLES (esummary) of up to the first 12 records per non-control query
+
+29958058 | 2019 Feb | J Sports Sci | Assessment of step accuracy using the Consumer Technology Association standard.
+31275964 | 2019 | Biomed Res Int | Exergaming Can Be a Health-Related Aerobic Physical Activity.
+32354449 | 2020 May | Heart Rhythm | A new smart wristband equipped with an artificial intelligence algorithm to detect atrial fibrillation.
+33410757 | 2021 Jan 7 | JMIR Mhealth Uhealth | Validity of Wrist-Wearable Activity Devices for Estimating Physical Activity in Adolescents: Comparative Study.
+33989973 | 2021 Oct 5 | Spectrochim Acta A Mol Biomol Spectrosc | Vibrational and optical studies of a nonlinear optical crystal, Cs(2)Bi(2)O(Ge(2)O(7)).
+34104466 | 2021 Jan-Dec | Digit Health | Distinguishing atrial fibrillation from sinus rhythm using commercial pulse detection systems: The non-interventional BAYathlon study.
+34249976 | 2021 | Front Med (Lausanne) | The Auxiliary Diagnostic Value of a Novel Wearable Electrocardiogram-Recording System for Arrhythmia Detection: Diagnostic Trial.
+34798512 | 2022 Jan | J Trace Elem Med Biol | Arsenolipids in salmon are partly converted to thioxo analogs during cooking.
+36197850 | 2022 | PLoS One | ECG performance in simultaneous recordings of five wearable devices using a new morphological noise-to-signal index and Smith-Waterman-based RR interval comparisons.
+37973701 | 2024 Feb | Cardiovasc Eng Technol | Evaluation of Wrist-Worn Photoplethysmography Trackers with an Electrocardiogram in Patients with Ischemic Heart Disease: A Validation Study.
+38625486 | 2024 Apr 16 | Sports Med Open | The Night-Time Sleep and Autonomic Activity of Male and Female Professional Road Cyclists Competing in the Tour de France and Tour de France Femmes.
+38654657 | 2024 Jul | Adv Sci (Weinh) | Direct Evidence of the Effect of Water Molecules Position in the Spectroscopy, Dynamics, and Lighting Performance of an Eco-Friendly Mn-Based Organic-Inorganic Metal Halide Material for High-Performance LEDs and Solvent Vapor Sensing.
+38869539 | 2024 May 23 | Nanomaterials (Basel) | Terahertz VO(2)-Based Dynamic Coding Metasurface for Dual-Polarized, Dual-Band, and Wide-Angle RCS Reduction.
+39635112 | 2024 Mar | Nanophotonics | Ultra-broadband and wide-angle nonreciprocal thermal emitter based on Weyl semimetal metamaterials.
+39990345 | 2025 Feb 16 | bioRxiv | Sleep duration and efficiency moderate the effects of prenatal and childhood ambient pollutant exposure on global white matter microstructural integrity in adolescence.
+40009766 | 2025 Mar 10 | Inorg Chem | Effect of Halide Tuning on the Structural, Dielectric, and Optical Properties of Two-Dimensional 2-Chloroethylammonium Lead Halides.
+40547052 | 2025 | Front Digit Health | AirPredict: an eHealth platform for asthma management leveraging wearable sensors, digital diaries, and air quality monitoring to optimize patient outcomes.
+40821080 | 2025 | Am J Transl Res | Impaired sleep efficiency predicts adverse prognosis in elderly pancreatic cancer patients: a retrospective case - control study based on wearable smart devices.
+41200074 | 2025 | NPJ Biol Timing Sleep | Sleep moderates how prenatal and childhood pollutant exposure impacts white matter microstructural integrity in adolescence.
+41224246 | 2025 Jan 4 | Ann Behav Med | The temporal dynamics of the association between daily physical activity and life satisfaction.
+41438611 | 2026 Jan | Lancet Reg Health Am | Neighborhood disadvantage and adolescent sleep health: a longitudinal population-based study.
+41591133 | 2026 Jan 22 | Nurs Rep | Objective Biobehavioral Measures Reflect Burnout States and Temporal Changes in a Nursing Population: A Prospective Observational Assessment.
+41701929 | 2026 Feb 17 | JMIR Form Res | Accuracy of Optical Heart Rate Measurements for 10 Commercial Wearables in Different Climate Conditions and Activities: Instrument Validation Study.
+41729926 | 2026 | PLoS One | Comparison of consumer-grade wearable devices with a research-grade instrument for measuring physical activity in a free-living setting.
+41768372 | 2026 | Sleep Adv | Performance evaluation of consumer sleep-tracking wearables and nearables in healthy young and older adults.
+42006597 | 2026 Apr | Eur Heart J Case Rep | Detection of progression of asymptomatic severe aortic stenosis using Apple Watch-estimated maximal oxygen consumption (VO(2) max): a case report.
+42006803 | 2026 Apr 14 | RSC Adv | Donor-acceptor dichotomy in novel Schiff bases: comprehensive spectroscopic and DFT investigation of intramolecular hydrogen bonding and charge-transfer properties.
+42009787 | 2026 Apr 20 | Sci Rep | Low-latency HRV analysis from ultra-short ECG windows using a modular deep-learning framework.
+42102276 | 2026 May 8 | JMIR Form Res | Feasibility of Integrating Wearable Devices and Ecological Momentary Assessment for Real-Time Environmental Exposure Estimation: Proof-of-Concept Study.
+42175611 | 2026 Nov-Dec | Behav Sleep Med | Are Wearable Sleep-Tracking Devices Reliable Alternatives to Polysomnography? A Systematic Review and Meta-Analysis.
+42239761 | 2026 May 19 | Res Sq | Clinical and Demographic Determinants of Adherence to Digital Monitoring in Cirrhosis: A Prospective Cohort Analysis.
+42642803 | 2026 Aug 26 | Pediatr Infect Dis J | Multicenter Study on Children With Bordetella parapertussis Infections.
+42682262 | 2026 Sep | Am J Primatol | The Vocal Repertoire of Gray-Cheeked Mangabeys (Lophocebus albigena) in the Bugoma Forest Reserve, Uganda.
+42702539 | 2026 Sep 4 | Nihon Koshu Eisei Zasshi | [Comparison of pertussis incidence trends before and after the COVID-19 pandemic: Investigation of factors behind the surge in pertussis cases in Kanagawa Prefecture (Week 1, 2018 - Week 33, 2025)].
+42721376 | 2026 Dec 31 | Stress | Intensity-dependent associations of physical activity and cardiorespiratory fitness with hair cortisol concentrations in the context of lifetime air pollution exposure.
+42727571 | 2026 Nov 2 | Mater Horiz | Deep learning directed synthesis of fluid ferroelectric materials.
+42739996 | 2026 Aug 25 | Sensors (Basel) | Single-Beam Sonar Motion Deformation Compensation and Localization Method for Underwater Robots in Confined Waters.
+42765668 | 2026 Oct 6 | Dalton Trans | Assembly of a non-centrosymmetric molecular ferroelectric Cu(II) complex from a chiral pybox ligand: applications in energy harvesting.
+42783663 | 2026 Sep 11 | J Funct Morphol Kinesiol | Within-Athlete Associations Between WHOOP Activity Strain, Coach-Prescribed Training Objectives, and Session-RPE in an Elite Junior Swimmer: A Longitudinal Single-Case Study.
+42805525 | 2026 Nov | Int J Biol Macromol | Molecular simulation reveals spontaneous allosteric binding of BMS-357075 to human cyclin-dependent kinase 20.
+42824440 | 2026 | Front Sports Act Living | Sleep-related metrics that predict training intensity: an exploratory study in women's college athletics.
+42854191 | 2026 Oct 9 | JMIR Form Res | Feasibility and Methodological Consideration of Using Wearable Devices to Examine the Relationship Between Sleep and Balance: Case Report With 2 College Students.
+42855352 | 2026 Dec | Sleep Health | Comparison of rest-activity rhythm metrics derived from Oura ring and actiwatch devices: A device validation and analytical pipeline comparison study.
+42897977 | 2026 Dec 30 | J Int Soc Sports Nutr | Pre-sleep milk-derived proteins do not impair sleep or recovery in elite female athletes.
+42910883 | 2026 Oct 22 | J Phys Chem B | Peptide-Plane Dynamics in Protein Loops from Microsecond Molecular Dynamics: A Symmetry-Based Perspective.
+42912846 | 2026 Oct 22 | Small | Mildly Recyclable and Biodegradable Structurally Polyethylene-Like Polyester Enabled by Unlocking Ester Accessibility.
+42926218 | 2026 Oct 24 | Eur J Appl Physiol | Creatine supplementation effects on cognition, sleep, and menopause symptoms in response to six weeks of high-intensity resistance training in perimenopausal females.
+42949008 | 2026 Oct 28 | Sports Health | Enhancing Sleep in NCAA Division I Athletes: A Study of Sleep Extension Feasibility.
+42953753 | 2026 | Nat Sci Sleep | Who's Been Sleeping in My Bedroom? Associations Between Co-Sleeping with Dogs, Cats, or Children and Sleep and Cardiorespiratory Physiology Among WHOOP Users.
+42978775 | 2026 | Front Microbiol | Loop region mutations in Omp33-36: unveiling reduced antimicrobial permeability and resistance in Acinetobacter baumannii through structural modeling and membrane-protein simulations.
+42982700 | 2026 Nov 4 | Sleep Health | Multi-night evaluation of the Oura Ring in free-living older adults: App-reported sleep efficiency as an indicator of measurement stability.
+42988769 | 2026 Dec 7 | Angew Chem Int Ed Engl | Aminophosphonium Dihydrogen Phosphate: A Structurally Modified KDP Analogue With Room-Temperature Ferro- and Piezoelectric Properties.
+43018302 | 2026 Nov 12 | J Phys Chem B | The Regulatory Mechanisms of Molecular Chirality to the Androgen Receptor.
+43031775 | 2026 | Front Digit Health | Development of personalized machine learning models for predicting panic attacks in college students.
+43040268 | 2026 Sep 21 | BMC Infect Dis | Clinical characteristics and indicators associated with poor in-hospital prognosis among children with severe pertussis in Shandong Province, China (2022-2024).
+43042814 | 2026 Nov 17 | Adv Mater | Ultra-Strong, Leak-Proof Bio-Based Polyurethane Ionic Fibers for Sustainable Smart Wearables.
+43080182 | 2026 Nov 25 | J Sports Med Phys Fitness | Factors influencing sleep architecture following matches in elite male soccer players: a longitudinal squad case study.
+43080692 | 2026 | Front Digit Health | Cardiac autonomic and behavioral signatures of clinically meaningful weight loss: a 12-week wearable study of 31,126 adults.
+43092714 | 2026 Nov 17 | Sensors (Basel) | Comparison of Trajectory-Integrated, Stationary, and Wearable Methods for Estimating Thermal Exposure of Factory Workers: Associations Among Thermal Exposure, Fatigue, Thermal Sensation, and Workload.
+43092752 | 2026 Nov 18 | Sensors (Basel) | Skull-Relative Rectification and Circular Focality Analysis for the Classification of Extra-Axial Hemorrhage on Head CT.
+43093264 | 2026 Oct 24 | Pharmaceuticals (Basel) | Allosteric Inhibition of the Oncogenic JAK2 V617F Pseudokinase Domain via Polar Heterocycles: Thermodynamic Deconvolution and Cross-Domain Selectivity Profiles.
+43097445 | 2026 Nov 25 | J Med Internet Res | Predicting Rheumatoid Arthritis Flares Using Wearable Device Data: Deep Learning Study.
+43113267 | 2027 Jan 8 | Anal Chim Acta | Thermoelectric cooling-assisted solid-phase microextraction system for solvent-free extraction of pesticides from soil.
+43122697 | 2026 Nov 20 | JMIR Biomed Eng | Validation of Heart Rate- and Electrodermal Activity-Related Signals From Commercial-Grade Wearable Smartwatches and Rings in Experimentally Induced Stress: Laboratory-Based Study.
+7970950 | 1994 Jul | Pediatr Infect Dis J | Clinical and microbiologic features of children presenting with pertussis to a Canadian pediatric hospital during an eleven-year period.
+
+## ABSTRACT RECORDS, ROUND 2 (efetch, rettype=abstract): recent records from the round 2 results that looked like device studies, read to see which device generations they name. PMID 40821080, 41701929, 41768372, 43122697, 42982700, 42855352, 42175611, 42783663, 38625486
+
+1. Am J Transl Res. 2025 Jul 15;17(7):5302-5319. doi: 10.62347/SQSS8531. 
+eCollection 2025.
+
+Impaired sleep efficiency predicts adverse prognosis in elderly pancreatic 
+cancer patients: a retrospective case - control study based on wearable smart 
+devices.
+
+Song L(1).
+
+Author information:
+(1)Shangqiu Medical College Shangqiu 476000, Henan, China.
+
+BACKGROUND: Pancreatic cancer remains one of the most aggressive and lethal 
+malignancies, with particularly poor prognoses in the elderly. Recent research 
+has highlighted the role for lifestyle factors, including sleep, in cancer 
+prognosis. This study aimed to evaluate the effect of sleep duration and 
+quality, as measured by wearable smart devices, on the prognosis of pancreatic 
+cancer in the elderly.
+METHODS: This retrospective case-control study included 200 elderly patients 
+diagnosed with stage I pancreatic cancer who underwent first-line chemotherapy 
+and Whipple surgery. Sleep metrics were recorded using the WHOOP Strap 2.0 
+device, and subjective sleep quality was assessed via the Richards-Campbell 
+Sleep Questionnaire (RCSQ) and Pittsburgh Sleep Quality Index (PSQI). Patients 
+were divided into good and poor prognosis groups based on postoperative 
+complications.
+RESULTS: Significant differences were observed in several sleep merasures 
+between good and poor prognosis groups. The poor prognosis group exhibited 
+longer wake after sleep onset (27.60 ± 4.14 minutes vs. 25.90 ± 3.28 minutes, P 
+= 0.002) and reduced sleep efficiency (75 ± 0.20% vs. 74.5 ± 0.30%, P < 0.001). 
+Additionally, time in bed was longer in the poor prognosis group (8.76 ± 0.21 
+hours vs. 8.60 ± 0.18 hours, P < 0.001). In correlational analysis, sleep 
+efficiency significantly correlated with days of hospitalization (rho = 0.724, P 
+< 0.001). Multivariate logistic regression identified days of hospitalization 
+(OR 6.914, P = 0.018), time in bed (OR 5.489, P = 0.012), first time out of bed 
+(OR 4.414, P = 0.041) and sleep efficiency (OR 26.595, P < 0.001) as independent 
+predictors of prognosis.
+CONCLUSION: Sleep duration and quality are significantly associated with 
+prognosis in elderly pancreatic cancer patients. Continuous sleep monitoring may 
+inform individualized care strategies to improve clinical outcomes.
+
+AJTR Copyright © 2025.
+
+DOI: 10.62347/SQSS8531
+PMCID: PMC12351555
+PMID: 40821080
+
+Conflict of interest statement: None.
+
+
+2. JMIR Form Res. 2026 Feb 17;10:e85186. doi: 10.2196/85186.
+
+Accuracy of Optical Heart Rate Measurements for 10 Commercial Wearables in 
+Different Climate Conditions and Activities: Instrument Validation Study.
+
+Gielen J(#)(1), Van Oost CN(#)(1), Debard G(2), Sels R(2), De Witte NAJ(3), 
+Colman T(3), Bonroy B(2), Aerts JM(1).
+
+Author information:
+(1)Department of Biosystems, Research group M3-BIORES, KU Leuven, Kasteelpark 
+Arenberg 30, Leuven, 3001, Belgium, +3216377112.
+(2)Mobilab & Care, Centre of Expertise Care and Well-being, Thomas More 
+University of Applied Sciences, Geel, Belgium.
+(3)Psychology & Technology, Centre of Expertise Care and Well-being, Thomas More 
+University of Applied Sciences, Antwerp, Belgium.
+(#)Contributed equally
+
+BACKGROUND: Commercial wearable devices allow for continuous heart rate (HR) 
+monitoring in daily life. Their accuracy under ecologically valid conditions, 
+however, remains insufficiently independently tested, especially during 
+irregular activity, cognitive stress, and variable climates.
+OBJECTIVE: This study evaluated the HR accuracy of 10 commercially available 
+wearables under controlled variations in physical activity, cognitive stress, 
+and temperature. We hypothesized that physical activity irregularity, cognitive 
+stress, and thermal climate conditions would affect measurement accuracy.
+METHODS: Forty-five healthy adults (21-68, mean 34, SD 12 y) completed a 
+standardized protocol in climate-controlled chambers simulating neutral (23 °C), 
+hot (36 °C), and cold (10 °C) conditions. Tasks included rest, cognitive stress 
+(Montreal Imaging Stress Task), steady walking, and intermittent walking. Each 
+of the 10 devices (Fitbit Charge 6, Fitbit Inspire 3, Garmin Vivosmart 5, Garmin 
+Vivoactive 5, Apple Watch SE, Google Pixel Watch 2, Polar Ignite 3, Polar Pacer, 
+Xiaomi Watch 2, and Oura Ring Gen 3) was compared against 
+electrocardiogram-derived HR from a Zephyr BioHarness chest strap. Accuracy was 
+assessed using mean absolute error (MAE), mean absolute percentage error (MAPE), 
+repeated-measures concordance correlation coefficient (CCC), and Bland-Altman 
+analysis.
+RESULTS: Significant variability across the devices was observed. Fitbit Charge 
+6 (MAE 4.5 bpm, MAPE 5.5%, CCC 0.93) and Google Pixel Watch 2 (MAE 4.9 bpm, MAPE 
+6.7%, CCC 0.87) showed strong agreement with the gold standard. In contrast, 
+Fitbit Inspire 3, Polar Ignite 3, Polar Pacer, and Oura Ring displayed larger 
+errors (MAE 9-14 bpm, MAPE 11%-16%) and lower CCC values (0.45-0.66). The 
+climate conditions did not significantly affect the measurement accuracy of the 
+test devices. The activity type, however, did have a significant effect: 
+intermittent walking increased errors for multiple devices.
+CONCLUSIONS: Wearable HR measurement accuracy is device-specific and 
+context-dependent. Moderate climates did not impair performance, but irregular 
+movement reduced accuracy. Fitbit Charge 6 and Google Pixel Watch 2 demonstrated 
+the highest reliability, supporting their use in health and sports monitoring. 
+Careful device selection and context-aware interpretation remain critical for 
+applied and clinical applications.
+
+© Jasper Gielen, Catharina Nina Van Oost, Glen Debard, Romy Sels, Nele A J De 
+Witte, Toon Colman, Bert Bonroy, Jean-Marie Aerts. Originally published in JMIR 
+Formative Research (https://formative.jmir.org).
+
+DOI: 10.2196/85186
+PMCID: PMC12912460
+PMID: 41701929 [Indexed for MEDLINE]
+
+Conflict of interest statement: Conflicts of Interest: None declared.
+
+
+3. Sleep Adv. 2026 Jan 12;7(1):zpag006. doi: 10.1093/sleepadvances/zpag006. 
+eCollection 2026.
+
+Performance evaluation of consumer sleep-tracking wearables and nearables in 
+healthy young and older adults.
+
+Searles ME(1), Licata A(1), Cucinotta M(1), Kainec K(1), Spencer RMC(1)(2).
+
+Author information:
+(1)Institute for Applied Life Sciences, University of Massachusetts, Amherst, 
+MA, United States.
+(2)Department of Psychological & Brain Sciences, University of Massachusetts, 
+Amherst, MA, United States.
+
+STUDY OBJECTIVES: Changes in sleep with aging are associated with risk for 
+Alzheimer's and other neurological diseases, risk of accidents, and can be a 
+predictor of health decline. For this reason, continuous sleep monitoring is of 
+great interest for researchers, clinicians, and family members. The objective of 
+this study was to assess the validity of consumer sleep-tracking devices in 
+older relative to young adults.
+METHODS: Analyses were based on one night of sleep assessed in young 
+(19-24 years; n = 13) and older adults (56-80 years; n = 19). Participants wore 
+sleep-tracking wearables (Fitbit Sense 2, Oura Ring) and nearables (Withings 
+Sleep Mat, Sleep Score Max) were positioned nearby. Sleep measures were compared 
+to polysomnography.
+RESULTS: Results suggest that devices may be less accurate in older relative to 
+young adults in commonly reported measures. In older adults, devices 
+underestimated total sleep time (Fitbit bias = -74.5 minutes, p=.012; Oura 
+bias = -75.5, p = <0.0001; Withings bias = -45.7, p=.083; Sleep Score Max 
+bias = -56.5, p=.001) and wake after sleep onset (Fitbit bias = -44.1, p=.012; 
+Oura bias = -19.8, p=.2823; Withings bias = -32.1, p=.129; Sleep Score Max 
+bias = -71.6, p=.006) and overestimated deep sleep time (Fitbit bias = -29.3, 
+p=.013; Oura bias = 71.5, p=.001; Withings bias = 97.4, p = <0.0001; Sleep Score 
+Max bias = 88.8, p = <0.0001). Devices performed poorly in identifying 
+individual sleep stages, particularly deep sleep. Limits of agreement were 
+generally greater in older adults than younger adults across all measures, 
+suggesting less precision in measuring older adults' sleep.
+CONCLUSIONS: Older adults interested in tracking their sleep and clinicians and 
+researchers using consumer devices as a replacement for polysomnography should 
+use caution when interpreting results from these devices.This paper is part of 
+the Consumer Sleep Technology Collection.
+
+© The Author(s) 2026. Published by Oxford University Press on behalf of Sleep 
+Research Society.
+
+DOI: 10.1093/sleepadvances/zpag006
+PMCID: PMC12936866
+PMID: 41768372
+
+
+4. JMIR Biomed Eng. 2026 Nov 20;11:e101911. doi: 10.2196/101911.
+
+Validation of Heart Rate- and Electrodermal Activity-Related Signals From 
+Commercial-Grade Wearable Smartwatches and Rings in Experimentally Induced 
+Stress: Laboratory-Based Study.
+
+Guo J(1), Pollock CL(2)(3), Todd RM(4)(5), Herdman AT(5)(6), Silverberg 
+ND(3)(4)(5).
+
+Author information:
+(1)Graduate Program of Neuroscience, Djavad Mowafaghian Centre for Brain Health, 
+University of British Columbia, Vancouver, BC, Canada.
+(2)Department of Physical Therapy, University of British Columbia, Vancouver, 
+BC, Canada.
+(3)Centre for Aging SMART, Rehabilitation Research Program, Vancouver Coastal 
+Health Research Institute, Vancouver, BC, Canada.
+(4)Department of Psychology, University of British Columbia, 2136 West Mall, 
+Vancouver, BC, V6T 1Z4, Canada, +1-604-822-2755.
+(5)Djavad Mowafaghian Centre for Brain Health, University of British Columbia, 
+Vancouver, BC, Canada.
+(6)School of Audiology and Speech Sciences, University of British Columbia, 
+Vancouver, BC, Canada.
+
+BACKGROUND: Commercial wearable devices such as smartwatches and smart rings 
+have potential for remote monitoring of stress physiology in health research. 
+These devices are commonly equipped with photoplethysmography sensors to measure 
+heart rate (HR) and HR variability (HRV) and/or electrodermal activity (EDA) 
+sensors to measure skin conductance responses, considered indicators of stress. 
+They require further validation before being used in clinical research.
+OBJECTIVE: The study aims to evaluate the sensitivity of HR and HRV measurements 
+obtained from Nowatch X, Empatica EmbracePlus, and Oura Ring and EDA 
+measurements from Nowatch X, Empatica EmbracePlus, and Nuanic in controlled 
+lab-based stress induction tasks, as well as the correspondence between the 
+measurements from the wearable and lab devices.
+METHODS: Sixty-two healthy participants completed 4 stress induction tasks while 
+wearing the abovementioned wearable devices, along with gold standard lab 
+equipment (MindWare). HR, HRV, EDA, and EDA-derived metrics were calculated and 
+compared against the lab recordings during the stress induction tasks and 
+interleaved rest periods. We used repeated measures ANOVAs to assess 
+within-device changes during rest and stress protocols. Linear mixed effects 
+models, Bland-Altman plots, and Pearson correlation coefficients evaluated the 
+strength of association and agreement between measurements obtained from the 
+wearable devices and the laboratory device.
+RESULTS: Nowatch's recording setting precluded EDA readings. EDA readings from 
+Empatica were deemed unreliable and therefore not analyzed. Laboratory stress 
+induction tasks elicited subjective stress and physiological responses as 
+measured by both wearable and lab devices. Nuanic's EDA showed a strong 
+association with laboratory EDA measures at a signal level (r=0.78). Nowatch HR 
+and mean duration of normal-to-normal interbeat intervals (MeanNN) closely 
+matched MindWare electrocardiogram (ECG) measures (r=0.87 and r=0.85, 
+respectively), whereas the SD of normal-to-normal intervals (SDNN) and root mean 
+square of successive differences (RMSSD) showed weaker associations (r=0.55 and 
+r=0.42, respectively). Empatica also demonstrated a strong association with 
+MindWare (r=0.85), while Oura Ring's processed HR did not correspond well 
+(r=0.68) with MindWare. HRV from both Empatica and Oura Ring had a weaker 
+correspondence with MindWare ECG-derived HRV (RMSSD; r=0.36 and r=0.41, 
+respectively). Bland-Altman analyses showed relatively small mean biases for 
+most measures. Wearable-derived HR tended to be slightly lower than ECG-derived 
+HR, whereas the direction of bias varied across EDA and HRV measures. Wearable 
+skin conductance response amplitude and HR measures showed narrower limits of 
+agreement and lower mean absolute errors, whereas HRV metrics generally showed 
+wider limits of agreement and larger mean absolute errors.
+CONCLUSIONS: Overall, the wearable devices showed good sensitivity to 
+experimentally induced stress and strong correspondence with laboratory-based HR 
+and EDA measures in a controlled environment, whereas HRV indices were less 
+consistent. Further validation under ambulatory and free-living conditions is 
+needed to determine the performance of these devices in real-world monitoring 
+applications.
+
+© Jiaer Guo, Courtney L Pollock, Rebecca M Todd, Anthony T Herdman, Noah D 
+Silverberg. Originally published in JMIR Biomedical Engineering 
+(http://biomedeng.jmir.org).
+
+DOI: 10.2196/101911
+PMCID: PMC13825170
+PMID: 43122697
+
+Conflict of interest statement: Conflicts of Interest: None declared.
+
+
+5. Sleep Health. 2026 Nov 4:S2352-7218(26)00250-0. doi:
+10.1016/j.sleh.2026.09.022.  Online ahead of print.
+
+Multi-night evaluation of the Oura Ring in free-living older adults: 
+App-reported sleep efficiency as an indicator of measurement stability.
+
+Golkashani HA(1), Qin S(1), Wong KF(1), Ghorbani S(1), Ong JL(1), Chee MWL(2).
+
+Author information:
+(1)Sleep and Cognition Laboratory, Centre for Sleep and Cognition, Yong Loo Lin 
+School of Medicine, National University of Singapore, Singapore.
+(2)Sleep and Cognition Laboratory, Centre for Sleep and Cognition, Yong Loo Lin 
+School of Medicine, National University of Singapore, Singapore. Electronic 
+address: michael.chee@nus.edu.sg.
+
+OBJECTIVES: Consumer sleep trackers are increasingly used for long-term sleep 
+monitoring, but evidence regarding their performance remains limited in older 
+adults. Here, we evaluated agreement and night-to-night stability of sleep 
+metrics derived from the Oura Ring against the Dreem 3 EEG headband in 
+free-living older adults and examined whether Oura-determined sleep efficiency 
+(SE) could indicate measurement stability.
+METHODS: Forty-five older adults (mean age±SD: 74.4±2.4 years; 23 females) 
+concurrently wore the Oura Ring Gen3 and Dreem 3 headband during habitual sleep 
+at home, contributing 210 nights of paired recordings. Total sleep time (TST), 
+SE, sleep onset latency (SOL), wake after sleep onset (WASO), and sleep stages 
+were compared. Participants were stratified by average Oura-determined sleep 
+efficiency across nights (≥85% versus <85%). Device agreement, epoch-by-epoch 
+performance, and night-to-night variability in Oura-Dreem bias were assessed.
+RESULTS: Compared with Dreem 3, Oura underestimated TST (-14.6±35.7 min), SE 
+(-2.9±6.7%), and REM sleep duration (-23.8±29.3 min), while overestimating SOL 
+(11.4±16.8 min). Overall sleep/wake agreement was moderate (accuracy: 85.3±4.8%; 
+sensitivity: 88.4±6.0%; kappa: 0.58±0.10). Critically, participants with lower 
+average Oura-determined SE (<85%) demonstrated larger TST bias and lower 
+sleep/wake agreement, accuracy, sensitivity, and kappa compared those with 
+higher SE. Lower mean Oura-determined SE was also associated with greater 
+night-to-night variability in Oura-Dreem bias, most notably for SOL (ρ=-0.30), 
+with weaker associations for WASO (ρ=-0.19) and TST (ρ=-0.10).
+CONCLUSIONS: Oura-determined sleep efficiency may provide useful contextual 
+information regarding measurement stability and help identify circumstances in 
+which wearable-derived sleep metrics should be interpreted with greater caution.
+
+Copyright © 2026 The Authors. Published by Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.sleh.2026.09.022
+PMID: 42982700
+
+
+6. Sleep Health. 2026 Dec;12(6):1045-1051. doi: 10.1016/j.sleh.2026.09.011. Epub 
+2026 Oct 9.
+
+Comparison of rest-activity rhythm metrics derived from Oura ring and actiwatch 
+devices: A device validation and analytical pipeline comparison study.
+
+Qin S(1), Jouvencel A(1), Soon CS(2), Shaif N(3), Ong JL(2), Chee MWL(4).
+
+Author information:
+(1)Centre for Sleep and Cognition, Yong Loo Lin School of Medicine, National 
+University of Singapore, Singapore.
+(2)Centre for Sleep and Cognition, Yong Loo Lin School of Medicine, National 
+University of Singapore, Singapore; Oura-National University of Singapore (NUS) 
+Joint Lab, Oura Pte Ltd, Singapore.
+(3)Department of Physiology, Yong Loo Lin School of Medicine, National 
+University of Singapore, Singapore.
+(4)Centre for Sleep and Cognition, Yong Loo Lin School of Medicine, National 
+University of Singapore, Singapore; Oura-National University of Singapore (NUS) 
+Joint Lab, Oura Pte Ltd, Singapore. Electronic address: michael.chee@nus.edu.sg.
+
+OBJECTIVES: Non-parametric rest-activity rhythm (RAR) metrics are increasingly 
+used as 24-hour behavioral markers of circadian and general health. Although 
+traditionally derived from research-grade actigraphy, consumer wearables may 
+provide scalable alternatives for long-term monitoring. This study evaluated the 
+performance of RAR metrics derived from Oura Ring versus Actiwatch (AW2) during 
+concurrent wear and examined the influence of analytic pipeline.
+METHODS: Forty-one healthy adults (mean age 26.3 years; 27 female) wore both 
+devices for 14 days. Interdaily stability (IS), intradaily variability (IV), 
+relative amplitude (RA), and L5/M10 timing were calculated using nparACT, 
+MotionWare, and a custom pipeline. Performance was evaluated using ICC(A,1), 
+ICC(C,1), Spearman's ρ, and Bland-Altman analysis. Oura MET was zero-referenced 
+from its resting floor of 0.9 for RA analysis.
+RESULTS: Participants contributed a mean of 10.6 valid concurrent wear days. 
+Oura Ring had slightly higher IS and lower IV than AW2. IS, IV, L5/M10 timing, 
+and RA all showed moderate-to-excellent absolute agreement (ICC[A,1] = 
+0.67-0.98) and strong rank-order associations (Spearman's ρ = 0.71-0.98). 
+Estimates were similar across the 3 analytical pipelines, although differences 
+in M10/L5 implementation influenced timing estimates in one outlier.
+CONCLUSION: Oura-derived RAR metrics showed acceptable overall agreement with 
+AW2 when the known difference in measurement origin was accounted for in the RA 
+calculation. Results were generally consistent across analytic pipelines, 
+supporting analytic reproducibility. The M10 outlier showed that unusual 
+activity values on individual days can affect M10 estimates across pipelines.
+
+Copyright © 2026 The Author(s). Published by Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.sleh.2026.09.011
+PMID: 42855352 [Indexed for MEDLINE]
+
+
+7. Behav Sleep Med. 2026 Nov-Dec;24(6):698-710. doi:
+10.1080/15402002.2026.2673893.  Epub 2026 May 22.
+
+Are Wearable Sleep-Tracking Devices Reliable Alternatives to Polysomnography? A 
+Systematic Review and Meta-Analysis.
+
+Agostinho M(1)(2), Borges M(1), Pereira T(1)(3), Borges DF(2)(4), Soares 
+JI(1)(2)(3).
+
+Author information:
+(1)Polytechnic University of Coimbra, Coimbra, Portugal.
+(2)RISE-Health, Center for Translational Health and Medical Biotechnology 
+Research (TBIO), E2S, Polytechnic University of Porto, Porto, Portugal.
+(3)H&TRC - Health & Technology Research Center, Coimbra Health School, 
+Polytechnic University of Coimbra, Coimbra, Portugal.
+(4)Department of Neurophysiology, E2S, Polytechnic University of Porto, Porto, 
+Portugal.
+
+BACKGROUND: Polysomnography (PSG) is the reference method for characterizing 
+sleep architecture, but it is resource-intensive and difficult to scale for 
+large cohort assessments. This has in creased interest in wearable devices for 
+naturalistic sleep monitoring. This systematic review and meta-analysis 
+evaluated how wearable sleep-tracking devices compare with laboratory PSG in 
+healthy adults across standard sleep metrics and sleep stage durations.
+METHODS: PubMed, Scopus, Scielo, Web of Science, and the Cochrane Library were 
+searched following PRISMA guidelines. Eligible studies included healthy adults 
+undergoing simultaneous wearable and PSG recordings. Mean differences were 
+synthesized for total sleep time, sleep latency, sleep efficiency, wake after 
+sleep onset, and time spent in light (N1+N2), deep (N3), and REM sleep using 
+fixed or random effects models based on heterogeneity, with significance set at 
+p < .01. Risk of bias and applicability were assessed using QUADAS-2.
+RESULTS: Sixteen studies met the inclusion criteria, and ten contributed to the 
+meta-analysis. Wearable devices overestimated total sleep time and sleep 
+efficiency and underestimated wake after sleep onset, with substantial 
+variability between devices. No device demonstrated consistently superior 
+performance. In individual studies, the closest agreement with PSG was observed 
+for the Oura Ring (third generation) for sleep latency and sleep efficiency, and 
+for selected Fitbit models for deep and REM sleep.
+CONCLUSIONS: Wearable devices provide reasonable estimates of global sleep 
+metrics and may complement PSG for population monitoring and longitudinal 
+self-tracking. However, variable performance, methodological heterogeneity, and 
+risk-of-bias considerations currently limit their use as stand-alone diagnostic 
+tools or for detailed sleep-stage characterization.
+
+DOI: 10.1080/15402002.2026.2673893
+PMID: 42175611 [Indexed for MEDLINE]
+
+
+8. J Funct Morphol Kinesiol. 2026 Sep 11;11(3):369. doi: 10.3390/jfmk11030369.
+
+Within-Athlete Associations Between WHOOP Activity Strain, Coach-Prescribed 
+Training Objectives, and Session-RPE in an Elite Junior Swimmer: A Longitudinal 
+Single-Case Study.
+
+Petrov Á(1), Barthalos I(2), Arany D(3), Nagyváradi K(4), Petrov I(5)(6)(7), 
+Alföldi Z(2), Ihász F(2).
+
+Author information:
+(1)Doctoral School of Regional and Economic Sciences, Széchenyi István 
+University, 9026 Győr, Hungary.
+(2)Department of Health Promotion and Exercise Sciences, Széchenyi István 
+University, 9026 Győr, Hungary.
+(3)Doctoral School of Education, Faculty of Pedagogy and Psychology, Eötvös 
+Loránd University, 1075 Budapest, Hungary.
+(4)Institute of Sport Sciences, Faculty of Education and Psychology, Eötvös 
+Loránd University, 9700 Szombathely, Hungary.
+(5)Doctoral School of Health Sciences, Faculty of Health Sciences, University of 
+Pécs, 7621 Pécs, Hungary.
+(6)Heart and Vascular Centre, Semmelweis University, 1085 Budapest, Hungary.
+(7)Department of Sports Medicine, Semmelweis University, 1085 Budapest, Hungary.
+
+Background and Objectives: Wearable technologies increasingly monitor internal 
+training load in high-performance sport, but their alignment with 
+coach-prescribed physiological objectives remains unclear. This study examined 
+within-athlete associations between WHOOP Activity Strain, coach-prescribed 
+objectives, athlete-perceived load, and completed swimming exposure in one elite 
+junior swimmer. Methods: An exploratory longitudinal single-case secondary 
+analysis was conducted using routinely collected training and athlete-monitoring 
+data from 4 January to 3 July 2026. WHOOP Activity Strain and Session-RPE were 
+synchronized by session, and generalized estimating equations assessed 
+differences across prescribed objectives and variable associations. Results: Of 
+161 sessions with exact-plan cards, 134 were classified and 128 had strict WHOOP 
+matches. Conventional robust-covariance GEE suggested an objective-related 
+difference (exchangeable p = 0.013; AR(1) p = 0.014), but this was not 
+statistically detectable with the bias-reduced covariance estimator (p = 0.080 
+and p = 0.075, respectively) and was not reproduced using the legacy 
+classification. WHOOP Activity Strain was consistently associated with 
+Session-RPE Load, Session-RPE, and actual swimming distance. Conclusions: Within 
+this athlete, WHOOP Activity Strain was associated with perceived load and 
+completed swimming distance. Objective-related differences were post hoc and 
+sensitive to the classification source and covariance estimator; they should 
+therefore be considered exploratory and hypothesis-generating.
+
+DOI: 10.3390/jfmk11030369
+PMCID: PMC13608037
+PMID: 42783663
+
+Conflict of interest statement: The authors had no financial, commercial, 
+advisory, consultancy, employment, or collaborative relationship with WHOOP Inc. 
+WHOOP Inc. did not provide the device or subscription, privileged data access, 
+technical support, funding, or input into the study design, analysis, 
+interpretation, manuscript preparation, or decision to submit. The participant 
+was enrolled in the LA10 Program of the Nemzeti Sportfejlesztési és Módszertani 
+Intézet and received an activity-monitoring device and associated software 
+access as part of the program’s standard athlete support services (Section 5.3, 
+p. 6) [30].
+
+
+9. Sports Med Open. 2024 Apr 16;10(1):39. doi: 10.1186/s40798-024-00716-6.
+
+The Night-Time Sleep and Autonomic Activity of Male and Female Professional Road 
+Cyclists Competing in the Tour de France and Tour de France Femmes.
+
+Sargent C(1), Jasinski S(2), Capodilupo ER(2), Powers J(2), Miller DJ(3), Roach 
+GD(3).
+
+Author information:
+(1)CQUniversity, Appleton Institute for Behavioural Science, Adelaide, SA, 
+Australia. charli.sargent@cqu.edu.au.
+(2)Whoop Inc, Data Science and Research, Boston, MA, USA.
+(3)CQUniversity, Appleton Institute for Behavioural Science, Adelaide, SA, 
+Australia.
+
+BACKGROUND: Sleep is a critical component of recovery, but it can be disrupted 
+following prolonged endurance exercise. The objective of this study was to 
+examine the capacity of male and female professional cyclists to recover between 
+daily race stages while competing in the 2022 Tour de France and the 2022 Tour 
+de France Femmes, respectively. The 17 participating cyclists (8 males from a 
+single team and 9 females from two teams) wore a fitness tracker (WHOOP 4.0) to 
+capture recovery metrics related to night-time sleep and autonomic activity for 
+the entirety of the events and for 7 days of baseline before the events. The 
+primary analyses tested for a main effect of 'stage classification'-i.e., rest, 
+flat, hilly, mountain or time trial for males and flat, hilly or mountain for 
+females-on the various recovery metrics.
+RESULTS: During baseline, total sleep time was 7.2 ± 0.3 h for male cyclists 
+(mean ± 95% confidence interval) and 7.7 ± 0.3 h for female cyclists, sleep 
+efficiency was 87.0 ± 4.4% for males and 88.8 ± 2.6% for females, resting HR was 
+41.8 ± 4.5 beats·min-1 for males and 45.8 ± 4.9 beats·min-1 for females, and 
+heart rate variability during sleep was 108.5 ± 17.0 ms for males and 
+119.8 ± 26.4 ms for females. During their respective events, total sleep time 
+was 7.2 ± 0.1 h for males and 7.5 ± 0.3 h for females, sleep efficiency was 
+86.4 ± 1.2% for males and 89.6 ± 1.2% for females, resting HR was 44.5 ± 1.2 
+beats·min-1 for males and 50.2 ± 2.0 beats·min-1 for females, and heart rate 
+variability during sleep was 99.1 ± 4.2 ms for males and 114.3 ± 11.2 ms for 
+females. For male cyclists, there was a main effect of 'stage classification' on 
+recovery, such that heart rate variability during sleep was lowest after 
+mountain stages. For female cyclists, there was a main effect of 'stage 
+classification' on recovery, such that the percentage of light sleep (i.e., 
+lower-quality sleep) was highest after mountain stages.
+CONCLUSIONS: Some aspects of recovery were compromised after the most demanding 
+days of racing, i.e., mountain stages. Overall however, the cyclists obtained a 
+reasonable amount of good-quality sleep while competing in these physiologically 
+demanding endurance events. This study demonstrates that it is now feasible to 
+assess recovery in professional athletes during multiple-day endurance events 
+using validated fitness trackers.
+
+© 2024. The Author(s).
+
+DOI: 10.1186/s40798-024-00716-6
+PMCID: PMC11021391
+PMID: 38625486
+
+Conflict of interest statement: CS, DJM and GDR are members of a research group 
+at CQUniversity that receives support for research (i.e., funding, equipment) 
+from Whoop, Inc.; ERC is a shareholder and employee of Whoop, Inc; SJ and JP are 
+employees of Whoop, Inc.

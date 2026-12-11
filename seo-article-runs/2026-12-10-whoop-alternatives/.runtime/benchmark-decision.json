@@ -1,0 +1,60 @@
+{
+ "status": "benchmarked",
+ "rationale": "Three ranking articles were captured in full and benchmarked by passage (research.md section 3): Livity (position 4, an app maker's alternatives list and the top readable article), JCVital (position 6, a wearable maker's list with a stated method) and Sychedelic (position 7, the deepest of the three, covering cost, accuracy and switching). They are the three highest-ranking readable articles that match the reader need. SensAI (position 8) was inspected in part and is the best-evidenced page seen; it is kept out of the frozen set because the rule takes the three highest by rank and it was not read end to end, and its two strengths (an HRV-to-Apple-Health table and an own-product shortcomings list) are carried into the brief as the depth bar. Reddit holds position 2 and is unread because it blocks automated access here. Positions 1 and 5 are the AI Overview and People Also Ask. Wareable refused the request. The remaining results are videos, deals pages or general fitness-tracker roundups.",
+ "evidence_ref": "research.md#serp-and-competitor-benchmark",
+ "ranking_evidence": {
+  "basis": "observed_serp",
+  "reference": "Ahrefs SERP overview, keyword 'whoop alternative', US, retrieved 2026-12-10 by the orchestrator via the Ahrefs MCP serp-overview tool (Ahrefs update 2026-11-28), frozen at .runtime/serp-whoop-alternative-us.json",
+  "inspection_complete": true,
+  "inspected_results": [
+   {
+    "url": "https://www.reddit.com/r/whoop/comments/1wlr3on/looking_for_the_best_whoop_alternative_for_sleep/",
+    "observed_position": 2,
+    "disposition": "excluded",
+    "reason": "Forum thread; Reddit blocks automated access here and was not worked around. Unread; title only."
+   },
+   {
+    "url": "https://www.engadget.com/2328180/whoop-alternatives-worth-considering-health-fitness-tracking/",
+    "observed_position": 3,
+    "disposition": "excluded",
+    "reason": "News carousel at position 3 (Engadget, a TechRadar deals list and Wareable), not an organic article slot. Engadget was captured and inspected in part: five devices, only Fitbit Air among the screenless bands, no apps. TechRadar's seasonal deals list was not fetched. Wareable returned a 403 challenge page, was not worked around and is unread."
+   },
+   {
+    "url": "https://livity-app.com/en/blog/best-whoop-alternatives",
+    "observed_position": 4,
+    "disposition": "selected",
+    "reason": "Highest-ranking readable article; an iPhone app maker's alternatives list, the closest peer in publisher type. Captured in full."
+   },
+   {
+    "url": "https://jcvital.com/blogs/wearable-guides-comparisons/best-whoop-alternatives-with-ecg-features-2026-tested-compared",
+    "observed_position": 6,
+    "disposition": "selected",
+    "reason": "Second readable article by rank; the only selected page with a stated method and a written commercial disclosure. Captured in full."
+   },
+   {
+    "url": "https://sychedelic.com/blogs/whoop-alternatives",
+    "observed_position": 7,
+    "disposition": "selected",
+    "reason": "Third readable article by rank and the deepest: Whoop baseline, ten alternatives, cost, accuracy and switching. Captured in full."
+   },
+   {
+    "url": "https://www.sensai.fit/blog/best-whoop-alternatives-2026",
+    "observed_position": 8,
+    "disposition": "excluded",
+    "reason": "Fourth readable article by rank; captured and read in part only. Best-evidenced page seen; used as a lead and as the depth bar for the Apple Health point, not as a frozen benchmark page."
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=iGwHJVdJF6M",
+    "observed_position": 10,
+    "disposition": "excluded",
+    "reason": "Video, not an article."
+   },
+   {
+    "url": "https://lifestack.ai/blog/whoop-competitors",
+    "observed_position": 11,
+    "disposition": "excluded",
+    "reason": "Outside the first ten; captured and inspected in part. Thin, ranks its own scheduling app first."
+   }
+  ]
+ }
+}
