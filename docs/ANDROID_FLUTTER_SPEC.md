@@ -731,7 +731,7 @@ Insert into `app_events` as `{user_id, event, props}`. Needs a session; failures
 |---|---|---|
 | app_open | none, daily | Today mounts |
 | onboarding_complete | device, freq, digest (bool), sex or "unset" | end of onboarding |
-| score_shown | score (rounded), confidence, pro (bool), daily | usable score shown |
+| score_shown | confidence, pro (bool), daily (never the score value) | usable score shown |
 | insufficient_data | none, daily | insufficient card shown |
 | briefing_opened | pro (bool) | ring tapped and briefing opened |
 | coach_opened | none | chat screen opened |

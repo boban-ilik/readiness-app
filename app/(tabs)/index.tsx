@@ -361,8 +361,8 @@ export default function HomeScreen() {
     const hrv = readiness?.healthData?.hrv              ?? null;
     const rhr = readiness?.healthData?.restingHeartRate ?? null;
 
+    // No score value here: product events hold no health values.
     trackDaily('score_shown', {
-      score:      Math.round(score),
       confidence: readiness?.dataQuality?.confidence ?? 'unknown',
       pro:        isPro,
     });
@@ -491,7 +491,7 @@ export default function HomeScreen() {
           {hasUsableScore && (
             <TouchableOpacity
               style={styles.mathLink}
-              onPress={() => { track('score_math_opened', { cycleAdjusted: scoreSnapshot?.uncorrectedScore != null }); router.push('/score-math'); }}
+              onPress={() => { track('score_math_opened'); router.push('/score-math'); }}
               activeOpacity={0.7}
               accessibilityRole="button"
             >
