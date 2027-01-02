@@ -44,7 +44,7 @@ describe('unstaged night in the score', () => {
     };
     const r = calculateReadiness(data);
     expect(r.components.sleep).toBe(100);
-    expect(r.score).toBe(70);
+    expect(r.score).toBe(76);   // 100 × 0.40 + the neutral 60 for recovery and stress
   });
 });
 
@@ -85,9 +85,21 @@ describe('warning banner with only a typed-in HRV (1.0.4)', () => {
       sleepDuration: null, deepSleep: null, remSleep: null, sleepEfficiency: null,
       stressScore: null, daytimeAvgHR: null, steps: null, activeCalories: null, exerciseMinutes: null,
     };
-    const msg = calculateReadiness(data).dataQuality.warningMessage ?? '';
+    const msg = calculateReadiness(data, 55, 60, { hrvSpread: 0.2 }).dataQuality.warningMessage ?? '';
     expect(msg).toContain('HRV you entered');
     expect(msg).not.toContain('Heart rate is tracked');
+  });
+
+  it('does not claim the score uses an HRV that is still held (1.3.2)', () => {
+    const data: HealthData = {
+      date: '2026-09-28', hrv: 55, hrvSource: 'manual', restingHeartRate: null,
+      sleepDuration: null, deepSleep: null, remSleep: null, sleepEfficiency: null,
+      stressScore: null, daytimeAvgHR: null, steps: null, activeCalories: null, exerciseMinutes: null,
+    };
+    const msg = calculateReadiness(data).dataQuality.warningMessage ?? '';
+    expect(msg).not.toContain('uses the HRV you entered');
+    expect(msg).toContain('7 days');
+    expect(msg).not.toMatch(/—/);
   });
 });
 

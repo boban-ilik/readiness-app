@@ -54,6 +54,7 @@ export const USER_SCOPED_KEYS = [
   // Personal baselines
   '@readiness/hrv_baseline',
   '@readiness/rhr_baseline',
+  '@readiness/sleep_normals',
 
   // Cycle tracking — sensitive
   '@readiness/cycle_enabled',

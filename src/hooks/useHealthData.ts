@@ -8,11 +8,14 @@ import {
   fetchRHRByDay,
   isHealthKitAvailable,
 } from '@services/healthkit';
-import { calculateReadiness, explainReadiness, setBaselineSource, type ReadinessResult } from '@utils/readiness';
+import {
+  calculateReadiness, explainReadiness, setBaselineSource, computeSleepNormals, DEFAULTS,
+  type ReadinessResult, type ScoringNormals, type SleepNormals,
+} from '@utils/readiness';
 import { computePhaseBaselines, type PhaseBaselineResult } from '@utils/cycleBaselines';
 import { computeCycleState, latestEntry, loadCycleSnapshot } from '@services/cycleTracking';
 import { setScoreSnapshot } from '@services/scoreSession';
-import { computeRHRBaseline, computeHRVBaseline } from '@utils/index';
+import { computeNormal } from '@utils/index';
 import type { HealthData } from '../types';
 import { supabase } from '@services/supabase';
 import { upsertTodayScore } from '@services/scoreSync';
@@ -21,7 +24,7 @@ import { localDateStr } from '@utils/index';
 import { loadManualHRV, loadManualHRVByDay, saveManualHRV, removeManualHRV } from '@services/manualHRV';
 import { excludeIllnessDays } from '@utils/illnessRecovery';
 import { loadIllnessEpisodes, isIllnessCapStored } from '@services/illnessEpisode';
-import { getRHRByDay, getHRVByDay, isGarminHRVUnavailable } from '@services/healthSource';
+import { getRHRByDay, getHRVByDay, getSleepByDay, isGarminHRVUnavailable } from '@services/healthSource';
 import { healthKitLoadReason } from '@services/healthKitModule';
 import { isGarminConnected, fetchGarminDays, refreshGarminConnection } from '@services/garmin';
 import { overlayGarminToday } from '@utils/garminSource';
@@ -51,94 +54,101 @@ interface UseHealthDataReturn {
   loadedAt:      number;
 }
 
-// ─── Baseline cache ───────────────────────────────────────────────────────────
-// Recalculate the personal RHR baseline at most once every 24 hours.
+// ─── Personal normals ─────────────────────────────────────────────────────────
+// A person's own normal for each signal: the plain median of the last 30 days
+// (the centre a day is compared with) and how much their own days vary (the
+// spread). Recalculated at most once every 24 hours.
 
 const BASELINE_CACHE_KEY = '@readiness/rhr_baseline';
 const BASELINE_TTL_MS    = 24 * 60 * 60 * 1000; // 24 h
 
-// Same minimum computeRHRBaseline / computeHRVBaseline use before they stop
-// returning the stand-in value.
+// Days of a signal needed before it counts as the person's own normal.
 const BASELINE_MIN_DAYS = 7;
+
+/**
+ * The centre a signal is compared with, and the person's own spread.
+ * `spread` is null when there is no personal normal yet (under 7 days, a read
+ * that failed or timed out): the score then holds the signal at its centre
+ * value instead of comparing it with the stand-in in `value`.
+ */
+export interface SignalNormal {
+  value:  number;
+  spread: number | null;
+}
+
+export const RHR_NORMAL_FALLBACK: SignalNormal = { value: DEFAULTS.RHR_BASELINE, spread: null };
+export const HRV_NORMAL_FALLBACK: SignalNormal = { value: DEFAULTS.HRV_BASELINE, spread: null };
 
 interface BaselineCache {
   value:      number;
   computedAt: number; // unix ms
   /** From 7+ days of the user's own data. Absent in caches written before 1.0.5. */
   personal?:  boolean;
+  /** Null when not personal. Absent in caches written before 1.3.2, which are recalculated. */
+  spread?:    number | null;
 }
 
-async function loadCachedBaseline(): Promise<BaselineCache | null> {
+async function loadCachedNormal(key: string): Promise<BaselineCache | null> {
   try {
-    const raw = await AsyncStorage.getItem(BASELINE_CACHE_KEY);
+    const raw = await AsyncStorage.getItem(key);
     if (!raw) return null;
     const cache: BaselineCache = JSON.parse(raw);
     if (Date.now() - cache.computedAt > BASELINE_TTL_MS) return null; // stale
+    // Written by a build that trimmed the baseline and kept no spread.
+    if (cache.spread === undefined) return null;
     return cache;
   } catch {
     return null;
   }
 }
 
-async function saveBaselineCache(value: number, personal: boolean): Promise<void> {
-  const cache: BaselineCache = { value, computedAt: Date.now(), personal };
-  await AsyncStorage.setItem(BASELINE_CACHE_KEY, JSON.stringify(cache));
+async function saveNormalCache(key: string, normal: SignalNormal): Promise<void> {
+  const cache: BaselineCache = { value: normal.value, computedAt: Date.now(), personal: normal.spread !== null, spread: normal.spread };
+  await AsyncStorage.setItem(key, JSON.stringify(cache));
 }
 
-export async function getPersonalRHRBaseline(): Promise<number> {
-  const cached = await loadCachedBaseline();
+export async function getPersonalRHRNormal(): Promise<SignalNormal> {
+  const cached = await loadCachedNormal(BASELINE_CACHE_KEY);
   if (cached !== null) {
     setBaselineSource('rhr', cached.personal);
-    return cached.value;
+    return { value: cached.value, spread: cached.spread ?? null };
   }
 
   // Days inside a Sick episode stay out, so an illness can't drag "usual" with it
   const episodes = await loadIllnessEpisodes();
   const history  = Object.values(excludeIllnessDays(await getRHRByDay(30), episodes, localDateStr()));
-  const baseline = computeRHRBaseline(history);
-  console.log('[Readiness] RHR baseline computed:', baseline, 'bpm from', history.length, 'days');
+  const own      = computeNormal(history, { minSamples: BASELINE_MIN_DAYS });
+  const normal: SignalNormal = own ? { value: own.centre, spread: own.spread } : RHR_NORMAL_FALLBACK;
+  console.log('[Readiness] RHR normal computed:', normal.value, 'bpm, spread', normal.spread, 'from', history.length, 'days');
 
-  const personal = history.length >= BASELINE_MIN_DAYS;
-  setBaselineSource('rhr', personal);
-  await saveBaselineCache(baseline, personal);
-  return baseline;
+  setBaselineSource('rhr', own !== null);
+  await saveNormalCache(BASELINE_CACHE_KEY, normal);
+  return normal;
 }
 
-// ─── HRV baseline cache ───────────────────────────────────────────────────────
-// Same 24-hour TTL as the RHR baseline — HRV data doesn't change mid-day.
+/** The resting heart rate a day is compared with; 60 until there are 7 days. */
+export async function getPersonalRHRBaseline(): Promise<number> {
+  return (await getPersonalRHRNormal()).value;
+}
+
+// ─── HRV normal ───────────────────────────────────────────────────────────────
+// Same 24-hour TTL as the RHR normal — HRV data doesn't change mid-day.
 
 const HRV_BASELINE_CACHE_KEY = '@readiness/hrv_baseline';
 
-async function loadCachedHRVBaseline(): Promise<BaselineCache | null> {
-  try {
-    const raw = await AsyncStorage.getItem(HRV_BASELINE_CACHE_KEY);
-    if (!raw) return null;
-    const cache: BaselineCache = JSON.parse(raw);
-    if (Date.now() - cache.computedAt > BASELINE_TTL_MS) return null; // stale
-    return cache;
-  } catch {
-    return null;
-  }
-}
-
-async function saveHRVBaselineCache(value: number, personal: boolean): Promise<void> {
-  const cache: BaselineCache = { value, computedAt: Date.now(), personal };
-  await AsyncStorage.setItem(HRV_BASELINE_CACHE_KEY, JSON.stringify(cache));
-}
-
-export async function getPersonalHRVBaseline(): Promise<number> {
-  const cached = await loadCachedHRVBaseline();
+export async function getPersonalHRVNormal(): Promise<SignalNormal> {
+  const cached = await loadCachedNormal(HRV_BASELINE_CACHE_KEY);
   if (cached !== null) {
     setBaselineSource('hrv', cached.personal);
-    return cached.value;
+    return { value: cached.value, spread: cached.spread ?? null };
   }
 
   // Typed-in HRV counts too: wearables that never write HRV to Apple Health
-  // (Garmin, Polar, Whoop, Oura) would otherwise be judged against the
-  // population stand-in forever. As in today's score, a typed-in value wins
-  // for its day. Days inside a Sick episode stay out.
+  // (Garmin, Polar, Whoop, Oura) would otherwise never get a normal of their
+  // own. As in today's score, a typed-in value wins for its day. Days inside
+  // a Sick episode stay out.
   // With Garmin connected the HRV history is Garmin's alone (RMSSD): typed-in
-  // and Apple values are a different measure and would skew the baseline.
+  // and Apple values are a different measure and would skew the normal.
   const garmin = await isGarminConnected();
   const [fromSource, manual, episodes] = await Promise.all([
     getHRVByDay(30, { garminRequired: true }).catch(e => { if (isGarminHRVUnavailable(e)) return null; throw e; }),
@@ -147,20 +157,48 @@ export async function getPersonalHRVBaseline(): Promise<number> {
   ]);
   if (fromSource === null) {
     // Garmin is connected but its history could not be read. Apple HRV is a
-    // different measure, so there is no fallback: the population stand-in
-    // serves this load and nothing is cached, so the next load tries again.
-    console.warn('[Readiness] HRV baseline: Garmin history unavailable, using the stand-in for this load');
+    // different measure, so there is no fallback: HRV is held for this load
+    // and nothing is cached, so the next load tries again.
+    console.warn('[Readiness] HRV normal: Garmin history unavailable, holding HRV for this load');
     setBaselineSource('hrv', false);
-    return computeHRVBaseline([]);
+    return HRV_NORMAL_FALLBACK;
   }
   const history = Object.values(excludeIllnessDays({ ...fromSource, ...manual }, episodes, localDateStr()));
-  const baseline = computeHRVBaseline(history);
-  console.log('[Readiness] HRV baseline computed:', baseline, 'ms from', history.length, 'days');
+  // Spread on the log scale: see computeNormal.
+  const own     = computeNormal(history, { relative: true, minSamples: BASELINE_MIN_DAYS });
+  const normal: SignalNormal = own ? { value: own.centre, spread: own.spread } : HRV_NORMAL_FALLBACK;
+  console.log('[Readiness] HRV normal computed:', normal.value, 'ms, spread', normal.spread, 'from', history.length, 'days');
 
-  const personal = history.length >= BASELINE_MIN_DAYS;
-  setBaselineSource('hrv', personal);
-  await saveHRVBaselineCache(baseline, personal);
-  return baseline;
+  setBaselineSource('hrv', own !== null);
+  await saveNormalCache(HRV_BASELINE_CACHE_KEY, normal);
+  return normal;
+}
+
+// ─── Sleep normals ────────────────────────────────────────────────────────────
+// The person's own typical deep, REM and efficiency over the last 30 nights,
+// which the sleep stage scores are compared with. Same 24-hour TTL.
+
+const SLEEP_NORMALS_CACHE_KEY = '@readiness/sleep_normals';
+
+export async function getPersonalSleepNormals(): Promise<SleepNormals> {
+  try {
+    const raw = await AsyncStorage.getItem(SLEEP_NORMALS_CACHE_KEY);
+    if (raw) {
+      const cache = JSON.parse(raw) as { normals: SleepNormals; computedAt: number };
+      if (Date.now() - cache.computedAt <= BASELINE_TTL_MS) return cache.normals;
+    }
+  } catch { /* recompute */ }
+
+  const episodes = await loadIllnessEpisodes();
+  const nights   = Object.values(excludeIllnessDays(await getSleepByDay(30), episodes, localDateStr()));
+  const normals  = computeSleepNormals(nights, BASELINE_MIN_DAYS);
+  AsyncStorage.setItem(SLEEP_NORMALS_CACHE_KEY, JSON.stringify({ normals, computedAt: Date.now() })).catch(() => {});
+  return normals;
+}
+
+/** Everything the score needs about this person, from the three loaders above. */
+export function toScoringNormals(hrv: SignalNormal, rhr: SignalNormal, sleep: SleepNormals | null): ScoringNormals {
+  return { hrvSpread: hrv.spread, rhrSpread: rhr.spread, sleep };
 }
 
 // ─── Cycle-phase baselines ────────────────────────────────────────────────────
@@ -224,6 +262,8 @@ const MOCK_HEALTH_DATA: HealthData = {
 
 const MOCK_RHR_BASELINE = 54;
 const MOCK_HRV_BASELINE = 62; // slightly above the mock HRV of 58 — normal healthy state
+// Demo spreads, so the mock score moves like a real one instead of being held.
+const MOCK_NORMALS: ScoringNormals = { hrvSpread: 0.15, rhrSpread: 3, sleep: null };
 const FORCE_MOCK_HEALTHKIT_ON_IOS26 =
   (process.env.EXPO_PUBLIC_FORCE_MOCK_HEALTHKIT_ON_IOS26 ?? 'false').toLowerCase() === 'true';
 
@@ -285,6 +325,8 @@ export function useHealthData(): UseHealthDataReturn {
       let baseline = 60;
 
       let hrvBase = 55;
+      // No spreads until the loaders answer: every recovery signal is held.
+      let normals: ScoringNormals = {};
 
       // iOS 26 was previously forced onto mock data because early beta builds
       // caused HealthKit native callback instability. Keep a kill switch so we
@@ -300,6 +342,7 @@ export function useHealthData(): UseHealthDataReturn {
         isDemoData = true;
         baseline   = MOCK_RHR_BASELINE;
         hrvBase    = MOCK_HRV_BASELINE;
+        normals    = MOCK_NORMALS;
       } else if (Platform.OS === 'ios' && isHealthKitAvailable()) {
         // Extra try/catch guards against native NSExceptions that bypass JS catch.
         try {
@@ -322,11 +365,18 @@ export function useHealthData(): UseHealthDataReturn {
             // Refresh it once per load before anything reads it; a slow or
             // failed read keeps the cached flag and never holds up the score.
             await withTimeout(refreshGarminConnection().catch(() => null), 3_000, null);
-            [healthData, baseline, hrvBase] = await Promise.all([
+            // A loader that times out comes back as "no personal normal":
+            // that signal is held, never compared with the stand-in.
+            const [todays, rhrNormal, hrvNormal, sleepNormals] = await Promise.all([
               withTimeout(fetchTodaysHealthData(),    12_000, null),
-              withTimeout(getPersonalRHRBaseline(),    8_000, 60),
-              withTimeout(getPersonalHRVBaseline(),    8_000, 55),
+              withTimeout(getPersonalRHRNormal(),      8_000, RHR_NORMAL_FALLBACK),
+              withTimeout(getPersonalHRVNormal(),      8_000, HRV_NORMAL_FALLBACK),
+              withTimeout(getPersonalSleepNormals().catch(() => null), 8_000, null),
             ]);
+            healthData = todays;
+            baseline   = rhrNormal.value;
+            hrvBase    = hrvNormal.value;
+            normals    = toScoringNormals(hrvNormal, rhrNormal, sleepNormals);
           } else if (granted === false) {
             setError(HEALTH_DENIED_MESSAGE);
           } else {
@@ -334,7 +384,7 @@ export function useHealthData(): UseHealthDataReturn {
           }
         } catch (hkErr: any) {
           console.warn('[Readiness] HealthKit block threw unexpectedly:', hkErr?.message ?? hkErr);
-          // healthData stays null, baselines stay at defaults — score will be 50
+          // healthData stays null, baselines stay at defaults — nothing to score
         }
       } else if (Platform.OS === 'ios' && !__DEV__) {
         // A store or TestFlight build without a working Apple Health module.
@@ -347,6 +397,7 @@ export function useHealthData(): UseHealthDataReturn {
         isDemoData = true;
         baseline   = MOCK_RHR_BASELINE;
         hrvBase    = MOCK_HRV_BASELINE;
+        normals    = MOCK_NORMALS;
       }
 
       // Cycle-phase correction: with two or more logged cycles, today is
@@ -384,19 +435,20 @@ export function useHealthData(): UseHealthDataReturn {
           console.log('[Readiness] Using manual HRV:', manualHrv, 'ms', healthData.hrv !== null ? `(over HealthKit ${healthData.hrv} ms)` : '');
         }
 
-        const result = calculateReadiness(mergedData, scoringHrvBase, scoringRhrBase);
+        // The phase baseline replaces the centre; the spread stays the person's overall one.
+        const result = calculateReadiness(mergedData, scoringHrvBase, scoringRhrBase, normals);
         const corrected = scoringHrvBase !== hrvBase || scoringRhrBase !== baseline;
         console.log(`[Readiness] ${mode} fetch | RHR baseline: ${scoringRhrBase} bpm | HRV baseline: ${scoringHrvBase} ms${corrected ? ` (phase-adjusted from ${hrvBase}/${baseline})` : ''} | score → ${result.score}`);
         setReadiness(result);
         setScoreSnapshot({
           readiness:           result,
-          explanation:         explainReadiness(mergedData, scoringHrvBase, scoringRhrBase),
+          explanation:         explainReadiness(mergedData, scoringHrvBase, scoringRhrBase, normals),
           hrvBaseline:         scoringHrvBase,
           rhrBaseline:         scoringRhrBase,
           hrvBaselineAllMonth: hrvBase,
           rhrBaselineAllMonth: baseline,
           cycle,
-          uncorrectedScore:    corrected ? calculateReadiness(mergedData, hrvBase, baseline).score : null,
+          uncorrectedScore:    corrected ? calculateReadiness(mergedData, hrvBase, baseline, normals).score : null,
           computedAt:          Date.now(),
         });
 

@@ -5,7 +5,7 @@ import {
   isHealthKitAvailable,
 } from '@services/healthkit';
 import { getRHRByDay, getHRVByDay, getSleepByDay } from '@services/healthSource';
-import { getPersonalRHRBaseline, getPersonalHRVBaseline } from '@hooks/useHealthData';
+import { getPersonalRHRNormal, getPersonalHRVNormal, getPersonalSleepNormals, toScoringNormals } from '@hooks/useHealthData';
 import { calculateReadiness } from '@utils/readiness';
 import { localDateStr } from '@utils/index';
 import { supabase } from '@services/supabase';
@@ -135,13 +135,18 @@ export function useHistoryData(days: 7 | 28 | 30 = 7): {
         }
 
         // ── Real HealthKit path ────────────────────────────────────────────
-        const [rhrByDay, sleepByDay, hrvByDay, baseline, hrvBaseline] = await Promise.all([
+        const [rhrByDay, sleepByDay, hrvByDay, rhrNormal, hrvNormal, sleepNormals] = await Promise.all([
           getRHRByDay(days),
           getSleepByDay(days),
           getHRVByDay(days),
-          getPersonalRHRBaseline(),
-          getPersonalHRVBaseline(),
+          getPersonalRHRNormal(),
+          getPersonalHRVNormal(),
+          getPersonalSleepNormals().catch(() => null),
         ]);
+        // The same normals Today scores with, so a past day reads the same here.
+        const baseline    = rhrNormal.value;
+        const hrvBaseline = hrvNormal.value;
+        const normals     = toScoringNormals(hrvNormal, rhrNormal, sleepNormals);
 
         const dates  = buildDateRange(days);
         let result: DayHistory[] = dates.map((date) => {
@@ -180,7 +185,7 @@ export function useHistoryData(days: 7 | 28 | 30 = 7): {
             exerciseMinutes:  null,
           };
 
-          const r = calculateReadiness(hd, hrvBaseline, baseline);
+          const r = calculateReadiness(hd, hrvBaseline, baseline, normals);
           return {
             date,
             dayLabel:        toDayLabel(date),

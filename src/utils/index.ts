@@ -68,6 +68,40 @@ export function computeMedian(values: number[]): number {
     : sorted[mid];
 }
 
+/** One signal's normal for one person: where it usually sits and how far a day usually strays. */
+export interface Normal {
+  centre: number;
+  /** Standard deviation of the same days; on the log scale when `relative` was asked for. */
+  spread: number;
+}
+
+/**
+ * A person's own normal for one signal, used by the readiness score.
+ *
+ * The centre is the plain median, so a typical day sits at it rather than
+ * below it (the trimmed baselines further down put a typical day a few points
+ * under). The spread is the standard deviation of the same days. With
+ * `relative` it is measured on the log scale, which suits HRV: a 5 ms swing is
+ * large at 20 ms and small at 90 ms, and Apple and Garmin report different
+ * measures.
+ *
+ * Returns null with fewer than `minSamples` days, so the caller holds the
+ * signal at neutral instead of judging it against a population.
+ */
+export function computeNormal(
+  samples: number[],
+  opts: { relative?: boolean; minSamples?: number } = {},
+): Normal | null {
+  const { relative = false, minSamples = 7 } = opts;
+  const values = samples.filter(v => Number.isFinite(v) && (!relative || v > 0));
+  if (values.length < minSamples || values.length < 2) return null;
+
+  const xs   = relative ? values.map(v => Math.log(v)) : values;
+  const mean = xs.reduce((sum, x) => sum + x, 0) / xs.length;
+  const variance = xs.reduce((sum, x) => sum + (x - mean) ** 2, 0) / (xs.length - 1);
+  return { centre: computeMedian(values), spread: Math.sqrt(variance) };
+}
+
 /**
  * Compute a personal RHR baseline from an array of daily values.
  * Uses the median of the lower 80% of samples (trims high-end outliers —

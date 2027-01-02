@@ -6,7 +6,7 @@
  * one that produced the number. No em dashes in any string (house rule).
  */
 
-import { DEFAULTS, baselinePhrase, isStandInBaseline, type ScoreExplanation } from './readiness';
+import { isStandInBaseline, type ScoreExplanation } from './readiness';
 import type { PhaseBaselineResult } from './cycleBaselines';
 import type { CyclePhase } from './cyclePhase';
 
@@ -80,21 +80,32 @@ export function buildScoreMath(input: MathInput): MathSection[] {
 
   // ── Recovery ─────────────────────────────────────────────────────────────
   const rec = e.recovery;
+  const { centre, slope, stressSlope } = e.scale;
+  const LEARNING = `The app needs 7 days of your own readings before it compares a day with your normal, so this part sits at ${centre} for now.`;
   const recLines: string[] = [];
   if (rec.hrv) {
-    const diff = rec.hrv.value - rec.hrv.baseline;
-    recLines.push(
-      `Heart rate variability: ${n1(rec.hrv.value)} ms against ${baselinePhrase('hrv', rec.hrv.baseline, n1(rec.hrv.baseline))}, a difference of ${signed(diff)} ms.`,
-      `${signed(diff)} ÷ ${rec.hrv.spread} ms typical spread = ${signed(rec.hrv.z)}. 50 + ${signed(rec.hrv.z)} × 20 = ${n1(rec.hrv.score)}.`,
-    );
+    if (rec.hrv.held || rec.hrv.spread === null) {
+      recLines.push(`Heart rate variability: ${n1(rec.hrv.value)} ms. ${LEARNING}`);
+    } else {
+      const ratio = (rec.hrv.value / rec.hrv.baseline - 1) * 100;
+      const dir = ratio > 0 ? `${n1(ratio)}% above` : ratio < 0 ? `${n1(-ratio)}% below` : 'level with';
+      recLines.push(
+        `Heart rate variability: ${n1(rec.hrv.value)} ms, ${dir} your ${n1(rec.hrv.baseline)} ms baseline.`,
+        `${rec.hrv.floored ? 'Your nights vary very little, so a minimum swing of' : 'Your own nights usually swing by'} about ${n1((Math.exp(rec.hrv.spread) - 1) * 100)}%${rec.hrv.floored ? ' is used' : ''}, which makes last night ${signed(rec.hrv.z)} swings from your normal. ${centre} + ${signed(rec.hrv.z)} × ${slope} = ${n1(rec.hrv.score)}.`,
+      );
+    }
   }
   if (rec.rhr) {
-    const d = rec.rhr.delta;
-    const dir = d > 0 ? `${n1(d)} bpm below` : d < 0 ? `${n1(-d)} bpm above` : 'level with';
-    recLines.push(
-      `Resting heart rate: ${n1(rec.rhr.value)} bpm, ${dir} ${baselinePhrase('rhr', rec.rhr.baseline, n1(rec.rhr.baseline))}.`,
-      `Each bpm below baseline is worth 3 points: 50 + ${signed(d)} × 3 = ${n1(rec.rhr.score)}.`,
-    );
+    if (rec.rhr.held || rec.rhr.spread === null) {
+      recLines.push(`Resting heart rate: ${n1(rec.rhr.value)} bpm. ${LEARNING}`);
+    } else {
+      const d = rec.rhr.delta;
+      const dir = d > 0 ? `${n1(d)} bpm below` : d < 0 ? `${n1(-d)} bpm above` : 'level with';
+      recLines.push(
+        `Resting heart rate: ${n1(rec.rhr.value)} bpm, ${dir} your ${n1(rec.rhr.baseline)} bpm baseline.`,
+        `${rec.rhr.floored ? 'Your days vary very little, so a minimum swing of' : 'Your own days usually swing by'} about ${n1(rec.rhr.spread)} bpm${rec.rhr.floored ? ' is used' : ''}. Lower is better: ${signed(d)} ÷ ${n1(rec.rhr.spread)} = ${signed(rec.rhr.z)}. ${centre} + ${signed(rec.rhr.z)} × ${slope} = ${n1(rec.rhr.score)}.`,
+      );
+    }
   }
   if (rec.method === 'blend') {
     recLines.push(`Heart rate variability counts for 60% and resting heart rate for 40%: ${n1(rec.hrv!.score)} × 0.6 + ${n1(rec.rhr!.score)} × 0.4 = ${n1(rec.score)}.`);
@@ -103,7 +114,7 @@ export function buildScoreMath(input: MathInput): MathSection[] {
   } else if (rec.method === 'rhr') {
     recLines.push('No heart rate variability today, so Recovery is the resting heart rate score on its own. Entering HRV by hand on Today adds it.');
   } else {
-    recLines.push('No heart rate variability or resting heart rate today, so Recovery sits at a neutral 50 instead of guessing.');
+    recLines.push(`No heart rate variability or resting heart rate today, so Recovery sits at a neutral ${centre} instead of guessing.`);
   }
   sections.push({ key: 'recovery', title: 'Recovery', weight: `${pct(w.recovery)} of your score`, result: Math.round(rec.score), lines: recLines });
 
@@ -111,7 +122,7 @@ export function buildScoreMath(input: MathInput): MathSection[] {
   const sl = e.sleep;
   const slLines: string[] = [];
   if (!sl.parts) {
-    slLines.push('No sleep recorded last night, so Sleep sits at a neutral 50.');
+    slLines.push(`No sleep recorded last night, so Sleep sits at a neutral ${centre}.`);
   } else {
     for (const p of sl.parts) {
       if (p.key === 'duration') {
@@ -119,12 +130,21 @@ export function buildScoreMath(input: MathInput): MathSection[] {
           ? `Time asleep: ${hm(p.value)}, at or above the ${hm(p.target)} target, so 100. Weight 50%.`
           : `Time asleep: ${hm(p.value)} of the ${hm(p.target)} target: ${hm(p.value)} ÷ ${hm(p.target)} × 100 = ${n1(p.score)}. Weight 50%.`);
       } else if (p.key === 'deep') {
-        slLines.push(`Deep sleep: ${n1(p.value)}% of the night against a ${n1(p.target)}% target. Hitting the target earns 80, more earns the rest: ${n1(p.score)}. Weight 20%.`);
+        slLines.push(p.own
+          ? `Deep sleep: ${n1(p.value)}% of the night against your usual ${n1(p.target)}%. Matching your usual earns 80, more earns the rest: ${n1(p.score)}. Weight 20%.`
+          : `Deep sleep: ${n1(p.value)}% of the night against a ${n1(p.target)}% target. Hitting the target earns 80, more earns the rest: ${n1(p.score)}. Weight 20%.`);
       } else if (p.key === 'rem') {
-        slLines.push(`REM sleep: ${n1(p.value)}% of the night against a ${n1(p.target)}% target: ${n1(p.score)}. Weight 20%.`);
+        slLines.push(p.own
+          ? `REM sleep: ${n1(p.value)}% of the night against your usual ${n1(p.target)}%: ${n1(p.score)}. Weight 20%.`
+          : `REM sleep: ${n1(p.value)}% of the night against a ${n1(p.target)}% target: ${n1(p.score)}. Weight 20%.`);
       } else {
-        slLines.push(`Efficiency: ${n1(p.value)}% of time in bed asleep against an 85% target: ${n1(p.score)}. Weight 10%.`);
+        slLines.push(p.own
+          ? `Efficiency: ${n1(p.value)}% of time in bed asleep against your usual ${n1(p.target)}%: ${n1(p.score)}. Weight 10%.`
+          : `Efficiency: ${n1(p.value)}% of time in bed asleep against a ${n1(p.target)}% target: ${n1(p.score)}. Weight 10%.`);
       }
+    }
+    if (sl.parts.some(p => p.key !== 'duration' && !p.own)) {
+      slLines.push('Until there are 7 nights of your own, deep sleep, REM and efficiency are compared with fixed targets. After that they are compared with your own usual night.');
     }
     const missing = (['deep', 'rem', 'efficiency'] as const).filter(k => !sl.parts!.some(p => p.key === k));
     if (missing.length > 0) {
@@ -144,10 +164,12 @@ export function buildScoreMath(input: MathInput): MathSection[] {
   if (st.tier === 'device' && st.deviceStress !== undefined) {
     stLines.push(`Your device reported a stress level of ${n1(st.deviceStress)}. Low stress is good for readiness, so it is inverted: 100 − ${n1(st.deviceStress)} = ${n1(st.score)}.`);
   } else if (st.tier === 'hrv' && st.hrv) {
-    stLines.push(
-      'Read from overnight heart rate variability, the same comparison as in Recovery with a gentler slope.',
-      `50 + ${signed(st.hrv.z)} × 15 = ${n1(st.score)}.`,
-    );
+    stLines.push(...(st.hrv.held
+      ? [`Read from overnight heart rate variability. ${LEARNING}`]
+      : [
+          'Read from overnight heart rate variability, the same comparison as in Recovery with a gentler slope.',
+          `${centre} + ${signed(st.hrv.z)} × ${stressSlope} = ${n1(st.score)}.`,
+        ]));
   } else if (st.tier === 'daytime_hr' && st.daytimeHR) {
     const el = st.daytimeHR.elevation;
     stLines.push(
@@ -155,17 +177,19 @@ export function buildScoreMath(input: MathInput): MathSection[] {
       `An ordinary day runs about 15 bpm above resting. 75 − (${n1(el)} − 15) × 2.5 = ${n1(75 - (el - 15) * 2.5)}, kept between 20 and 90: ${n1(st.score)}.`,
     );
   } else {
-    stLines.push('No stress signal today, so Stress sits at a neutral 50 rather than penalising you for data you don\'t have.');
+    stLines.push(`No stress signal today, so Stress sits at a neutral ${centre} rather than penalising you for data you don't have.`);
   }
   sections.push({ key: 'stress', title: 'Stress', weight: `${pct(w.stress)} of your score`, result: Math.round(st.score), lines: stLines });
 
   // ── Baselines ────────────────────────────────────────────────────────────
+  const hrvStandIn = isStandInBaseline('hrv', input.hrvBaselineAllMonth);
+  const rhrStandIn = isStandInBaseline('rhr', input.rhrBaselineAllMonth);
   const blLines = [
-    `Heart rate variability: ${n1(input.hrvBaselineAllMonth)} ms. Resting heart rate: ${n1(input.rhrBaselineAllMonth)} bpm.`,
-    'Each is the median of your last 30 days. The lowest 20% of variability nights (illness, alcohol, hard blocks) and the highest 20% of resting heart rate days are left out.',
+    `Heart rate variability: ${hrvStandIn ? 'not enough days yet' : `${n1(input.hrvBaselineAllMonth)} ms`}. Resting heart rate: ${rhrStandIn ? 'not enough days yet' : `${n1(input.rhrBaselineAllMonth)} bpm`}.`,
+    'Each is the middle value of your last 30 days, so an ordinary day sits right at it. Days inside a Sick episode are left out. How far a day moves your score depends on how much your own days usually vary.',
   ];
-  if (isStandInBaseline('hrv', input.hrvBaselineAllMonth) || isStandInBaseline('rhr', input.rhrBaselineAllMonth)) {
-    blLines.push(`Until there are 7 days of data (from your watch, or heart rate variability you enter yourself), typical values stand in (${DEFAULTS.HRV_BASELINE} ms and ${DEFAULTS.RHR_BASELINE} bpm). If a number above matches one of those, that is probably why.`);
+  if (hrvStandIn || rhrStandIn) {
+    blLines.push(`A baseline needs 7 days of data (from your watch, or heart rate variability you enter yourself). Until then that part of Recovery sits at ${centre} instead of being compared with a typical person.`);
   }
   sections.push({ key: 'baselines', title: 'Your baselines', lines: blLines });
 

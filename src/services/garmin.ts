@@ -105,7 +105,7 @@ export async function refreshGarminConnection(): Promise<GarminConnection | null
 }
 
 async function clearBaselineCaches(): Promise<void> {
-  await AsyncStorage.multiRemove(['@readiness/rhr_baseline', '@readiness/hrv_baseline', '@readiness/phase_baseline_v1']).catch(() => {});
+  await AsyncStorage.multiRemove(['@readiness/rhr_baseline', '@readiness/hrv_baseline', '@readiness/sleep_normals', '@readiness/phase_baseline_v1']).catch(() => {});
 }
 
 function sinceDate(days: number): string {

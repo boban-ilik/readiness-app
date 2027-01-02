@@ -176,5 +176,5 @@ export async function snoozeIllnessNudge(): Promise<void> {
 
 /** The score's 24h baseline caches, so sick days leave or rejoin them now. */
 async function clearBaselineCaches(): Promise<void> {
-  await AsyncStorage.multiRemove(['@readiness/rhr_baseline', '@readiness/hrv_baseline']).catch(() => {});
+  await AsyncStorage.multiRemove(['@readiness/rhr_baseline', '@readiness/hrv_baseline', '@readiness/sleep_normals']).catch(() => {});
 }

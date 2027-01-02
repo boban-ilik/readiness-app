@@ -15,12 +15,13 @@
  *   - At least MIN_COMPLETED_CYCLES complete cycles are needed.
  *   - A phase baseline needs at least MIN_PHASE_SAMPLES days in today's phase;
  *     HRV and resting HR qualify independently.
- *   - Phase baselines use the same trimmed median as the all-month baselines.
+ *   - Phase baselines use the same plain median as the all-month normals the
+ *     score is built on, so an ordinary day in the phase sits at its centre.
  *   - The correction is bounded (HRV within ±25%, resting HR within ±8 bpm of
  *     the all-month baseline) so a few odd nights can't swing the score.
  */
 
-import { computeHRVBaseline, computeRHRBaseline } from './index';
+import { computeMedian } from './index';
 import { phaseForDay, type CyclePhase } from './cyclePhase';
 
 export const MIN_COMPLETED_CYCLES = 2;
@@ -104,14 +105,14 @@ export function computePhaseBaselines(input: PhaseBaselineInput): PhaseBaselineR
 
   const hrv = hrvReady
     ? Math.round(clamp(
-        computeHRVBaseline(hrvValues, input.hrvBaseline, MIN_PHASE_SAMPLES),
+        computeMedian(hrvValues),
         input.hrvBaseline * (1 - HRV_MAX_RATIO),
         input.hrvBaseline * (1 + HRV_MAX_RATIO),
       ))
     : null;
   const rhr = rhrReady
     ? Math.round(clamp(
-        computeRHRBaseline(rhrValues, input.rhrBaseline, MIN_PHASE_SAMPLES),
+        computeMedian(rhrValues),
         input.rhrBaseline - RHR_MAX_DELTA,
         input.rhrBaseline + RHR_MAX_DELTA,
       ))
