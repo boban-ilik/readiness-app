@@ -26,7 +26,7 @@
 ## Assumptions
 
 1. Baseline is the plain median of the last 30 days, in place of the trimmed medians. Illness days stay excluded.
-2. Spread is the user's own, with a floor. I believe a relative spread suits both Apple (SDNN) and Garmin (RMSSD) better than a fixed number of milliseconds. Unverified until step 0. The floor values come out of step 0.
+2. Spread is the user's own, with a floor. Step 0 chose a relative spread (standard deviation of the log of HRV), tested on one Garmin wearer only. Whether it also suits Apple Watch (SDNN) is unverified. Step 0 could not set the floor values; they are set conservatively in step 1 and covered by tests.
 3. Sleep stage targets become the user's own typical deep, REM and efficiency over 30 nights. The fixed targets remain the fallback under 7 nights. The scoring shape stays: hitting the target earns 80.
 4. Garmin's own stress score and the daytime heart rate tier are left alone. A normal day there already reads about 75.
 5. With cycle tracking on, the phase baseline still replaces the centre. The spread stays the user's overall one.
@@ -55,6 +55,21 @@ Limits: one person, Garmin data, no HRV, and the night grouping approximates the
    - Pass line: Peak Ready on 10% to 25% of days, Push Hard under 12%, Moderate or lower on 10% to 30%.
    - If it fails: adjust the spread or the centre and rerun. No code ships on a failed replay.
    - Output: the spread type and the floor values.
+   - Result, 29 December 2026: run on Boban's own Garmin rows, 49 scoreable days from 1 November to 29 December, with HRV, resting heart rate, sleep and Garmin stress. Six own-normal variants were replayed, each with Garmin stress and again with HRV-based stress as an Apple Watch user would get.
+
+     | Formula | Normal day | Moderate or lower | Peak Ready | Push Hard | Verdict |
+     |---|---|---|---|---|---|
+     | Current | 61 | 49% | 2% | 0% | the problem |
+     | Own spread in ms, robust (MAD) | 69 | 18% | 20% | 16% | fails |
+     | Own spread in ms, standard deviation | 70 | 16% | 20% | 10% | fails with HRV stress (14%) |
+     | Relative spread, robust (MAD) | 69 | 20% | 18% | 12% | fails, just |
+     | Relative spread, standard deviation | 70 | 18% | 16% | 6% | passes both ways |
+
+     The winner is a relative spread: the standard deviation of the log of HRV over the 30-day window, and the plain standard deviation for resting heart rate. With HRV-based stress it gives Peak Ready 20% and Push Hard 8%. The same method on the 467-day heart rate and sleep replay gives a normal day of 69, Peak Ready 18% and Push Hard 8%.
+   - Verdict: pass with conditions. Build with the relative standard deviation.
+   - Still unproven: the floors never came into play, because his spread is wide; they only matter for a very steady person and there is no such data. Apple Watch HRV is untested. 49 days means one day is 2%, so a pass and a fail here are two to five days apart. The replay is a script that follows the formulas, not the app's own code.
+   - Finding: his night-to-night HRV spread is close to the fixed 15 ms the app uses today. For him the fixed spread was not the problem; the trimmed baselines, the centre of 50 and the fixed sleep targets were.
+   - Moved: the Apple Watch export becomes a check before release, not before coding.
 1. Formula.
    - src/utils/index.ts: `computeHRVBaseline` and `computeRHRBaseline` return a plain median, plus a spread.
    - src/utils/readiness.ts: centre 60, personal spread, neutral 60, sleep stage targets passed in, the under-7-days hold.
@@ -97,12 +112,13 @@ Limits: one person, Garmin data, no HRV, and the night grouping approximates the
 
 ## Success criteria
 
-1. Step 0 passes on HRV data from both Garmin and Apple Watch, or the plan is revised.
+1. Step 0 passes on HRV data from both Garmin and Apple Watch, or the plan is revised. Garmin passed on 29 December 2026. Apple Watch is still owed before release.
 2. All checks in step 7 pass.
 3. After release, an aggregate count of version-stamped scores shows Peak Ready on 10% to 25% of scores.
 
 ## Unresolved
 
-1. Whether an Apple Watch export can be borrowed for step 0.
-2. Which site articles quote numbers that change.
-3. The exit rule question (28 February 2027) is still unanswered and is not part of this plan.
+1. Whether an Apple Watch export can be borrowed before release.
+2. The floor values for the spread, which no data so far can test.
+3. Which site articles quote numbers that change.
+4. The exit rule question (28 February 2027) is still unanswered and is not part of this plan.
